@@ -2,9 +2,9 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs)
 
-### class `ReDefinition.Window.KspSettingsSection`
+## class `ReDefinition.Window.KspSettingsSection`
 
-[line 37](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L37)
+[line 39](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L39)
 
 A ReDefinition section in KSP's own settings dialog -- the one the pause
 menus of flight and the space centre open -- at the end of its graphics
@@ -32,13 +32,13 @@ mod without it.
 
 ### constant `ReDefinition.Window.KspSettingsSection.HarmonyId`
 
-[line 41](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L41)
+[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L43)
 
 The Harmony id of the three postfixes on VideoSettings.
 
 ### constant `ReDefinition.Window.KspSettingsSection.NameWidth`
 
-[line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L46)
+[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L48)
 
 KSP's graphics rows (VideoSettings.DrawMiniSettings): a 150 wide
 name, the control, and for sliders a 30 gap and an 80 wide value.
@@ -46,70 +46,61 @@ Toggles at 150 with their state as text, as KSPCF's are.
 
 ### constant `ReDefinition.Window.KspSettingsSection.Locked`
 
-[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L49)
+[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L51)
 
 A tooltip's last line while the row waits for a graphics profile.
 
 ### constant `ReDefinition.Window.KspSettingsSection.ControlWidth`
 
-[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L52)
+[line 54](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L54)
 
 The control's width, for sliders the gap to the value and the value's width, and a row's height.
 
 ### constant `ReDefinition.Window.KspSettingsSection.ValueGap`
 
-[line 53](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L53)
+[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L55)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Window.KspSettingsSection.ValueWidth`
 
-[line 54](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L54)
+[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L56)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Window.KspSettingsSection.RowHeight`
 
-[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L55)
+[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L57)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Window.KspSettingsSection.LocEnabled`
 
-[line 58](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L58)
+[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L60)
 
 KSP's own strings for a toggle's state, as KSPCF uses them.
 
 ### constant `ReDefinition.Window.KspSettingsSection.LocDisabled`
 
-[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L59)
+[line 61](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L61)
 
 (with the comment of the run above)
 
-### class `ReDefinition.Window.KspSettingsSection.Edit`
-
-[line 65](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L65)
-
-What the dialog was given and what the player has made of it so far.
-The controls read and write After through this object, so After can
-be replaced after an Apply without rebuilding the controls.
-Also the settings window's (SettingsWindow), which edits the same way.
-
 ### field `ReDefinition.Window.KspSettingsSection.Edit.Before`
 
-[line 68](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L68)
+[line 70](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L70)
 
-The settings as the dialog opened, and the copy the controls edit.
+The settings as the dialog opened or as last applied, and the copy the controls edit.
 
 ### field `ReDefinition.Window.KspSettingsSection.Edit.After`
 
-[line 69](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L69)
+[line 71](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L71)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Window.KspSettingsSection.Edit.ProfileChosen`
 
-[line 74](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L74)
+[line 76](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L76)
 
 Whether a graphics profile is chosen for these rows -- here the one
 applied; in the settings window the one its rows were filled from.
@@ -117,19 +108,19 @@ Without one, ReDefinition's own rows cannot be changed.
 
 ### field `ReDefinition.Window.KspSettingsSection.Edits`
 
-[line 78](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L78)
+[line 80](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L80)
 
 Each graphics section's own copies, dropped with the section.
 
 ### method `ReDefinition.Window.KspSettingsSection.Awake`
 
-[line 82](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L82)
+[line 84](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L84)
 
 Adds the section to KSP's dialog once at startup, then goes; a failure is logged and leaves KSP's dialog as it is.
 
 ### method `ReDefinition.Window.KspSettingsSection.Patch`
 
-[line 100](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L100)
+[line 102](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L102)
 
 All three or none, so a section that is drawn is also committed: every
 target is looked up before the first patch, and a failure half way takes
@@ -137,90 +128,83 @@ back what was done.
 
 ### method `ReDefinition.Window.KspSettingsSection.GetSettingsPostfix(VideoSettings)`
 
-[line 134](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L134)
+[line 136](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L136)
 
 GetSettings: the section's copies taken from the add-on's settings now.
 
 ### method `ReDefinition.Window.KspSettingsSection.DrawMiniSettingsPostfix(VideoSettings,DialogGUIBase[])`
 
-[line 152](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L152)
+[line 154](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L154)
 
 DrawMiniSettings: ReDefinition's rows appended after KSP's graphics rows.
 
 ### method `ReDefinition.Window.KspSettingsSection.ApplySettingsPostfix(VideoSettings)`
 
-[line 172](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L172)
+[line 174](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L174)
 
 ApplySettings: the copy committed through the add-on, and the copies taken afresh from what came of it.
 
-### struct `ReDefinition.Window.KspSettingsSection.Layout`
-
-[line 204](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L204)
-
-The widths of a row: KSP's own graphics rows, or those of ReDefinition's
-settings window, whose rows end in a grey column naming where each
-comes from -- so that these line up with the other mods' rows there.
-
 ### field `ReDefinition.Window.KspSettingsSection.Layout.Marked`
 
-[line 208](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L208)
+[line 210](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L210)
 
 Where given: the name a row shows, marked while its change waits
 for Apply (the settings window's rows; KSP's dialog has none).
 
 ### field `ReDefinition.Window.KspSettingsSection.Layout.Default`
 
-[line 212](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L212)
+[line 215](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L215)
 
 Where given: the chosen profile's value of a row, shown as such, where the
-row holds another; null where it holds the profile's or no profile is chosen
-(the settings window: a mark at the name, "Default: X" in the tooltip).
+row holds another.
+Null where it holds the profile's or no profile is chosen.
+The settings window shows it as a mark at the name, and "Default: X" in the tooltip.
 
 ### field `ReDefinition.Window.KspSettingsSection.Layout.Name`
 
-[line 215](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L215)
+[line 218](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L218)
 
 The widths of the name, the control, the gap before the value and the value.
 
 ### field `ReDefinition.Window.KspSettingsSection.Layout.Control`
 
-[line 216](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L216)
+[line 219](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L219)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Window.KspSettingsSection.Layout.ValueGap`
 
-[line 217](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L217)
+[line 220](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L220)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Window.KspSettingsSection.Layout.Value`
 
-[line 218](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L218)
+[line 221](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L221)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Window.KspSettingsSection.Layout.Source`
 
-[line 220](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L220)
+[line 223](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L223)
 
 Null: no source column.
 
 ### field `ReDefinition.Window.KspSettingsSection.Layout.SourceWidth`
 
-[line 221](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L221)
+[line 224](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L224)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Window.KspSettingsSection.DialogLayout`
 
-[line 225](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L225)
+[line 228](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L228)
 
 KSP's own graphics rows' widths.
 
 ### method `ReDefinition.Window.KspSettingsSection.Rows(Edit,bool)`
 
-[line 236](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L236)
+[line 239](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L239)
 
 For KSP's own dialog, under a heading of its own and over a button to
 the settings window, where the bundled mods' rows, the profiles and the
@@ -228,14 +212,14 @@ key bindings are. This dialog holds ReDefinition's own rows only.
 
 ### method `ReDefinition.Window.KspSettingsSection.OpenWindow`
 
-[line 260](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L260)
+[line 263](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L263)
 
 The dialog stays where it is: closing the window leaves the player in
 KSP's settings, as they were.
 
 ### method `ReDefinition.Window.KspSettingsSection.Rows(Edit,Layout)`
 
-[line 275](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L275)
+[line 278](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L278)
 
 Shared with the settings window, which lays them out its own way: every
 setting of ReDefinition's modules (OurModules) in the order their rows stand, a
@@ -243,14 +227,14 @@ switch without a value column, a slider or a list with one.
 
 ### method `ReDefinition.Window.KspSettingsSection.Rows(Edit,Layout,SettingCategory,bool)`
 
-[line 282](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L282)
+[line 285](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L285)
 
 The rows of one tab: the upscaler's under General, the flight UI's under
 Gameplay, the scaling under Mods / Toolbar.
 
 ### method `ReDefinition.Window.KspSettingsSection.RadioRow(Edit,Layout,ModuleSetting,Func<string>)`
 
-[line 309](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L309)
+[line 312](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L312)
 
 A choice as a row of buttons under its name, one lit (a technique to pick, not a step to move
 along): a button the setting cannot take now is greyed out, and its tooltip says why. The
@@ -258,75 +242,92 @@ chosen value stands at the name's right, as a slider's does.
 
 ### method `ReDefinition.Window.KspSettingsSection.Control(Edit,ModuleSetting,float)`
 
-[line 374](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L374)
+[line 377](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L377)
 
 Read from and written into edit.After, which an Apply replaces without
 the controls being built again.
 
 ### method `ReDefinition.Window.KspSettingsSection.IsOn(Edit,ModuleSetting)`
 
-[line 414](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L414)
+[line 417](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L417)
 
 Whether a switch's edited value is True.
 
 ### method `ReDefinition.Window.KspSettingsSection.Number(Edit,ModuleSetting)`
 
-[line 421](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L421)
+[line 424](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L424)
 
 A slider's edited value; its minimum where the value is no number.
 
 ### method `ReDefinition.Window.KspSettingsSection.Snapped(float,ModuleSetting)`
 
-[line 431](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L431)
+[line 434](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L434)
 
 Cut into the setting's steps as the slider moves: the sharpness in
 twentieths.
 
 ### method `ReDefinition.Window.KspSettingsSection.ChoiceIndex(Edit,ModuleSetting)`
 
-[line 438](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L438)
+[line 441](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L441)
 
 The slider position of the edited value among the choices; 0 where it is none of them.
 
 ### method `ReDefinition.Window.KspSettingsSection.Shown(Edit,ModuleSetting)`
 
-[line 447](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L447)
+[line 450](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L450)
 
 The value column's text: LabelWith, Label or the value itself.
 
 ### field `ReDefinition.Window.KspSettingsSection.enabledText`
 
-[line 455](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L455)
+[line 458](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L458)
 
 Looked up once rather than each time the dialog refreshes a label.
 
 ### field `ReDefinition.Window.KspSettingsSection.disabledText`
 
-[line 456](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L456)
+[line 459](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L459)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Window.KspSettingsSection.StateText(bool)`
 
-[line 459](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L459)
+[line 462](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L462)
 
 KSP's own words for a switch that is on or off, in the game's language.
 
 ### method `ReDefinition.Window.KspSettingsSection.Row(Layout,string,DialogGUIBase,Func<string>,Func<string>)`
 
-[line 470](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L470)
+[line 473](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L473)
 
 One row: the name, the control, and the value and source columns where the layout has them.
 
 ### method `ReDefinition.Window.KspSettingsSection.NoValue`
 
-[line 498](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L498)
+[line 501](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L501)
 
 An empty value column.
 
 ### method `ReDefinition.Window.KspSettingsSection.ModeName(Fsr3Upscaler.QualityMode)`
 
-[line 504](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L504)
+[line 507](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L507)
 
 Shared with the diagnostics window, so both views name a mode alike.
+
+## class `ReDefinition.Window.KspSettingsSection.Edit`
+
+[line 67](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L67)
+
+What the dialog was given and what the player has made of it so far.
+The controls read and write After through this object, so After can
+be replaced after an Apply without rebuilding the controls.
+Also the settings window's (SettingsWindow), which edits the same way.
+
+## struct `ReDefinition.Window.KspSettingsSection.Layout`
+
+[line 206](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L206)
+
+The widths of a row: KSP's own graphics rows, or those of ReDefinition's
+settings window, whose rows end in a grey column naming where each
+comes from -- so that these line up with the other mods' rows there.
 

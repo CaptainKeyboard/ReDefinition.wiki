@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/UiScaleDefaultTests.cs)
 
-### class `ReDefinition.Tests.UiScaleDefaultTests`
+## class `ReDefinition.Tests.UiScaleDefaultTests`
 
 [line 7](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/UiScaleDefaultTests.cs#L7)
 

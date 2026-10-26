@@ -2,16 +2,16 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/Frame.cs)
 
-### class `ReDefinition.Api.Frame`
+## class `ReDefinition.Api.Frame`
 
 [line 14](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/Frame.cs#L14)
 
 &lt;summary&gt;
-The frame's state, decided once per frame before its first scene camera culls; the same as the
+The frame's state, decided once per frame before its first scene camera culls. It is the same as the
 shader globals &lt;c&gt;\_ReDefinition\_Frame&lt;/c&gt;, &lt;c&gt;\_ReDefinition\_RenderSize&lt;/c&gt;,
 &lt;c&gt;\_ReDefinition\_DisplaySize&lt;/c&gt;, &lt;c&gt;\_ReDefinition\_Jitter&lt;/c&gt; and
-&lt;c&gt;\_ReDefinition\_OriginShift&lt;/c&gt; (ReDefinition.cginc). Read it from rendering code -- camera
-callbacks, command buffers, &lt;c&gt;OnRenderImage&lt;/c&gt;; read in &lt;c&gt;Update&lt;/c&gt;, it is the frame before's.
+&lt;c&gt;\_ReDefinition\_OriginShift&lt;/c&gt; (ReDefinition.cginc). Read it from rendering code: camera
+callbacks, command buffers, &lt;c&gt;OnRenderImage&lt;/c&gt;. Read in &lt;c&gt;Update&lt;/c&gt;, it is the previous frame's.
 &lt;/summary&gt;
 
 ### property `ReDefinition.Api.Frame.UpscalerActive`
@@ -120,9 +120,9 @@ Whether the floating origin shifted since the frame before.
 [line 123](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/Frame.cs#L123)
 
 &lt;summary&gt;
-Reports a cut the mod made -- a camera switch, a jump. Before the frame's first scene camera
-culls, it reaches every mod in that frame; later, the upscaler and frame generation in that
-frame and the mods in the next.
+Reports a cut the mod made, such as a camera switch or a jump. Before the frame's first scene
+camera culls, it reaches every mod in that frame. Later it reaches the upscaler and frame
+generation in that frame and the mods in the next.
 &lt;/summary&gt;
 &lt;param name="reason"&gt;For the log and &lt;see cref="HistoryResetReason"/&gt;.&lt;/param&gt;
 

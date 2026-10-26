@@ -2,12 +2,24 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader)
 
-### shader `Hidden/ReDefinition/Masks`
+## shader `Hidden/ReDefinition/Masks`
 
 [line 3](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader#L3)
 
 The masks ReDefinition hands FSR next to colour, depth and motion vectors
 (UpscalerMasks in the plugin). Built into redefinition.shaders by BundleBuilder.
+
+## struct `appdata`
+
+[line 89](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader#L89)
+
+The mesh's vertex as DrawRenderer gives it.
+
+## struct `v2f`
+
+[line 98](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader#L98)
+
+What the vertex function hands the fragment function.
 
 ### pass `Pass 0`
 
@@ -129,12 +141,6 @@ one over that size.
 
 (with the comment of the run above)
 
-### struct `appdata`
-
-[line 89](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader#L89)
-
-The mesh's vertex as DrawRenderer gives it.
-
 ### field `appdata::vertex`
 
 [line 92](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader#L92)
@@ -152,12 +158,6 @@ The renderer's position, texture coordinate and vertex colour.
 [line 94](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader#L94)
 
 (with the comment of the run above)
-
-### struct `v2f`
-
-[line 98](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMasks.shader#L98)
-
-What the vertex function hands the fragment function.
 
 ### field `v2f::pos`
 

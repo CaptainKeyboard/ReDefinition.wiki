@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ShippedRegistrationTests.cs)
 
-### class `ReDefinition.Tests.ShippedRegistrationTests`
+## class `ReDefinition.Tests.ShippedRegistrationTests`
 
 [line 12](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ShippedRegistrationTests.cs#L12)
 

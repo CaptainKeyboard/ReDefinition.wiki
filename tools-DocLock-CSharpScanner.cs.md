@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CSharpScanner.cs)
 
-### class `DocLock.CSharpScanner`
+## class `DocLock.CSharpScanner`
 
 [line 14](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CSharpScanner.cs#L14)
 
@@ -92,7 +92,7 @@ The parameters' types, comma-separated: the signature that tells overloads apart
 
 The containing namespaces and types, as a prefix.
 
-### class `DocLock.CSharpIndex`
+## class `DocLock.CSharpIndex`
 
 [line 256](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CSharpScanner.cs#L256)
 
@@ -128,8 +128,8 @@ Records a declaration: its namespaces, a type and its parts, a member under its 
 
 [line 293](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CSharpScanner.cs#L293)
 
-The types a comment may name by Type.Member: the mod's and the tools', not the tests' stand-ins for
-KSP's and Unity's types (Part, Input), which comments mean as the game's; top-level types only, as a
+The types a comment may name by Type.Member are the mod's and the tools', not the tests' stand-ins for
+KSP's and Unity's types (Part, Input), which comments mean as the game's. Only top-level types count, as a
 nested one's name (AmperePackage.Part) may be one of KSP's too.
 
 ### method `DocLock.CSharpIndex.SharePartials`

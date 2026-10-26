@@ -2,16 +2,16 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/EditorTelemetry.cs)
 
-### class `ReDefinition.Dashboard.EditorTelemetry`
+## class `ReDefinition.Dashboard.EditorTelemetry`
 
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/EditorTelemetry.cs#L16)
 
-What the dashboard's VAB and SPH page shows and does: the Engineer, the vessel as built --
-its parts, mass, cost and size against what the buildings allow in a career, its stages and
-their delta-v, TWR, Isp, thrust and burn time in the situation KSP's delta-v app has, its
-resources and crew --, read from KSP's own delta-v simulation as the staging stack shows it;
-and the planner (PlannerView.Dashboard.cs), its plan, its lists and its changes. Read in the
-editors only.
+What the dashboard's VAB and SPH page shows and does. It shows the Engineer, the vessel as
+built. It shows its parts, mass, cost and size against what the buildings allow in a career.
+It shows its stages and their delta-v, TWR, Isp, thrust and burn time in the situation KSP's
+delta-v app has, and its resources and crew. These are read from KSP's own delta-v simulation as the staging stack shows
+them. It also shows the planner (PlannerView.Dashboard.cs), its plan, its lists and its
+changes. It reads in the editors only.
 
 ### constant `ReDefinition.Dashboard.EditorTelemetry.ShipEvery`
 
@@ -122,9 +122,9 @@ buildings' limits, the delta-v app's situation, the stages, resources, seats and
 
 [line 186](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/EditorTelemetry.cs#L186)
 
-What the buildings allow at their levels, as KSP checks it at launch: parts by the
-VAB's or the SPH's level, mass and size by the launch pad's or the runway's; in a
-career only, where buildings have levels.
+What the buildings allow at their levels, as KSP checks it at launch. Parts depend on the
+VAB's or the SPH's level, mass and size on the launch pad's or the runway's. It is null
+outside a career, where buildings have no levels.
 
 ### method `ReDefinition.Dashboard.EditorTelemetry.Stages(ShipConstruct,DeltaVSituationOptions)`
 

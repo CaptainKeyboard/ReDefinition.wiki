@@ -2,24 +2,24 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Include/ReDefinitionIncludeCheck.shader)
 
-### shader `Hidden/ReDefinition/IncludeCheck`
+## shader `Hidden/ReDefinition/IncludeCheck`
 
 [line 3](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Include/ReDefinitionIncludeCheck.shader#L3)
 
 Compiles every function of ReDefinition.cginc (Editor/IncludeCheck.cs). Not in the bundle:
 BundleBuilder takes the shaders directly in Assets/ReDefinition/Shaders.
 
+## struct `v2f`
+
+[line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Include/ReDefinitionIncludeCheck.shader#L16)
+
+What the vertex function hands the fragment function.
+
 ### pass `Pass 0`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Include/ReDefinitionIncludeCheck.shader#L8)
 
 The one pass: a vertex and a fragment function that between them call every function of the include.
-
-### struct `v2f`
-
-[line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Include/ReDefinitionIncludeCheck.shader#L16)
-
-What the vertex function hands the fragment function.
 
 ### field `v2f::pos`
 

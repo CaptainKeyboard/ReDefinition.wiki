@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/D3D12.cs)
 
-### class `ReDefinition.Api.D3D12`
+## class `ReDefinition.Api.D3D12`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/D3D12.cs#L13)
 
@@ -96,8 +96,8 @@ The device's &lt;c&gt;D3D12\_VARIABLE\_SHADING\_RATE\_TIER&lt;/c&gt;: 0 none, 1 
 [line 97](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/D3D12.cs#L97)
 
 &lt;summary&gt;
-A compute pass from shader bytecode -- DXIL signed by &lt;c&gt;dxc&lt;/c&gt;, or DXBC -- against the
-root signature every pass shares: &lt;c&gt;Texture2D&lt;/c&gt; t0-t7, &lt;c&gt;RWTexture2D&lt;/c&gt; u0-u7, a
+A compute pass from shader bytecode, DXIL signed by &lt;c&gt;dxc&lt;/c&gt; or DXBC. Its root signature
+is the one every pass shares: &lt;c&gt;Texture2D&lt;/c&gt; t0-t7, &lt;c&gt;RWTexture2D&lt;/c&gt; u0-u7, a
 &lt;c&gt;cbuffer&lt;/c&gt; b0 of up to 256 bytes, samplers s0 (point, clamp) and s1 (linear, clamp).
 The pipeline is built on the render thread; &lt;see cref="ComputePassState"/&gt; says whether it
 was.
@@ -158,10 +158,10 @@ Whether a pass was built on the render thread.
 
 &lt;summary&gt;
 One dispatch of a pass, executed at once. Call it where the textures read hold this frame's
-image -- from a camera's own command buffer after they are drawn, or from &lt;c&gt;OnRenderImage&lt;/c&gt;:
-a render event issued from a camera's command buffer reads this frame (measured in Unity
-2019.4 with every graphics jobs mode, 2026-10-01; an earlier "a frame late" was the delay of a
-texture with MSAA, which Unity resolves only at the camera's end).
+image: from a camera's own command buffer after they are drawn, or from &lt;c&gt;OnRenderImage&lt;/c&gt;.
+A render event issued from a camera's command buffer reads this frame (measured in Unity
+2019.4 with every graphics jobs mode, 2026-10-01). A texture with MSAA is resolved only at the
+camera's end, so read it after that.
 The write textures hold the result when it returns, or with &lt;paramref name="nextFrame"/&gt; at
 the pass's next dispatch, which lets the pass run beside the rest of the frame. At most 32
 dispatches a frame.

@@ -2,14 +2,14 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/HarmonyHooks.cs)
 
-### struct `ReDefinition.Core.HarmonyHook`
+## struct `ReDefinition.Core.HarmonyHook`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/HarmonyHooks.cs#L13)
 
-One Harmony patch of a bundled mod: the method patched, and the names of
-the static hooks on the class that installs it -- null where it has none of
-that kind; and where their order among other patches of the same method
-matters, the priority of its prefix and of its postfix (Harmony's Priority:
+One Harmony patch of a bundled mod. It holds the method patched and the names of
+the static hooks on the class that installs it, null where it has none of
+that kind. Where the order among other patches of the same method
+matters, it holds the priority of its prefix and of its postfix (Harmony's Priority:
 First 800, Normal 400, Last 0; -1 for Harmony's own).
 
 ### field `ReDefinition.Core.HarmonyHook.Target`
@@ -67,7 +67,7 @@ A hook whose order among other patches does not matter: both priorities Harmony'
 
 A hook with its priorities given, and optionally a transpiler.
 
-### class `ReDefinition.Core.HarmonyHooks`
+## class `ReDefinition.Core.HarmonyHooks`
 
 [line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/HarmonyHooks.cs#L46)
 

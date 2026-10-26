@@ -2,77 +2,77 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs)
 
-### struct `ReDefinition.Raytracing.RtSettings`
+## struct `ReDefinition.Raytracing.RtSettings`
 
-[line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L11)
+[line 12](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L12)
 
 What the raytracing of a camera does, as the settings choose it.
 
 ### field `ReDefinition.Raytracing.RtSettings.Shadows`
 
-[line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L15)
+[line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L16)
 
 The passes: the sun's raytraced shadow, the occlusion (set with Diffuse, read nowhere on its own), the
 diffuse light and the reflections; the denoiser, where Ray Reconstruction does not denoise instead.
 
 ### field `ReDefinition.Raytracing.RtSettings.Occlusion`
 
-[line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L16)
+[line 17](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L17)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtSettings.Diffuse`
 
-[line 17](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L17)
+[line 18](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L18)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtSettings.Reflections`
 
-[line 18](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L18)
+[line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L19)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtSettings.Denoise`
 
-[line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L19)
+[line 20](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L20)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtSettings.Bounces`
 
-[line 22](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L22)
+[line 23](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L23)
 
 The diffuse light's bounces, the occlusion's reach in metres, and the luminance a single sample is clamped
 to (RtCommon.hlsli, BOUNCES, AO\_DISTANCE, SAMPLE\_CLAMP; 0 for no clamp).
 
 ### field `ReDefinition.Raytracing.RtSettings.OcclusionDistance`
 
-[line 23](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L23)
+[line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L24)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtSettings.Clamp`
 
-[line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L24)
+[line 25](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L25)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Raytracing.RtSettings.Full`
 
-[line 27](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L27)
+[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L28)
 
 Everything on, two bounces, the occlusion to 2 m, samples clamped at 20.
 
-### class `ReDefinition.Raytracing.RtCamera`
+## class `ReDefinition.Raytracing.RtCamera`
 
-[line 47](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L47)
+[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L48)
 
-The raytracing of one camera (docs/development/raytracing.md, "How the frame
-goes"). On the scene camera: in OnPreCull the scene's instances of this frame; in
-the game (TraceBeforeLighting) the depth and G-buffer copied in the camera's own
-command stream before its lighting and the raytracing started on the proxy there,
-its results read by this frame's lighting. The test players can trace after the
+The raytracing of one camera (docs/development/flow-raytracing.md, "How the frame
+goes"). On the scene camera, OnPreCull hands over the scene's instances of this frame.
+In the game (TraceBeforeLighting) the depth and G-buffer are copied in the camera's own
+command stream before its lighting, and the raytracing starts on the proxy there.
+This frame's lighting reads its results. The test players can trace after the
 frame instead (RtLateTrace), its results carried over to the next frame's lighting.
 
 What depends on KSP comes in through the fields below: the sources of the scene,
@@ -81,83 +81,83 @@ the frame was rendered with.
 
 ### field `ReDefinition.Raytracing.RtCamera.Scene`
 
-[line 50](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L50)
+[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L51)
 
 The camera's raytracing scene, filled each frame from its sources, and the passes it runs.
 
 ### field `ReDefinition.Raytracing.RtCamera.Settings`
 
-[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L51)
+[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L52)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.ShaderSource`
 
-[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L55)
+[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L56)
 
 The shaders: the capture, the screen-space shadows, the deferred reflections;
 the compute shader that gathers the GPU's instances.
 
 ### field `ReDefinition.Raytracing.RtCamera.ComputeSource`
 
-[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L56)
+[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L57)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.Sun`
 
-[line 58](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L58)
+[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L59)
 
 Towards the sun, and its angular radius in w; its colour; the sky's.
 
 ### field `ReDefinition.Raytracing.RtCamera.SunColor`
 
-[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L59)
+[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L60)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.SunLight`
 
-[line 62](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L62)
+[line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L63)
 
 The sun's light, whose screen-space mask alone takes the raytraced visibility;
 null for every directional light's.
 
 ### field `ReDefinition.Raytracing.RtCamera.SkyColor`
 
-[line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L63)
+[line 64](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L64)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.SkyNeutral`
 
-[line 65](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L65)
+[line 66](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L66)
 
 How much of its colour the sky's light loses (RtCommon.hlsli, SkyLight): 0 keeps it.
 
 ### field `ReDefinition.Raytracing.RtCamera.CloudShadowCheck`
 
-[line 68](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L68)
+[line 69](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L69)
 
 -redefinitionProbeCloudShadow: the sun's visibility is the cloud layer's transmittance
 alone, to compare with EVE's own cloud shadow (the probe's shadow mask dump).
 
 ### field `ReDefinition.Raytracing.RtCamera.Clouds`
 
-[line 72](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L72)
+[line 73](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L73)
 
 The main body's cloud layer: fills the packet's cloud constants (RtFramePacket.clouds)
 and gives its map's native texture (RT\_INPUT\_CLOUDS); zero for none.
 
 ### field `ReDefinition.Raytracing.RtCamera.Environment`
 
-[line 78](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L78)
+[line 79](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L79)
 
 The sky as a cube map, or null for the sky's colour.
 
 ### field `ReDefinition.Raytracing.RtCamera.WorldShift`
 
-[line 82](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L82)
+[line 83](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L83)
 
 Where a point of this frame's world was in the previous frame's: previous = this +
 shift, for what is near the camera, and for the bodies and what stands on them,
@@ -165,53 +165,47 @@ which KSP moves apart under Krakensbane.
 
 ### field `ReDefinition.Raytracing.RtCamera.WorldShiftFar`
 
-[line 83](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L83)
+[line 84](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L84)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RenderedProjection`
 
-[line 86](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L86)
+[line 87](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L87)
 
 The projection this frame was rendered with, jitter and all; the same without the
 jitter, and the jitter in pixels.
 
 ### field `ReDefinition.Raytracing.RtCamera.UnjitteredProjection`
 
-[line 87](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L87)
+[line 88](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L88)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.Jitter`
 
-[line 88](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L88)
+[line 89](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L89)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.Body`
 
-[line 91](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L91)
+[line 92](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L92)
 
 The main body's centre in the world and its radius, which the sun's rays test
 as a sphere; radius 0 for none.
 
 ### field `ReDefinition.Raytracing.RtCamera.Sea`
 
-[line 95](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L95)
+[line 96](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L96)
 
 The sea's frame fixed to the main body, for the waves (RtCommon.hlsli,
-MakeSeaFrame): a point on the sea relative to the camera, and its east and north,
-world space; false for none, where the waves take the plane under the camera.
-
-### delegate `ReDefinition.Raytracing.RtCamera.SeaFrameSource`
-
-[line 101](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L101)
-
-The type of Sea: a delegate, as a Func cannot have out parameters.
+MakeSeaFrame). It gives a point on the sea relative to the camera, and its east and north,
+world space. It returns false for none, where the waves take the plane under the camera.
 
 ### field `ReDefinition.Raytracing.RtCamera.WaterNormalsShown`
 
-[line 105](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L105)
+[line 106](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L106)
 
 For the light probe's check that the waves stay on the water: the water's trace
 gives its normals, the waves' time held, and the sea's frame left out (the plane
@@ -219,60 +213,60 @@ under the camera) where wanted.
 
 ### field `ReDefinition.Raytracing.RtCamera.WaveTimeHeld`
 
-[line 106](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L106)
+[line 107](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L107)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.SeaFrameLeftOut`
 
-[line 107](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L107)
+[line 108](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L108)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.DeferredSmoothness`
 
-[line 110](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L110)
+[line 111](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L111)
 
 For the light probe: the G-buffer's smoothness as Deferred wrote it, without
 LegacySmoothness, to compare.
 
 ### field `ReDefinition.Raytracing.RtCamera.SurfacesAsDeferred`
 
-[line 113](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L113)
+[line 114](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L114)
 
 For the light probe: the surfaces' shine as Deferred's G-buffer gives it, to compare
 with the shine their materials mean (SurfaceIntent).
 
 ### field `ReDefinition.Raytracing.RtCamera.SurfaceView`
 
-[line 116](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L116)
+[line 117](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L117)
 
 The surfaces' shine as a coloured overlay (the diagnostics window, Capture & log):
 ReDefinitionDeferredReflections.shader, \_ReDefinitionSurfaceView.
 
 ### field `ReDefinition.Raytracing.RtCamera.OceanDiscsHeldOff`
 
-[line 119](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L119)
+[line 120](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L120)
 
 For the light probe: without the discs added to Scatterer's ocean, or without
 the reflections handed to it through ssrOutput, to compare.
 
 ### field `ReDefinition.Raytracing.RtCamera.OceanHandoffHeldOff`
 
-[line 120](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L120)
+[line 121](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L121)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Raytracing.RtCamera.ResetProbeSwitches`
 
-[line 124](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L124)
+[line 125](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L125)
 
 The light probe's switches above off, as on a scene's start: a probe's coroutine
 left by a scene change does not get to switch them back.
 
 ### field `ReDefinition.Raytracing.RtCamera.LegacySmoothness`
 
-[line 137](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L137)
+[line 138](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L138)
 
 Whether the G-buffer's smoothness is Deferred's from KSP's legacy part shaders,
 which the raytracing takes as their highlight (RtCommon.hlsli, LegacySmoothness):
@@ -280,7 +274,7 @@ the game's; a test's G-buffer is Unity's own.
 
 ### field `ReDefinition.Raytracing.RtCamera.Lights`
 
-[line 142](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L142)
+[line 143](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L143)
 
 The bodies the sun lights, as lights (RtReflectors in the game): fills the
 packet's lights -- towards each, its angular radius, its radiance linear and how
@@ -289,21 +283,21 @@ None by default.
 
 ### field `ReDefinition.Raytracing.RtCamera.NightLight`
 
-[line 145](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L145)
+[line 146](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L146)
 
 How much of Unity's ambient light stays as the least light a raytraced point
 gets, 0 to 1 (KSP's night light: the player's Night light). All by default.
 
 ### field `ReDefinition.Raytracing.RtCamera.PlanetAlbedo`
 
-[line 148](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L148)
+[line 149](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L149)
 
 The main body's albedo, linear: rays that miss the scene and meet its sphere
 (Body) take the sun's and the lights' light on it times this.
 
 ### field `ReDefinition.Raytracing.RtCamera.OceanReflections`
 
-[line 152](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L152)
+[line 153](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L153)
 
 Whether Scatterer's ocean takes its reflections from the raytracing this frame:
 where Deferred's screen-space reflections give way to the raytraced ones, the
@@ -311,20 +305,20 @@ ocean, which reads theirs (ssrOutput), would show whatever they last held.
 
 ### field `ReDefinition.Raytracing.RtCamera.SunMirror`
 
-[line 154](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L154)
+[line 155](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L155)
 
 How strongly water mirrors the sun's disc, 1 as it is (RtCommon.hlsli, SUN\_MIRROR).
 
 ### field `ReDefinition.Raytracing.RtCamera.StockWater`
 
-[line 157](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L157)
+[line 158](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L158)
 
 Whether the main body's sea is KSP's own, which the reflections take as water by
 its level (RtCommon.hlsli, STOCK\_WATER; ReDefinitionDeferredReflections.shader).
 
 ### field `ReDefinition.Raytracing.RtCamera.AmbientProbe`
 
-[line 161](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L161)
+[line 162](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L162)
 
 Unity's ambient light, which its shading adds by itself: the raytraced light
 added to the frame is this much less. Handed over facing up, sideways and down.
@@ -332,87 +326,87 @@ The probe Unity shades with: RenderSettings.ambientProbe holds only a baked one.
 
 ### field `ReDefinition.Raytracing.RtCamera.AmbientDirections`
 
-[line 167](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L167)
+[line 168](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L168)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.ambientValues`
 
-[line 168](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L168)
+[line 169](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L169)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.ReconstructionLease`
 
-[line 174](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L174)
+[line 175](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L175)
 
 Unity's frame count at which the upscaler last asked for DLSS Ray
-Reconstruction's frames: until the frame after it, they go undenoised, as Ray
+Reconstruction's frames. Until the frame after it, they go undenoised, as Ray
 Reconstruction denoises the finished frame, and make its guides from their
-surfaces (UpscalerRig.Reconstruction.cs). A lease, so that nothing holds it on
+surfaces (UpscalerRig.Reconstruction.cs). It is a lease, so that nothing holds it on
 once the upscaler stops asking.
 
 ### field `ReDefinition.Raytracing.RtCamera.reconstructedBefore`
 
-[line 175](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L175)
+[line 176](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L176)
 
 (with the comment of the run above)
 
 ### property `ReDefinition.Raytracing.RtCamera.GuidesFrame`
 
-[line 178](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L178)
+[line 179](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L179)
 
 The last frame that made the guides: Unity's frame count, the packet's index,
 its camera-relative clip-to-world.
 
 ### property `ReDefinition.Raytracing.RtCamera.GuidesIndex`
 
-[line 180](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L180)
+[line 181](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L181)
 
 The packet index of the frame that made the guides, which Ray Reconstruction's packet names.
 
 ### field `ReDefinition.Raytracing.RtCamera.GuidesClipToWorld`
 
-[line 182](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L182)
+[line 183](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L183)
 
 That frame's camera-relative clip-to-world as its packet had it, for Ray Reconstruction's packet.
 
 ### property `ReDefinition.Raytracing.RtCamera.Current`
 
-[line 184](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L184)
+[line 185](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L185)
 
 The raytraced camera, while one is on.
 
 ### property `ReDefinition.Raytracing.RtCamera.Camera`
 
-[line 186](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L186)
+[line 187](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L187)
 
 The Unity camera this traces for, the component's own.
 
 ### field `ReDefinition.Raytracing.RtCamera.Cut`
 
-[line 188](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L188)
+[line 189](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L189)
 
 Whether this frame is a cut: the camera jumped, the history is not its.
 
 ### field `ReDefinition.Raytracing.RtCamera.MotionVectors`
 
-[line 190](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L190)
+[line 191](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L191)
 
 The camera's motion vectors, where they are rendered and correct.
 
 ### field `ReDefinition.Raytracing.RtCamera.TraceBeforeLighting`
 
-[line 195](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L195)
+[line 196](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L196)
 
-Trace each frame after its G-buffer (deferred) or depth texture (forward) and
-before its lighting, so that the lighting reads this frame's signals: nothing is
+Whether to trace each frame after its G-buffer (deferred) or depth texture (forward) and
+before its lighting. Then the lighting reads this frame's signals: nothing is
 carried from the frame before, and nothing is missing where the frame before did
-not see. Otherwise after the frame, for the next one (OnRenderImage).
+not see. Otherwise the trace runs after the frame, for the next one (OnRenderImage).
 
 ### field `ReDefinition.Raytracing.RtCamera.BeforeTrace`
 
-[line 199](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L199)
+[line 200](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L200)
 
 Called before the trace reads the camera's projection in OnPreRender: whatever
 jitters it (the upscaler's CameraRedirect) applies its offset now, as Unity
@@ -420,55 +414,52 @@ orders the components' OnPreRender as it likes.
 
 ### field `ReDefinition.Raytracing.RtCamera.traceEvent`
 
-[line 200](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L200)
+[line 201](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L201)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.traceAttached`
 
-[line 201](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L201)
+[line 202](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L202)
 
 (with the comment of the run above)
 
 ### property `ReDefinition.Raytracing.RtCamera.Problem`
 
-[line 204](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L204)
+[line 205](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L205)
 
 Why the raytracing does not run on this camera (the proxy not ready, the shaders missing); null where it runs.
 
 ### property `ReDefinition.Raytracing.RtCamera.LastSignals`
 
-[line 206](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L206)
+[line 207](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L207)
 
 The passes the last packet asked for, as RtNative's Signal constants.
 
 ### field `ReDefinition.Raytracing.RtCamera.PassTimings`
 
-[line 209](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L209)
+[line 210](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L210)
 
 Each pass's GPU time in milliseconds as the proxy last measured it, filled by Status (sun, occlusion,
 diffuse, reflections, ..., denoiser at 6).
 
 ### field `ReDefinition.Raytracing.RtCamera.cam`
 
-[line 215](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L215)
+[line 213](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L213)
 
-The camera; the capture material with ReDefinitionRtCapture.shader's passes; the screen-space shadows and
-deferred reflections put in Unity's place (RtLighting); the trace's command buffer, the G-buffer's copy
-after it is filled, the forward light; the sun mask's flag on and off around the sun's screen-space mask,
-and the light they are on.
+The camera this component raytraces for.
 
 ### field `ReDefinition.Raytracing.RtCamera.capture`
 
-[line 216](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L216)
+[line 215](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L215)
 
-(with the comment of the run above)
+The capture material with ReDefinitionRtCapture.shader's passes.
 
 ### field `ReDefinition.Raytracing.RtCamera.shadows`
 
 [line 217](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L217)
 
-(with the comment of the run above)
+The screen-space shadows and deferred reflections put in Unity's place (RtLighting).
 
 ### field `ReDefinition.Raytracing.RtCamera.reflections`
 
@@ -478,105 +469,105 @@ and the light they are on.
 
 ### field `ReDefinition.Raytracing.RtCamera.command`
 
-[line 219](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L219)
-
-(with the comment of the run above)
-
-### field `ReDefinition.Raytracing.RtCamera.gbufferCopy`
-
 [line 220](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L220)
 
-(with the comment of the run above)
+The trace's command buffer, the G-buffer's copy after it is filled, the forward light.
 
-### field `ReDefinition.Raytracing.RtCamera.forwardLight`
+### field `ReDefinition.Raytracing.RtCamera.gbufferCopy`
 
 [line 221](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L221)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Raytracing.RtCamera.maskOn, maskOff`
+### field `ReDefinition.Raytracing.RtCamera.forwardLight`
 
 [line 222](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L222)
 
 (with the comment of the run above)
 
+### field `ReDefinition.Raytracing.RtCamera.maskOn, maskOff`
+
+[line 224](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L224)
+
+The sun mask's flag on and off around the sun's screen-space mask, and the light they are on.
+
 ### field `ReDefinition.Raytracing.RtCamera.maskedLight`
 
-[line 223](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L223)
+[line 225](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L225)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Raytracing.RtCamera.ShadowFadePass`
 
-[line 228](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L228)
+[line 230](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L230)
 
-How Unity fades the sun's shadow out towards its shadow distance in forward
-rendering, which only the GPU knows: written after the sun's screen-space shadows
-(ReDefinitionRtCapture.shader, fragShadowFade), read back a frame or two later,
-and kept in the camera's own frame, where Unity's fade does not move with it.
+The pass of ReDefinitionRtCapture.shader (fragShadowFade) that writes how Unity fades the sun's shadow out
+towards its shadow distance in forward rendering, which only the GPU knows. It runs after the sun's
+screen-space shadows. The result is read back a frame or two later, and kept in the camera's own frame,
+where Unity's fade does not move with it.
 
 ### constant `ReDefinition.Raytracing.RtCamera.MeadowShade`
 
-[line 235](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L235)
+[line 237](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L237)
 
-The light a meadow's blades keep from its ground, measured at the launch pad on the RTX A4500 with the
-blades letting through half the sun (rtFoliageTransmission 0.5): the terrain past Parallax's grass
-about the vessel as bright as the terrain in it, 0.99 of it by day and 0.94 in the evening (medians of
-eleven views from 150 m to 4 km, single views 0.81 to 1.10; 2026-10-25; 0.77 before, when the rays saw
-the grass's shadow only near the camera, RtCommon.hlsli, RayOrigin). Into the ground's albedo, for the
-sun and the sky alike.
+The light a meadow's blades keep from its ground. Measured at the launch pad on the RTX A4500, 2026-10-25,
+with the blades letting through half the sun (rtFoliageTransmission 0.5). The terrain past Parallax's grass
+about the vessel is as bright as the terrain in it: 0.99 of it by day and 0.94 in the evening. Medians of
+eleven views from 150 m to 4 km, single views 0.81 to 1.10. When the rays saw the grass's
+shadow only near the camera (RtCommon.hlsli, RayOrigin), it was 0.77. It goes into the ground's
+albedo for sun and sky alike.
 
 ### field `ReDefinition.Raytracing.RtCamera.MeadowShadeProbe`
 
-[line 236](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L236)
+[line 238](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L238)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.MeadowFrom`
 
-[line 240](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L240)
+[line 242](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L242)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.fadeGrab`
 
-[line 244](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L244)
+[line 246](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L246)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.fadeTexture`
 
-[line 245](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L245)
+[line 247](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L247)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.fadeDone`
 
-[line 246](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L246)
+[line 248](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L248)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.fadeGrabbed, fadeReading`
 
-[line 247](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L247)
+[line 249](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L249)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.fadeGrabbedView, fadeReadView`
 
-[line 248](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L248)
+[line 250](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L250)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.fadeCentre, fadeScale`
 
-[line 249](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L249)
+[line 251](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L251)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.drawnSunColour`
 
-[line 253](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L253)
+[line 255](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L255)
 
 The sun's colour while this camera draws: Scatterer changes it for the local
 cameras only, by the eclipse and the atmosphere's extinction, and sets it back
@@ -584,350 +575,343 @@ after them (SunlightModulator).
 
 ### field `ReDefinition.Raytracing.RtCamera.drawnSunFrame`
 
-[line 254](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L254)
+[line 256](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L256)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.forwardEvent`
 
-[line 255](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L255)
+[line 257](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L257)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.forwardMaterial`
 
-[line 256](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L256)
+[line 258](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L258)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.screenQuad`
 
-[line 257](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L257)
+[line 259](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L259)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.flagOn`
 
-[line 258](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L258)
+[line 260](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L260)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.flagOff`
 
-[line 259](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L259)
+[line 261](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L261)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.ring`
 
-[line 262](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L262)
+[line 264](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L264)
 
 One for every camera raytracing attaches to, in turn: a ring is never freed
 (PacketRing), so one per attach would be left behind with each.
 
 ### field `ReDefinition.Raytracing.RtCamera.packet`
 
-[line 263](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L263)
+[line 265](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L265)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.depth, gbuffer0, gbuffer1, gbuffer2, motion, environment`
 
-[line 264](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L264)
+[line 266](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L266)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.sun, diffuse, specular, forward, forwardRatio`
 
-[line 265](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L265)
+[line 267](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L267)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.surface, surfaceMode`
 
-[line 267](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L267)
+[line 269](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L269)
 
 The surfaces as their materials mean them, and how each was found (SurfaceIntent).
 
 ### field `ReDefinition.Raytracing.RtCamera.surfaceHandle, surfaceModeHandle`
 
-[line 268](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L268)
+[line 270](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L270)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanDepth, oceanSurface1, oceanSurface2, oceanTraced, oceanReflections`
 
-[line 271](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L271)
+[line 273](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L273)
 
 Scatterer's ocean as a surface, its raytraced reflections, and those as the
 ocean reads them.
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanDepthHandle, oceanSurface1Handle, oceanSurface2Handle, oceanTracedHandle`
 
-[line 272](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L272)
+[line 274](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L274)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanCommand`
 
-[line 273](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L273)
+[line 275](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L275)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanAttached`
 
-[line 274](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L274)
+[line 276](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L276)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanMode`
 
-[line 276](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L276)
+[line 278](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L278)
 
 Whose sea takes the raytraced reflections: 0 none, 1 KSP's, 2 Scatterer's.
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanDiscs`
 
-[line 279](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L279)
+[line 281](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L281)
 
 The sun's and the moons' discs added to Scatterer's ocean once it is drawn
 (OceanDiscsEvent; ReDefinitionRtCapture.shader, fragOceanDiscs).
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanDiscsAttached`
 
-[line 280](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L280)
+[line 282](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L282)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.oceanPacket`
 
-[line 281](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L281)
+[line 283](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L283)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.depthHandle, gbuffer0Handle, gbuffer1Handle, gbuffer2Handle, motionHandle, environmentHandle`
 
-[line 284](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L284)
+[line 286](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L286)
 
 The targets' native textures, taken once as they are made: GetNativeTexturePtr
 waits for the render thread.
 
 ### field `ReDefinition.Raytracing.RtCamera.sunHandle, diffuseHandle, specularHandle, forwardHandle, forwardRatioHandle`
 
-[line 285](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L285)
+[line 287](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L287)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.gather`
 
-[line 288](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L288)
+[line 290](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L290)
 
 The GPU's instances gathered for the proxy (ReDefinitionRtScatter.compute), and
 the append buffers' counts.
 
 ### field `ReDefinition.Raytracing.RtCamera.gatherKernel`
 
-[line 289](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L289)
+[line 291](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L291)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.gatherLooked`
 
-[line 290](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L290)
+[line 292](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L292)
 
 (with the comment of the run above)
 
-### class `ReDefinition.Raytracing.RtCamera.CountRead`
-
-[line 293](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L293)
-
-A read-back of the counts: the buffers it counted, in their order. Kept and
-used again, with its callback, so that a frame's request allocates nothing.
-
 ### field `ReDefinition.Raytracing.RtCamera.CountRead.Buffers`
 
-[line 296](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L296)
+[line 298](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L298)
 
 The buffers counted in their order, how many of them, and the callback that reads the counts (CountsRead).
 
 ### field `ReDefinition.Raytracing.RtCamera.CountRead.Count`
 
-[line 297](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L297)
+[line 299](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L299)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.CountRead.Done`
 
-[line 298](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L298)
+[line 300](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L300)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.countReads`
 
-[line 302](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L302)
+[line 304](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L304)
 
 The read-backs in flight, and those done.
 
 ### field `ReDefinition.Raytracing.RtCamera.idleCountReads`
 
-[line 303](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L303)
+[line 305](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L305)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.gpuInstances`
 
-[line 304](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L304)
+[line 306](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L306)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.gpuInstancesHandle`
 
-[line 305](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L305)
+[line 307](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L307)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.gpuCounts`
 
-[line 306](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L306)
+[line 308](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L308)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.width, height`
 
-[line 307](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L307)
+[line 309](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L309)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.frameIndex`
 
-[line 308](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L308)
+[line 310](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L310)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.haveHistory`
 
-[line 309](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L309)
+[line 311](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L311)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.gbufferReady`
 
-[line 310](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L310)
+[line 312](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L312)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.previousWorldToClip`
 
-[line 311](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L311)
+[line 313](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L313)
 
 camera-relative, of the previous frame
 
 ### field `ReDefinition.Raytracing.RtCamera.previousPosition`
 
-[line 312](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L312)
+[line 314](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L314)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.renderedProjection`
 
-[line 313](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L313)
+[line 315](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L315)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.position`
 
-[line 314](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L314)
+[line 316](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L316)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.statusText`
 
-[line 315](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L315)
+[line 317](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L317)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.generation`
 
-[line 316](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L316)
+[line 318](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L318)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.statusFrame`
 
-[line 317](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L317)
+[line 319](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L319)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtOn`
 
-[line 321](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L321)
+[line 323](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L323)
 
 The lighting shaders' flags: on around this camera's rendering, the sun's mask taking the raytraced
 visibility, and which raytraced light to use (x diffuse, y reflections, z the night light kept).
 
 ### field `ReDefinition.Raytracing.RtCamera.RtSunMask`
 
-[line 322](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L322)
+[line 324](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L324)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtLight`
 
-[line 323](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L323)
+[line 325](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L325)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.AmbientColour`
 
-[line 330](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L330)
+[line 332](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L332)
 
-The raytraced diffuse light's colour (ReDefinitionDeferredReflections.shader): 0 its
-own; up to 1, that much of Deferred's limit on its ambient light's tint (its
-ambientTint); from 1 to 2, more and more in the colour of Deferred's own ambient
-light, its strength kept; from 2 to 3, more and more grey.
+The raytraced diffuse light's colour (ReDefinitionDeferredReflections.shader). At 0 it is its
+own. Up to 1, it takes that much of Deferred's limit on its ambient light's tint (its
+ambientTint). From 1 to 2, it is more and more in the colour of Deferred's own ambient
+light, its strength kept. From 2 to 3, it is more and more grey.
 -redefinitionProbeRtAmbientTint &lt;value&gt; sets it for a probe's run.
-The player's choice (RtKsp, RaytracingLightColour).
+It is the player's choice (RtKsp, RaytracingLightColour).
 
 ### field `ReDefinition.Raytracing.RtCamera.probeAmbientTint`
 
-[line 331](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L331)
+[line 333](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L333)
 
 (with the comment of the run above)
 
 ### property `ReDefinition.Raytracing.RtCamera.AmbientTintLimit`
 
-[line 334](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L334)
+[line 336](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L336)
 
 The light colour in effect: the probe's where given, otherwise the player's, 0 to 3.
 
 ### method `ReDefinition.Raytracing.RtCamera.ProbeAmbientTint`
 
-[line 340](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L340)
+[line 342](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L342)
 
 -redefinitionProbeRtAmbientTint's value, clamped to 0 to 3; -1 where it is not given.
 
 ### field `ReDefinition.Raytracing.RtCamera.RtOcean`
 
-[line 350](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L350)
+[line 352](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L352)
 
 The ocean's traced reflections for the deferred reflections, Scatterer's ocean's input of screen-space
 reflections, and KSP's sea as a sphere (centre and radius; radius 0 where the sea is not KSP's).
 
 ### field `ReDefinition.Raytracing.RtCamera.SsrOutput`
 
-[line 351](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L351)
+[line 353](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L353)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.WaterSphereId`
 
-[line 352](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L352)
+[line 354](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L354)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Raytracing.RtCamera.OceanEvent`
 
-[line 356](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L356)
+[line 358](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L358)
 
 Scatterer's ocean draws its G-buffer after the forward opaque pass and is shaded
 after the opaque image effects (OceanCommandBuffer); Deferred's screen-space
@@ -935,294 +919,294 @@ reflections read that G-buffer before them, where this goes too.
 
 ### constant `ReDefinition.Raytracing.RtCamera.OceanDiscsEvent`
 
-[line 359](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L359)
+[line 361](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L361)
 
 Scatterer's ocean is shaded after the opaque image effects, its atmosphere over it
 after the transparent pass (OceanRenderingHook): between the two.
 
 ### constant `ReDefinition.Raytracing.RtCamera.OceanDiscsPass`
 
-[line 360](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L360)
+[line 362](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L362)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Raytracing.RtCamera.SurfacePass`
 
-[line 362](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L362)
+[line 364](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L364)
 
 The surfaces written back into the G-buffer (ReDefinitionRtCapture.shader, fragSurface).
 
 ### constant `ReDefinition.Raytracing.RtCamera.MeadowPass`
 
-[line 363](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L363)
+[line 365](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L365)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Raytracing.RtCamera.SurfaceViewPass`
 
-[line 364](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L364)
+[line 366](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L366)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Raytracing.RtCamera.UnbakeAmbientPass`
 
-[line 367](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L367)
+[line 369](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L369)
 
 KSP's flat ambient light taken out of the light buffer where a surface's own
 G-buffer pass put it (ReDefinitionRtCapture.shader, fragUnbakeAmbient).
 
 ### field `ReDefinition.Raytracing.RtCamera.unbakeAmbient`
 
-[line 368](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L368)
+[line 370](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L370)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.FlatAmbientId`
 
-[line 369](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L369)
+[line 371](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L371)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.surfaceView`
 
-[line 370](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L370)
+[line 372](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L372)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.surfaceViewAttached`
 
-[line 371](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L371)
+[line 373](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L373)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.SurfaceId`
 
-[line 372](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L372)
+[line 374](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L374)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.SurfaceModeId`
 
-[line 373](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L373)
+[line 375](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L375)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.OceanFrameId`
 
-[line 374](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L374)
+[line 376](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L376)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.OceanScreenToWorldId`
 
-[line 375](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L375)
+[line 377](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L377)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtPrevViewProj`
 
-[line 376](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L376)
+[line 378](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L378)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtTexel`
 
-[line 377](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L377)
+[line 379](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L379)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtOffsetNear`
 
-[line 378](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L378)
+[line 380](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L380)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtOffsetFar`
 
-[line 379](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L379)
+[line 381](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L381)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtSun`
 
-[line 380](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L380)
+[line 382](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L382)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtDiffuse`
 
-[line 381](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L381)
+[line 383](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L383)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtSpecular`
 
-[line 382](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L382)
+[line 384](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L384)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtCube`
 
-[line 383](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L383)
+[line 385](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L385)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtForward`
 
-[line 384](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L384)
+[line 386](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L386)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtForwardRatio`
 
-[line 385](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L385)
+[line 387](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L387)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.RtFrameCopy`
 
-[line 386](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L386)
+[line 388](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L388)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Raytracing.RtCamera.RelightPass`
 
-[line 388](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L388)
+[line 390](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L390)
 
 ReDefinitionRtForwardLight.shader's pass that relights the frame by its own colour.
 
 ### field `ReDefinition.Raytracing.RtCamera.RtCubeHdr`
 
-[line 389](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L389)
+[line 391](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L391)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.GatherEye`
 
-[line 391](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L391)
+[line 393](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L393)
 
 The gather pass of the GPU's instances (GatherGpuInstances).
 
 ### field `ReDefinition.Raytracing.RtCamera.GatherOut`
 
-[line 392](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L392)
+[line 394](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L394)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.GatherCounts`
 
-[line 393](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L393)
+[line 395](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L395)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.GatherSource`
 
-[line 394](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L394)
+[line 396](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L396)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.GatherCountIndex`
 
-[line 395](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L395)
+[line 397](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L397)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.GatherCapacity`
 
-[line 396](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L396)
+[line 398](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L398)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Raytracing.RtCamera.GatherFirst`
 
-[line 397](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L397)
+[line 399](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L399)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Raytracing.RtCamera.Awake`
 
-[line 400](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L400)
+[line 402](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L402)
 
 The camera and the frame packets; the packet ring, shared by every raytraced camera, made once.
 
 ### method `ReDefinition.Raytracing.RtCamera.OnEnable`
 
-[line 412](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L412)
+[line 414](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L414)
 
 Makes the materials, command buffers and flags and attaches them to the camera; where the proxy is not ready
 or the shaders are missing, says why (Problem) and turns itself off again.
 
 ### method `ReDefinition.Raytracing.RtCamera.OnDisable`
 
-[line 491](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L491)
+[line 493](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L493)
 
 Takes everything off the camera, sets Unity's lighting shaders, the sun's shadow and the reflections back,
 and has the proxy let go of what it held for this camera.
 
 ### method `ReDefinition.Raytracing.RtCamera.OnPreCull`
 
-[line 568](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L568)
+[line 570](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L570)
 
-Before the camera culls: the lighting shaders and the sun's mask in place, the scene's instances of this frame
-handed over, the forward light and the G-buffer's copy set up, and the previous frame's results carried to
-this frame's world for the lighting.
+Runs before the camera culls. It puts the lighting shaders and the sun's mask in place and hands over the
+scene's instances of this frame. It sets up the forward light and the G-buffer's copy, and carries the
+previous frame's results to this frame's world for the lighting.
 
 ### method `ReDefinition.Raytracing.RtCamera.OnPostRender`
 
-[line 690](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L690)
+[line 692](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L692)
 
 Unity's reflections back for the cameras after this one.
 
 ### field `ReDefinition.Raytracing.RtCamera.probes`
 
-[line 700](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L700)
-
-Unity's own reflections -- the reflection probes', KSP's on the vessel among them,
-and the sky's -- taken out while this camera draws, where the raytraced
-reflections come into the frame without Deferred's reflections pass (the forward
-light): the surfaces would shine with both. Set back after this camera, for the
-others. The probes looked for once a second.
-
-### field `ReDefinition.Raytracing.RtCamera.probeIntensities`
-
-[line 701](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L701)
-
-(with the comment of the run above)
-
-### field `ReDefinition.Raytracing.RtCamera.probesFound`
-
 [line 702](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L702)
 
-(with the comment of the run above)
+Unity's own reflections are taken out while this camera draws, where the raytraced
+reflections come into the frame without Deferred's reflections pass (the forward
+light): the surfaces would shine with both. They are the reflection probes', KSP's on
+the vessel among them, and the sky's. They are set back after this camera, for the
+others. The probes are looked for once a second.
 
-### field `ReDefinition.Raytracing.RtCamera.heldReflectionIntensity`
+### field `ReDefinition.Raytracing.RtCamera.probeIntensities`
 
 [line 703](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L703)
 
 (with the comment of the run above)
 
+### field `ReDefinition.Raytracing.RtCamera.probesFound`
+
+[line 704](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L704)
+
+(with the comment of the run above)
+
+### field `ReDefinition.Raytracing.RtCamera.heldReflectionIntensity`
+
+[line 705](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L705)
+
+(with the comment of the run above)
+
 ### method `ReDefinition.Raytracing.RtCamera.HoldReflections(bool)`
 
-[line 706](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L706)
+[line 708](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L708)
 
 Holds or gives back Unity's reflections as described above; a call that changes nothing does nothing.
 
 ### method `ReDefinition.Raytracing.RtCamera.OnPreRender`
 
-[line 736](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L736)
+[line 738](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L738)
 
 The projection the frame renders with, after BeforeTrace jittered it, and the trace in the frame where it is
 wanted; otherwise the trace taken off the camera.
 
 ### method `ReDefinition.Raytracing.RtCamera.DetachTrace`
 
-[line 752](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L752)
+[line 754](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L754)
 
 Takes the trace in the frame, and the ocean's, off the camera.
 
 ### method `ReDefinition.Raytracing.RtCamera.TraceThisFrame`
 
-[line 763](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L763)
+[line 765](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L765)
 
 The trace in the camera's own command stream, between its G-buffer or depth
 texture and its lighting, with the jitter it renders with; the lighting shaders
@@ -1230,368 +1214,380 @@ then read its results where they are, for this frame.
 
 ### method `ReDefinition.Raytracing.RtCamera.TraceOcean(bool,bool,CommandBuffer)`
 
-[line 861](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L861)
+[line 859](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L859)
 
-Scatterer's ocean's reflections from the rays, in this frame: its surface from
-its G-buffer into the shape of Unity's, traced as a second frame of the same
+Scatterer's ocean's reflections from the rays, in this frame. Its surface goes from
+its G-buffer into the shape of Unity's. It is traced as a second frame of the same
 camera and scene with the reflections alone, and handed to the ocean where it
 reads Deferred's screen-space reflections (ssrOutput). Where a reflected ray
 meets nothing the weight is 0, and the ocean keeps its own reflection of Scatterer's sky.
-KSP's own sea (`stockSea`) the same way from Unity's G-buffer as the frame's
-trace took it, its reflections whole and undenoised for the reflections' shader
-(\_ReDefinitionRtOcean, ReDefinitionDeferredReflections.shader): traced in the
-frame's own command buffer (`into`), right after the frame, before the
-reflections pass reads it.
+KSP's own sea (`stockSea`) is traced the same way, as StockSeaTraced says.
 
 ### method `ReDefinition.Raytracing.RtCamera.ShowSurfaces(bool)`
 
-[line 926](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L926)
+[line 924](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L924)
 
 The surfaces' overlay over the finished picture, after the image effects
 (ReDefinitionRtCapture.shader, fragSurfaceView).
 
 ### method `ReDefinition.Raytracing.RtCamera.AttachOceanDiscs(bool)`
 
-[line 943](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L943)
+[line 941](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L941)
 
 Scatterer's ocean weighs the reflections it reads (ssrOutput) down from 1 km of the
-camera's height and to nothing from 2 km: the discs the waves mirror go onto it
+camera's height and to nothing from 2 km. The discs the waves mirror go onto it
 once it is drawn instead, through its tonemapper (fragOceanDiscs).
 
 ### method `ReDefinition.Raytracing.RtCamera.EnsureOceanTargets`
 
-[line 966](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L966)
+[line 964](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L964)
 
 The ocean's targets at the frame's size, made anew where the size changed or Unity lost them.
 
 ### method `ReDefinition.Raytracing.RtCamera.ReleaseOceanTargets`
 
-[line 984](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L984)
+[line 982](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L982)
 
 Releases the ocean's targets and forgets their native textures.
 
 ### method `ReDefinition.Raytracing.RtCamera.OnRenderObject`
 
-[line 998](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L998)
+[line 996](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L996)
 
 After this camera's scene, before its OnPostRender, where the sun's colour is
 still the one it drew with.
 
 ### method `ReDefinition.Raytracing.RtCamera.MaskSun(Light)`
 
-[line 1010](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1010)
+[line 1008](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1008)
 
 The mask flag on the sun's light, moved when the sun is another light now.
 While the raytraced visibility makes the sun's shadows, they take all of its light,
-as a shadow does: the traced sky light fills them (KSP's sun keeps a quarter of its
-light in its shadows otherwise, shadow strength 0.75). Set back when the mask moves
+as a shadow does. The traced sky light fills them (KSP's sun keeps a quarter of its
+light in its shadows otherwise, shadow strength 0.75). It is set back when the mask moves
 or the raytracing goes.
 
 ### field `ReDefinition.Raytracing.RtCamera.maskedStrength`
 
-[line 1036](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1036)
+[line 1034](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1034)
 
 The masked light's own shadow strength, set back by UnmaskSun; -1 for none held.
 
 ### constant `ReDefinition.Raytracing.RtCamera.RaytracedCascades`
 
-[line 1049](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1049)
+[line 1043](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1043)
 
 While the rays make the sun's shadows, the shadow maps are used only where the
-raytraced frame did not see a point (RtShadow, ReDefinitionScreenSpaceShadows),
-and by Scatterer's godrays and caustics, EVE's cloud shadows and the vessel's
-shadow for frame generation. Two cascades in place of four took 1.4 ms of the
+raytraced frame did not see a point (RtShadow, ReDefinitionScreenSpaceShadows).
+Scatterer's godrays and caustics, EVE's cloud shadows and the vessel's
+shadow for frame generation use them too. Two cascades in place of four took 1.4 ms of the
 GPU's frame off at the pad, with the 3D scene unchanged against two shots
-without a change (docs/development/performance-findings.md). The distance and
-the resolution stay Scatterer's. Set back when the rays stop, where the value is
-still the one set here. A count set meanwhile -- the player's shadow quality in
-KSP's settings (KspBehaviour.ApplyQuality) -- is what comes back then: more
-than two is held again, one stays as it is (two cannot be told from the count
-set here).
+without a change (measured 2026-10-19). The distance and
+the resolution stay Scatterer's.
 
 ### field `ReDefinition.Raytracing.RtCamera.heldCascades`
 
-[line 1050](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1050)
+[line 1049](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1049)
 
-(with the comment of the run above)
+The count the cascades had before they were held at RaytracedCascades; -1 for none held. They are set back
+when the rays stop, where the value is still the one set here. A count set meanwhile, the player's shadow
+quality in KSP's settings (KspBehaviour.ApplyQuality), is what comes back then: more
+than two is held again, one stays as it is (two cannot be told from the count
+set here).
 
 ### method `ReDefinition.Raytracing.RtCamera.KeepCascades(bool)`
 
-[line 1053](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1053)
+[line 1052](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1052)
 
 Holds the shadow cascades at RaytracedCascades while the rays make the sun's shadows, and sets them back after.
 
 ### method `ReDefinition.Raytracing.RtCamera.GrabShadowFade`
 
-[line 1078](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1078)
+[line 1077](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1077)
 
-Unity's shadow fade of the frame before read back, from the start of this one,
-where the GPU has its texels after that frame; this frame's written in forward
+Reads back Unity's shadow fade of the frame before, from the start of this one,
+where the GPU has its texels after that frame. This frame's is written in forward
 rendering, where Unity fades the screen-space shadows in the surfaces' own passes.
 Unity's deferred lighting fades them itself, and the forward light there takes
 the surface from the G-buffer.
 
 ### method `ReDefinition.Raytracing.RtCamera.ShadowFadeRead(AsyncGPUReadbackRequest)`
 
-[line 1100](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1100)
+[line 1099](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1099)
 
 \_LightShadowData's scale and bias, and unity\_ShadowFadeCenterAndType's centre in
 the camera's frame as it was then (UnityShadowLibrary.cginc).
 
 ### method `ReDefinition.Raytracing.RtCamera.UnmaskSun`
 
-[line 1113](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1113)
+[line 1112](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1112)
 
 Takes the mask's flags off the sun's light and gives it back its shadow strength and cascades.
 
 ### field `ReDefinition.Raytracing.RtCamera.lateTrace`
 
-[line 1131](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1131)
+[line 1130](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1130)
 
-The trace after the frame, for the next one, through RtLateTrace's OnRenderImage:
-a component of its own, as a camera with any OnRenderImage draws into a texture
+The trace after the frame, for the next one, through RtLateTrace's OnRenderImage.
+It is a component of its own, as a camera with any OnRenderImage draws into a texture
 of Unity's in between and copies it each frame, which the trace before the
 lighting, the game's, does not need.
 
 ### method `ReDefinition.Raytracing.RtCamera.KeepLateTrace`
 
-[line 1134](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1134)
+[line 1133](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1133)
 
 Adds RtLateTrace where the trace goes after the frame, and removes it where it goes in the frame.
 
 ### method `ReDefinition.Raytracing.RtCamera.RenderLate(RenderTexture,RenderTexture)`
 
-[line 1152](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1152)
+[line 1151](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1151)
 
 The trace after the frame (RtLateTrace): copies the frame's depth, motion and sky, sends the packet, and keeps
 this frame's view for the next one's lighting; the frame passes through unchanged.
 
 ### method `ReDefinition.Raytracing.RtCamera.GatherGpuInstances`
 
-[line 1193](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1193)
+[line 1192](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1192)
 
 The GPU's instances of this frame into the texture the proxy reads them from,
 relative to the camera; false where there are none.
 
 ### method `ReDefinition.Raytracing.RtCamera.NewCountRead`
 
-[line 1270](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1270)
+[line 1269](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1269)
 
 A read-back with its own callback, made once and used again.
 
 ### method `ReDefinition.Raytracing.RtCamera.CountsRead(CountRead,AsyncGPUReadbackRequest)`
 
-[line 1278](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1278)
+[line 1277](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1277)
 
 How many places each GPU buffer took, handed to the scene for the next reservations; the read-back then idle.
 
 ### method `ReDefinition.Raytracing.RtCamera.WorldToClipRelative`
 
-[line 1294](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1294)
+[line 1293](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1293)
 
 The projection as the GPU used it, into a render texture, times the camera's
 rotation: camera-relative world to clip.
 
 ### method `ReDefinition.Raytracing.RtCamera.FillPacket(bool,bool,bool)`
 
-[line 1306](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1306)
+[line 1305](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1305)
 
-The frame packet for this frame: the view and the previous one, the inputs, the sun, sky, lights, clouds, sea
-and settings, and which passes to run; `deferred` where the G-buffer was copied, the others where motion
-vectors and the sky's cube were.
+The frame packet for this frame. It holds the view and the previous one, the inputs, the sun, sky, lights,
+clouds, sea and settings, and which passes to run. The argument `deferred` is set where the G-buffer was
+copied, the others where motion vectors and the sky's cube were.
 
 ### method `ReDefinition.Raytracing.RtCamera.SurfaceIntent(bool)`
 
-[line 1541](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1541)
+[line 1540](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1540)
 
 The surfaces as their materials mean them (RtMaterialIntent; RtCommon.hlsli,
 SurfaceIntent): in the game, with a G-buffer and the sun's pass, which finds them.
 
 ### method `ReDefinition.Raytracing.RtCamera.Translation(double,double,double)`
 
-[line 1547](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1547)
+[line 1546](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1546)
 
 A translation by x, y, z, in single precision.
 
 ### method `ReDefinition.Raytracing.RtCamera.Write(Matrix4x4,float[])`
 
-[line 1557](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1557)
+[line 1556](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1556)
 
 Rows first, as the proxy takes them: Unity's [row, column].
 
 ### method `ReDefinition.Raytracing.RtCamera.EnsureTargets(int,int)`
 
-[line 1566](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1566)
+[line 1565](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1565)
 
 The frame's targets at the given size, with their native textures; made anew, and the history dropped, where
 the size changed or Unity let one go.
 
 ### method `ReDefinition.Raytracing.RtCamera.WriteSurfaceImages(string,string,int,string[])`
 
-[line 1620](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1620)
+[line 1619](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1619)
 
-For the scene probe (-redefinitionProbeSurfaces): this frame's G-buffer copies,
+For the scene probe (-redefinitionProbeSurfaces). It writes this frame's G-buffer copies,
 the surfaces as their materials mean them with their modes and what the camera's
 ray met (RT\_REGION\_\*), the raytraced diffuse and reflected light, and the sun's
-visibility, each into &lt;prefix&gt;-&lt;name&gt;.bin in folder -- the width and height as two
-little-endian ints, then four floats a pixel, rows from the bottom. `step`: every
-step-th pixel of every step-th row; `only`: the names to write, or all. The names
+visibility. Each goes into &lt;prefix&gt;-&lt;name&gt;.bin in folder. A file holds the width and height as two
+little-endian ints, then four floats a pixel, rows from the bottom. Argument `step` keeps every
+step-th pixel of every step-th row. Argument `only` names the images to write, or all. It returns the names
 written (tools/surface\_sheet.py reads them).
 
 ### method `ReDefinition.Raytracing.RtCamera.Target(RenderTextureFormat)`
 
-[line 1670](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1670)
+[line 1669](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1669)
 
 A linear, bilinear, clamped target of the frame's size, created.
 
 ### method `ReDefinition.Raytracing.RtCamera.ReleaseGpuInstances`
 
-[line 1683](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1683)
+[line 1682](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1682)
 
 Releases the GPU instances' texture and the counts' buffer.
 
 ### method `ReDefinition.Raytracing.RtCamera.ReleaseTargets`
 
-[line 1697](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1697)
+[line 1696](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1696)
 
 Releases the frame's targets and forgets their native textures.
 
 ### property `ReDefinition.Raytracing.RtCamera.DepthTexture`
 
-[line 1714](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1714)
+[line 1713](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1713)
 
 The textures of the last frame, for the test player's and the diagnostics' look.
 
 ### property `ReDefinition.Raytracing.RtCamera.SunTexture`
 
-[line 1716](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1716)
+[line 1715](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1715)
 
 The sun's raytraced visibility, its w the view depth.
 
 ### property `ReDefinition.Raytracing.RtCamera.DiffuseTexture`
 
-[line 1718](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1718)
+[line 1717](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1717)
 
 The raytraced diffuse light, denoised where the denoiser runs.
 
 ### property `ReDefinition.Raytracing.RtCamera.SpecularTexture`
 
-[line 1720](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1720)
+[line 1719](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1719)
 
 The raytraced reflections, the specular light.
 
 ### property `ReDefinition.Raytracing.RtCamera.NormalTexture`
 
-[line 1722](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1722)
+[line 1721](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1721)
 
 The G-buffer's copy of the normals (GBuffer2).
 
 ### property `ReDefinition.Raytracing.RtCamera.SpecularSmoothnessTexture`
 
-[line 1724](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1724)
+[line 1723](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1723)
 
 The G-buffer's copy of the specular colour and smoothness (GBuffer1).
 
 ### property `ReDefinition.Raytracing.RtCamera.SurfaceTexture`
 
-[line 1726](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1726)
+[line 1725](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1725)
 
 The surfaces as their materials mean them, and how each was found (SurfaceIntent).
 
 ### property `ReDefinition.Raytracing.RtCamera.SurfaceModeTexture`
 
-[line 1728](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1728)
+[line 1727](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1727)
 
 How each surface was found, beside SurfaceTexture (RT\_SURFACE\_\*, RT\_REGION\_\*).
 
 ### property `ReDefinition.Raytracing.RtCamera.EnvironmentTexture`
 
-[line 1730](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1730)
+[line 1729](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1729)
 
 The sky's cube map unwrapped into 256 by 128 texels, as the proxy reads it.
 
 ### property `ReDefinition.Raytracing.RtCamera.ForwardTexture`
 
-[line 1732](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1732)
+[line 1731](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1731)
 
 The raytraced light the forward light adds to the frame.
 
 ### property `ReDefinition.Raytracing.RtCamera.ForwardRatioTexture`
 
-[line 1734](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1734)
+[line 1733](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1733)
 
 Without a G-buffer: the ratio the forward light relights the frame's colour by.
 
 ### property `ReDefinition.Raytracing.RtCamera.SunLightNow`
 
-[line 1736](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1736)
+[line 1735](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1735)
 
 The light whose shadows the raytraced sun visibility replaces.
 
 ### property `ReDefinition.Raytracing.RtCamera.OceanReflectionsTexture`
 
-[line 1738](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1738)
+[line 1737](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1737)
 
 The ocean's raytraced reflections as Scatterer's ocean reads them (ssrOutput).
 
 ### property `ReDefinition.Raytracing.RtCamera.StockSeaTraced`
 
-[line 1741](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1741)
+[line 1743](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1743)
 
 Whether KSP's own sea took the raytraced reflections, with the sun's disc, in the
-last frame (TraceOcean).
+last frame (TraceOcean). The sea is traced from Unity's G-buffer as the frame's trace took it, its
+reflections whole and undenoised for the reflections' shader (\_ReDefinitionRtOcean,
+ReDefinitionDeferredReflections.shader). TraceOcean traces it in the frame's own command buffer (`into`),
+right after the frame, before the reflections pass reads it.
 
 ### property `ReDefinition.Raytracing.RtCamera.TracedSunColour`
 
-[line 1743](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1743)
+[line 1745](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1745)
 
 The sun's colour the last frame's trace took (SunColor as the frame drew it).
 
 ### property `ReDefinition.Raytracing.RtCamera.OceanTracedTexture`
 
-[line 1745](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1745)
+[line 1747](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1747)
 
 The ocean's raytraced reflections as the trace wrote them.
 
 ### property `ReDefinition.Raytracing.RtCamera.OceanDepthTexture`
 
-[line 1747](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1747)
+[line 1749](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1749)
 
 Scatterer's ocean's depth, copied from its G-buffer.
 
 ### property `ReDefinition.Raytracing.RtCamera.OceanSurfaceTexture`
 
-[line 1749](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1749)
+[line 1751](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1751)
 
 The ocean's normals in the shape of Unity's G-buffer 2 (fragOceanSurface2).
 
 ### property `ReDefinition.Raytracing.RtCamera.OceanRoughnessTexture`
 
-[line 1751](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1751)
+[line 1753](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1753)
 
 The ocean's specular colour and smoothness in the shape of Unity's G-buffer 1 (fragOceanSurface1).
 
 ### method `ReDefinition.Raytracing.RtCamera.Status`
 
-[line 1754](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1754)
+[line 1756](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1756)
 
 The service's line and each pass's time, for the diagnostics.
 
-### class `ReDefinition.Raytracing.RtLateTrace`
+## delegate `ReDefinition.Raytracing.RtCamera.SeaFrameSource`
 
-[line 1764](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1764)
+[line 102](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L102)
+
+The type of Sea: a delegate, as a Func cannot have out parameters.
+
+## class `ReDefinition.Raytracing.RtCamera.CountRead`
+
+[line 295](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L295)
+
+A read-back of the counts: the buffers it counted, in their order. Kept and
+used again, with its callback, so that a frame's request allocates nothing.
+
+## class `ReDefinition.Raytracing.RtLateTrace`
+
+[line 1766](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1766)
 
 RtCamera's trace after the frame (RtCamera.RenderLate), on the same camera.
 
 ### field `ReDefinition.Raytracing.RtLateTrace.Owner`
 
-[line 1767](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1767)
+[line 1769](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1769)
 
 The camera's RtCamera, which traces.
 
 ### method `ReDefinition.Raytracing.RtLateTrace.OnRenderImage(RenderTexture,RenderTexture)`
 
-[line 1770](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1770)
+[line 1772](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtCamera.cs#L1772)
 
 Hands the frame to the owner's RenderLate; without an owner it passes through.
 

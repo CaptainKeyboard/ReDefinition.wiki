@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/__init__.py)
 
-### module `tools/__init__.py`
+## module `tools/__init__.py`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/__init__.py#L1)
 

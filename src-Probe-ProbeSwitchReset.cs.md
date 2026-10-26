@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ProbeSwitchReset.cs)
 
-### class `ReDefinition.Probe.ProbeSwitchReset`
+## class `ReDefinition.Probe.ProbeSwitchReset`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ProbeSwitchReset.cs#L8)
 

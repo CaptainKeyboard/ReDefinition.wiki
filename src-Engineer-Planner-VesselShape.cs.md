@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs)
 
-### enum `ReDefinition.Engineer.Separation`
+## enum `ReDefinition.Engineer.Separation`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L11)
 
@@ -34,11 +34,11 @@ None: no separator; Decoupler: ModuleDecouple; Anchored: a radial decoupler (Mod
 
 (with the comment of the run above)
 
-### class `ReDefinition.Engineer.PartFacts`
+## class `ReDefinition.Engineer.PartFacts`
 
 [line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L24)
 
-What the planner needs to know of one part (EditorReadout): where it hangs in
+What the planner needs to know of one part (EditorReadout). That is where it hangs in
 the part tree, the stage KSP decouples it at (DeltaVPartInfo.decoupleStage, -1
 for never; AttachedIn) and the one it is fired in (Part.inverseStage), what it
 is, and its masses.
@@ -158,12 +158,12 @@ In tonnes: with its resources as the vessel starts, and without.
 
 [line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L59)
 
-Its RCS thrusters: their thrust in vacuum in kN at their thrust limit, that
-thrust over their vacuum Isp (so that thrusters combine), and per mix of
-propellants they burn (its names joined), per propellant that flow's share
-of it by mass (StageTable.UsablePropellant); the mass of each resource that
-an RCS thruster switched on draws from the part, in tonnes. Thrusters
-switched off count for nothing.
+Its RCS thrusters, in four fields. RcsThrust is their thrust in vacuum in kN at their
+thrust limit. RcsThrustOverIsp is that thrust over their vacuum Isp (so that thrusters
+combine). RcsMix holds, per mix of propellants they burn (its names joined), per
+propellant that flow's share of it by mass (StageTable.UsablePropellant). RcsResources
+holds the mass of each resource that an RCS thruster switched on draws from the part, in
+tonnes. Thrusters switched off count for nothing.
 
 ### field `ReDefinition.Engineer.PartFacts.RcsThrustOverIsp`
 
@@ -187,9 +187,9 @@ switched off count for nothing.
 
 [line 66](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L66)
 
-Where it sits and how large it is, for how the vessel turns (Turning): its
+Where it sits and how large it is, for how the vessel turns (Turning). Position is its
 centre of mass, in metres in the vessel's frame (the root part's: x pitch,
-y roll, z yaw), and the size of the box round its colliders there.
+y roll, z yaw). Size is the size of the box round its colliders there.
 
 ### field `ReDefinition.Engineer.PartFacts.Size`
 
@@ -252,7 +252,7 @@ decoupled at its number or never, less those it drops as it fires
 
 As above, from the stage it decouples at: on until the stage that drops it fires.
 
-### class `ReDefinition.Engineer.PartGroupChoice`
+## class `ReDefinition.Engineer.PartGroupChoice`
 
 [line 103](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L103)
 
@@ -319,14 +319,14 @@ A command part with seats for crew.
 
 (with the comment of the run above)
 
-### class `ReDefinition.Engineer.VesselShape`
+## class `ReDefinition.Engineer.VesselShape`
 
 [line 127](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L127)
 
-The sections of the vessel as parts of it (docs/development/planner.md). Each
-decoupler and docking port cuts the part tree in two; each side is a choice, less
-the launch clamps and the parts KSP stages away before its command part, its legs
-and its parachutes (unless its own engines still carry them), and of what is left
+The sections of the vessel as parts of it (src/Engineer/README.md). Each
+decoupler and docking port cuts the part tree in two, and each side is a choice. A choice
+leaves out the launch clamps and the parts KSP stages away before its command part, its legs
+and its parachutes (unless its own engines still carry them). Of what is left it keeps
 only the parts still joined to its command part. The planner finds a crewed
 vessel's capsule, an uncrewed vessel's one satellite and a lander by itself;
 the rest is the player's pick. Sections lie inside one another or apart, and the vessel
@@ -370,10 +370,10 @@ no other, where there is exactly one such.
 
 [line 205](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L205)
 
-A lander: the lightest choice with a command part, an engine and landing
-legs whose engines do not fire with the launch stage, so that no booster with
-legs that lands by itself is taken for it; inside the capsule or the
-satellite or apart from them, not one of them.
+Finds the lander: the lightest choice with a command part, an engine and landing
+legs. Its engines do not fire with the launch stage, so that no booster with
+legs that lands by itself is taken for it. It lies inside the capsule or the
+satellite or apart from them, and is not one of them.
 
 ### method `ReDefinition.Engineer.VesselShape.CanDock(IList<PartFacts>,PartGroupChoice)`
 
@@ -411,14 +411,14 @@ parts; -1 for the rest.
 
 [line 279](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/VesselShape.cs#L279)
 
-The vessel's stages shared out over the rest (group 0) and the sections
-(group i + 1 for sections[i]), each part in the smallest section holding it,
-by the parts each stage fires, burns and drops; the groups' masses scaled to
-KSP's own mass of the whole vessel, launch clamps left out as KSP leaves them.
-What KSP's mass holds over the parts' is the crew's, with what they carry
+Shares the vessel's stages out over the rest (group 0) and the sections
+(group i + 1 for sections[i]). Each part goes in the smallest section holding it,
+and a stage goes by the parts it fires, burns and drops. The groups'
+masses are scaled to KSP's own mass of the whole vessel, launch clamps left out as KSP
+leaves them. KSP's mass holds more than the parts': the crew's, with what they carry
 (ShipConstruct.GetShipMass: the crew's count times
 PhysicsGlobals.KerbalCrewMass, their inventory and its resources;
-decompiled): it goes to the parts they sit in, by head, rather than over
+decompiled). It goes to the parts they sit in, by head, not over
 every group with the scale.
 
 ### method `ReDefinition.Engineer.VesselShape.Largest(double[])`

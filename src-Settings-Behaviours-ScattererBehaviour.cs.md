@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ScattererBehaviour.cs)
 
-### class `ReDefinition.Settings.Behaviours.ScattererBehaviour`
+## class `ReDefinition.Settings.Behaviours.ScattererBehaviour`
 
 [line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ScattererBehaviour.cs#L21)
 
@@ -169,8 +169,8 @@ run in -- the editors -- the instance there never loaded its settings
 
 [line 229](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ScattererBehaviour.cs#L229)
 
-The running object where Scatterer runs -- what its window shows --
-otherwise what the next scene loads from the node, read as Scatterer reads
+The running object where Scatterer runs, which is what its window shows.
+Otherwise what the next scene loads from the node, read as Scatterer reads
 it (loadMainSettings) into a fresh settings object: a key its shipped file
 leaves out is its class default, not nothing.
 

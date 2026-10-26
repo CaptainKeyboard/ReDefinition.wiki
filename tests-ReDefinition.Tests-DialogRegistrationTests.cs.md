@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/DialogRegistrationTests.cs)
 
-### class `ReDefinition.Tests.DialogFake`
+## class `ReDefinition.Tests.DialogFake`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/DialogRegistrationTests.cs#L9)
 
@@ -52,7 +52,7 @@ A method that gives nothing, which no dialog can be filled from.
 
 A method with a parameter, which no dialog can be filled from.
 
-### class `ReDefinition.Tests.DialogRegistrationTests`
+## class `ReDefinition.Tests.DialogRegistrationTests`
 
 [line 44](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/DialogRegistrationTests.cs#L44)
 

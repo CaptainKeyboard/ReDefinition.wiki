@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/MotionVectorCheck/MotionVectorProbe.cs)
 
-### class `ReDefinition.MotionVectorCheck.MotionVectorProbe`
+## class `ReDefinition.MotionVectorCheck.MotionVectorProbe`
 
 [line 17](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/MotionVectorCheck/MotionVectorProbe.cs#L17)
 
@@ -128,9 +128,9 @@ the far plane.
 [line 247](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/MotionVectorCheck/MotionVectorProbe.cs#L247)
 
 Hidden/ReDefinition/MotionAudit, as VesselMotionVectors in the plugin draws it, over
-the sphere moved in this frame: once with the sphere's previous matrix, where
+the sphere moved in this frame. It draws once with the sphere's previous matrix, where
 it must find Unity's motion vectors right, and once with the current matrix in
-its place, where it must find them wrong; then pass 1 writes them into empty
+its place, where it must find them wrong. Then pass 1 writes them into empty
 motion vectors, where pass 0 must find them right.
 
 ### method `ReDefinition.MotionVectorCheck.MotionVectorProbe.SetAuditGlobals(CommandBuffer,Matrix4x4,Matrix4x4,RenderTexture)`

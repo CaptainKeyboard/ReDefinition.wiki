@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/MenuTelemetry.cs)
 
-### class `ReDefinition.Dashboard.MenuTelemetry`
+## class `ReDefinition.Dashboard.MenuTelemetry`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/MenuTelemetry.cs#L13)
 
@@ -14,12 +14,6 @@ while it loads, the saves to go on with, and loading one or quitting from the ma
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/MenuTelemetry.cs#L16)
 
 A save is looked for again at most this often, and only in the scenes that show the list.
-
-### class `ReDefinition.Dashboard.MenuTelemetry.Save`
-
-[line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/MenuTelemetry.cs#L19)
-
-One save as last read: its files' times, by which a change is seen, and its entry in the list.
 
 ### field `ReDefinition.Dashboard.MenuTelemetry.Save.SfsTime, MetaTime`
 
@@ -93,8 +87,8 @@ has it, and the seconds since the start; null in every other scene.
 
 [line 93](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/MenuTelemetry.cs#L93)
 
-As KSP's loading screen counts it: the loaders done by their weight, and the share of the
-first one not done.
+As KSP's loading screen counts it: the loaders done before the first one not done, and that
+one's share, by their weights over the weight of all of them.
 
 ### method `ReDefinition.Dashboard.MenuTelemetry.Saves`
 
@@ -156,4 +150,10 @@ g.quit: from the main menu only, where nothing is left unsaved.
 [line 252](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/MenuTelemetry.cs#L252)
 
 A line in KSP.log under the dashboard's tag.
+
+## class `ReDefinition.Dashboard.MenuTelemetry.Save`
+
+[line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/MenuTelemetry.cs#L19)
+
+One save as last read: its files' times, by which a change is seen, and its entry in the list.
 

@@ -2,14 +2,14 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/ScriptScanner.cs)
 
-### class `DocLock.ScriptScanner`
+## class `DocLock.ScriptScanner`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/ScriptScanner.cs#L13)
 
-The script languages' elements, read line by line: Python's module, classes and functions (at the top
-level and in classes), PowerShell's script and functions, and the dashboard's JavaScript -- its file,
+The script languages' elements are read line by line. They are Python's module, classes and functions (at
+the top level and in classes), PowerShell's script and functions, and the dashboard's JavaScript -- its file,
 named functions at any depth, functions held in variables, classes and their methods. Their
-documentation: the comment block directly above (decorators may stand between), Python's docstring, a
+documentation is the comment block directly above (decorators may stand between), Python's docstring, or a
 PowerShell script's opening comment.
 
 ### field `DocLock.ScriptScanner.PyDef`

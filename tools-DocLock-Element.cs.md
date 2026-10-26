@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Element.cs)
 
-### class `DocLock.Element`
+## class `DocLock.Element`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Element.cs#L11)
 
@@ -68,7 +68,7 @@ Documented by the comment of the run of fields or members it stands in (the scan
 
 [line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Element.cs#L24)
 
-Documented elsewhere: a partial type's other part, a C++ function's declaration or definition.
+Documented elsewhere: a partial type's other part, a C++ function's declaration or definition, the one top-level node of a config file that its file comment describes.
 
 ### property `DocLock.Element.Id`
 
@@ -114,7 +114,7 @@ The text with every run of whitespace made one space and its ends trimmed.
 The first eight bytes of the text's SHA-256, as hex: short enough for the lock, long enough to tell changes
 apart.
 
-### class `DocLock.Rules`
+## class `DocLock.Rules`
 
 [line 94](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Element.cs#L94)
 

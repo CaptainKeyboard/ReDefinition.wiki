@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs)
 
-### class `ReDefinition.Settings.RegisteredMod`
+## class `ReDefinition.Settings.RegisteredMod`
 
 [line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L19)
 
@@ -202,11 +202,11 @@ What was left out and why, "name -- why" each, for the log and the diagnostics.
 
 [line 121](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L121)
 
-What the settings window cannot show of this build, though the mod has
-it: rows its registration places that this build lacks or holds
-otherwise -- not the `optional` ones, which a build is known to lack --
-and settings the mod saves that no registration names. Both stay in the
-mod's own window. Empty where nothing is missing, whatever the version.
+What the settings window cannot show of this build, though the mod has it.
+That is rows its registration places that this build lacks or holds
+otherwise, not the `optional` ones, which a build is known to lack,
+and settings the mod saves that no registration names.
+Both stay in the mod's own window. Empty where nothing is missing, whatever the version.
 
 ### property `ReDefinition.Settings.RegisteredMod.SettingsNotKnown`
 
@@ -319,25 +319,29 @@ names it with; empty outside a save.
 
 ### method `ReDefinition.Settings.RegisteredMod.LeaveOutHeld(Func<string,bool>)`
 
-[line 325](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L325)
+[line 328](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L328)
 
 Settings another mod holds for itself (`leftOutWith`): left out while that
 mod is loaded, bundled or not -- its own code holds them either way. Once
 every mod is built, whatever their order.
+Firefly sets KSP's aerodynamic FX to its lowest as it loads and warns whenever it is
+raised (AssetLoader, EventManager.OnGameSettingsApplied; its source), whether
+ReDefinition bundles it or not.
 
 ### method `ReDefinition.Settings.RegisteredMod.Drop(string,string)`
 
-[line 344](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L344)
+[line 348](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L348)
 
 A setting this build of the mod does not offer, or one that cannot be
-set without its file being written: no row for it, the rest of the mod
-bundled as before, and the reason kept -- BundledSettings logs it once
-and the check outside the game reports it. No logging here: mods are
+set without its file being written.
+It gets no row, the rest of the mod stays bundled as before, and the reason is kept.
+BundledSettings logs it once and the check outside the game reports it.
+No logging here: mods are
 built outside the game too, where Unity's logging is not there to call.
 
 ### method `ReDefinition.Settings.RegisteredMod.MemberMissing(SettingRegistration,string)`
 
-[line 354](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L354)
+[line 358](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L358)
 
 For behaviours and member paths alike: the member a setting names is not
 in this build. Left out with the `optional` reason, without a word for
@@ -345,54 +349,54 @@ in this build. Left out with the `optional` reason, without a word for
 
 ### method `ReDefinition.Settings.RegisteredMod.Has(string)`
 
-[line 362](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L362)
+[line 366](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L366)
 
 Whether a setting of that name is bundled.
 
 ### method `ReDefinition.Settings.RegisteredMod.RowLost(SettingRegistration)`
 
-[line 372](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L372)
+[line 376](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L376)
 
 A row the registration places that this build cannot give: not an
 `optional` one, which a build is known to lack.
 
 ### method `ReDefinition.Settings.RegisteredMod.Named(FieldInfo)`
 
-[line 381](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L381)
+[line 385](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L385)
 
 A field the registration names, directly or through a behaviour that
 reaches its mod's settings by name.
 
 ### method `ReDefinition.Settings.RegisteredMod.FindUnknown`
 
-[line 390](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L390)
+[line 394](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L394)
 
 Once every setting is built: the [Persistent] fields of the settings
 objects that no registration names -- a setting a newer build saves.
 
 ### method `ReDefinition.Settings.RegisteredMod.AddFound(string,ApplyWindow,Func<string>,Action<string>,Type)`
 
-[line 408](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L408)
+[line 412](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L412)
 
 A setting a behaviour finds on its own -- a field Scatterer saves that no
 registration names yet: kept, reset and set by profiles, without a row.
 
 ### method `ReDefinition.Settings.RegisteredMod.AddFrom(SettingRegistration,string,List<string>)`
 
-[line 417](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L417)
+[line 421](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L421)
 
 One SETTING or KEY block made a setting, through its behaviour or its member path; left out, with
 the reason, where this build cannot give it.
 
 ### method `ReDefinition.Settings.RegisteredMod.Through(SettingRegistration,string,List<string>,Func<string>,Action<string>,Type)`
 
-[line 500](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L500)
+[line 504](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L504)
 
 Through the member path, as the registration names it.
 
 ### method `ReDefinition.Settings.RegisteredMod.WindowFrom(string,List<string>)`
 
-[line 573](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L573)
+[line 577](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L577)
 
 Its own settings window, only from a type of its folder -- ModWindowClose
 hooks that type -- and checked against the build installed: a method that
@@ -401,7 +405,7 @@ button.
 
 ### method `ReDefinition.Settings.RegisteredMod.LoadedAssemblyOf(ModRegistration)`
 
-[line 608](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L608)
+[line 612](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L612)
 
 The assembly of a mod whose detect type is not loaded, where one is: from
 GameData, and named as its button's assembly or as the detect type's first
@@ -410,13 +414,13 @@ and Unity's own assemblies never count.
 
 ### method `ReDefinition.Settings.RegisteredMod.InGameData(string)`
 
-[line 633](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L633)
+[line 637](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L637)
 
 Whether a file lies under a GameData folder.
 
 ### method `ReDefinition.Settings.RegisteredMod.WaitForReady`
 
-[line 644](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L644)
+[line 648](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L648)
 
 `ready`: while its member holds nothing, or False, the mod's settings are
 not there to read or set -- Trajectories' before the first flight of a
@@ -426,45 +430,45 @@ and what is set waits in the store until the mod can take it.
 
 ### method `ReDefinition.Settings.RegisteredMod.IsReady`
 
-[line 657](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L657)
+[line 661](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L661)
 
 Whether `ready` holds something now, and not False.
 
 ### method `ReDefinition.Settings.RegisteredMod.MakeBehaviour(string,string,List<string>)`
 
-[line 667](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L667)
+[line 671](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L671)
 
 One of ReDefinition's own behaviours by its name, or -- where the name
 holds a dot -- a type of the mod itself (ProvidedSettings).
 
 ### method `ReDefinition.Settings.RegisteredMod.Add(string,string,ApplyWindow,string,Func<string>,Action<string>)`
 
-[line 687](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L687)
+[line 691](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L691)
 
 A new setting of the mod, a toggle until its control is set, among its settings.
 
 ### method `ReDefinition.Settings.RegisteredMod.Slider(BundledSetting,float,float,bool)`
 
-[line 706](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L706)
+[line 710](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L710)
 
 The setting as a slider over min to max.
 
 ### method `ReDefinition.Settings.RegisteredMod.Choice(BundledSetting,string[],string[])`
 
-[line 715](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L715)
+[line 719](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L719)
 
 The setting as a choice among the values, shown with the labels where given.
 
 ### method `ReDefinition.Settings.RegisteredMod.ControlFor(BundledSetting,Type)`
 
-[line 724](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L724)
+[line 728](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L728)
 
 For a setting the window does not show: a switch for a bool, the names
 of an enum, else a value checked by its type.
 
 ### method `ReDefinition.Settings.RegisteredMod.VersionFrom(Type)`
 
-[line 743](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L743)
+[line 747](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L747)
 
 From the assembly the mod's type lives in: its file version, as Windows
 shows it, where it names one; else its informational or its assembly
@@ -472,32 +476,32 @@ version.
 
 ### method `ReDefinition.Settings.RegisteredMod.Parses(SettingRegistration,Type)`
 
-[line 759](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L759)
+[line 763](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L763)
 
 Whether the setting's own default is a value of its member's type -- known
 only for a type Parse takes.
 
 ### method `ReDefinition.Settings.RegisteredMod.SafeGet(MemberPath)`
 
-[line 774](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L774)
+[line 778](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L778)
 
 The path's value; null where reading it throws.
 
 ### method `ReDefinition.Settings.RegisteredMod.IsBool(string)`
 
-[line 787](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L787)
+[line 791](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L791)
 
 Whether the text is True or False.
 
 ### method `ReDefinition.Settings.RegisteredMod.IsNumber(string)`
 
-[line 794](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L794)
+[line 798](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L798)
 
 Whether the text is a number, read invariantly.
 
 ### method `ReDefinition.Settings.RegisteredMod.Localized(string)`
 
-[line 803](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L803)
+[line 807](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L807)
 
 A title, tooltip or label may be a localization tag -- KSP's own
 #autoLOC\_... or a mod's #LOC\_...: shown in the player's language. Where KSP's
@@ -505,7 +509,7 @@ Localizer is not there, outside the game, the tag stands.
 
 ### method `ReDefinition.Settings.RegisteredMod.IsTrue(string)`
 
-[line 817](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L817)
+[line 821](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.cs#L821)
 
 `optional = True`: left out without a word.
 

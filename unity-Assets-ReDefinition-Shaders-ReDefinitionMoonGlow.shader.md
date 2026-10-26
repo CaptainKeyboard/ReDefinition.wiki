@@ -2,17 +2,23 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMoonGlow.shader)
 
-### shader `Hidden/ReDefinition/MoonGlow`
+## shader `Hidden/ReDefinition/MoonGlow`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMoonGlow.shader#L8)
 
-A moon's disc made to stand out in the sky (src/Raytracing/Ksp/MoonGlow.cs): a brighter
-disc and a soft glow round it, added where the scene camera sees sky, before the
+A moon's disc made to stand out in the sky (src/Raytracing/Ksp/MoonGlow.cs). It adds a
+brighter disc and a soft glow round it, where the scene camera sees sky, before the
 transparent pass, so that clouds and the atmosphere draw over it. It lights nothing.
-Each pixel's direction from the camera as it renders this frame -- its projection and
-orientation, whatever its field of view, its render size or the upscaler's jitter --
-against the moon's direction and angular radius: the glow lies on the disc as the sky
-draws it.
+The shader takes each pixel's direction from the camera as it renders this frame: its
+projection and orientation, whatever its field of view, its render size or the
+upscaler's jitter. It sets that against the moon's direction and angular radius, so the
+glow lies on the disc as the sky draws it.
+
+## struct `v2f`
+
+[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMoonGlow.shader#L51)
+
+What the vertex function hands the fragment function.
 
 ### pass `Pass 0`
 
@@ -68,12 +74,6 @@ How far the moon is from the camera, metres.
 [line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMoonGlow.shader#L40)
 
 Whether the ray meets the sphere nearer than the moon.
-
-### struct `v2f`
-
-[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMoonGlow.shader#L51)
-
-What the vertex function hands the fragment function.
 
 ### field `v2f::pos`
 

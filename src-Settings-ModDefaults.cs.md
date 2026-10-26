@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs)
 
-### class `ReDefinition.Settings.ModDefaults`
+## class `ReDefinition.Settings.ModDefaults`
 
 [line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L15)
 
@@ -45,36 +45,37 @@ the caller: it is shared.
 
 ### method `ReDefinition.Settings.ModDefaults.Fitting(IBundledMod,IEnumerable<T>)`
 
-[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L43)
+[line 44](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L44)
 
 The blocks that fit the build of the mod installed: those for every build
 first, then those for its build, each in their order, a later value over an
-earlier one -- so a block for the build counts over one for every build
+earlier one.
+So a block for the build counts over one for every build
 wherever a patch adds it. The profiles' blocks are taken the same way.
 
 ### method `ReDefinition.Settings.ModDefaults.Read(List<string>)`
 
-[line 70](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L70)
+[line 71](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L71)
 
 The defaults of the installed registered mods, by mod id; empty, with the problem said, while the
 game is still loading.
 
 ### method `ReDefinition.Settings.ModDefaults.Select(IEnumerable<IBundledMod>,List<string>)`
 
-[line 83](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L83)
+[line 84](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L84)
 
 By mod id, the defaults of the installed registered mods given. The check
 outside the game selects the same way, from the mods it builds.
 
 ### method `ReDefinition.Settings.ModDefaults.Version(IBundledMod,string,List<string>)`
 
-[line 137](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L137)
+[line 138](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L138)
 
 A problem where defaults read from one version of the mod meet another installed, said once.
 
 ### method `ReDefinition.Settings.ModDefaults.Known(string)`
 
-[line 146](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L146)
+[line 147](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModDefaults.cs#L147)
 
 An assembly without a version of its own reads 0.0.0.0.
 

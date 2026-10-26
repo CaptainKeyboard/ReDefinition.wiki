@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/PluginData.cs)
 
-### class `ReDefinition.Core.PluginData`
+## class `ReDefinition.Core.PluginData`
 
 [line 5](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/PluginData.cs#L5)
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerState.cs)
 
-### class `ReDefinition.Engineer.PlannedSection`
+## class `ReDefinition.Engineer.PlannedSection`
 
 [line 12](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerState.cs#L12)
 
@@ -35,7 +35,7 @@ finds, empty where none is picked yet.
 A satellite: the destination it stays at, -1 for the last orbit before the
 route lands or ends.
 
-### class `ReDefinition.Engineer.PlannerState`
+## class `ReDefinition.Engineer.PlannerState`
 
 [line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerState.cs#L30)
 
@@ -131,9 +131,9 @@ by itself; the steps set to it are the planner's again.
 
 [line 85](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerState.cs#L85)
 
-The stop at `index` is gone (Stops.RemoveAt): the steps into the stop
+Adjusts the plan to the stop at `index` being gone (Stops.RemoveAt). The steps into the stop
 after it now start elsewhere and cost what they did not, so their stages
-burn as KSP fires them again; a satellite staying there stays where the
+burn as KSP fires them again. A satellite staying there stays where the
 planner puts it.
 
 ### constant `ReDefinition.Engineer.PlannerState.FileName`

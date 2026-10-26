@@ -2,20 +2,20 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs)
 
-### class `ReDefinition.Probe.ModCost`
+## class `ReDefinition.Probe.ModCost`
 
 [line 27](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L27)
 
 With -redefinitionProbeModCost, in a probe flight left to run
 (-redefinitionProbeStay, with -redefinitionGpuProfile): what each graphics mod
 costs the frame, by switching it off for a while. Much of a mod's work lies inside
-Unity's own passes -- its terrain, scatters, ocean and shaders in the G-buffer and
-the shadows -- where no marker can split it from the rest; the difference with the
+Unity's own passes, such as its terrain, scatters, ocean and shaders in the G-buffer and
+the shadows. No marker can split that work from the rest, but the difference with the
 mod off can. One after the other, each mod's behaviours, the renderers drawing
 with its shaders and its command buffers on the cameras and lights are switched
-off and on in turn, on, off, on, off, on, the frame measured over the last 5 s of
-each and the off windows set against the on windows around them:
-the GPU's frame from Present to Present (GpuProfiler), the frame's time, and the
+off and on in turn, on, off, on, off, on. The frame is measured over the last 5 s of
+each and the off windows are set against the on windows around them.
+The measures are the GPU's frame from Present to Present (GpuProfiler), the frame's time, and the
 main thread's and the GPU's load (the proxy's LoadMonitor). Then KSP quits. A
 probe: switching a mod off and on mid-flight is nothing a game does, and what a
 mod leaves broken afterwards shows in the "back on" rows.
@@ -43,12 +43,6 @@ The switch; seconds a state settles before it is measured; seconds each state is
 [line 36](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L36)
 
 The proxy's load monitor: the main thread's, the render thread's and the GPU's load in per cent, overall and this process's.
-
-### class `ReDefinition.Probe.ModCost.Target`
-
-[line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L40)
-
-One thing switched off and on: a mod, or a setting of KSP's.
 
 ### field `ReDefinition.Probe.ModCost.Target.Name`
 
@@ -156,12 +150,6 @@ Whether the behaviour's assembly name holds one of the names, ignoring case.
 
 What is measured, in this order.
 
-### class `ReDefinition.Probe.ModCost.Off`
-
-[line 156](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L156)
-
-What one off window switched off, to switch it on again.
-
 ### field `ReDefinition.Probe.ModCost.Off.Behaviours`
 
 [line 160](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L160)
@@ -217,12 +205,6 @@ The target switched off: its custom switch, its behaviours, its renderers and it
 
 All that SwitchOff took away given back, those destroyed meanwhile left out.
 
-### class `ReDefinition.Probe.ModCost.Window`
-
-[line 246](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L246)
-
-What one window of Measure seconds came to.
-
 ### field `ReDefinition.Probe.ModCost.Window.Gpu, FrameMs`
 
 [line 250](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L250)
@@ -264,7 +246,7 @@ Exceptions logged meanwhile, of anyone's, as what a switch may break.
 
 [line 308](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L308)
 
-Log listener: counts the exceptions.
+Log listener that adds one to ExceptionCount for each message Unity's log reports as an exception.
 
 ### method `ReDefinition.Probe.ModCost.OnDestroy`
 
@@ -283,4 +265,22 @@ One log row of a window; with a baseline also its GPU and frame differences to i
 [line 329](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L329)
 
 The whole probe: everything on measured, then each target on, off, on, off, on, the result logged, KSP quit.
+
+## class `ReDefinition.Probe.ModCost.Target`
+
+[line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L40)
+
+One thing switched off and on: a mod, or a setting of KSP's.
+
+## class `ReDefinition.Probe.ModCost.Off`
+
+[line 156](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L156)
+
+What one off window switched off, to switch it on again.
+
+## class `ReDefinition.Probe.ModCost.Window`
+
+[line 246](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ModCost.cs#L246)
+
+What one window of Measure seconds came to.
 

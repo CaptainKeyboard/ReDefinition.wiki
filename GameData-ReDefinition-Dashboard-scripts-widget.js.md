@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/widget.js)
 
-### script `GameData/ReDefinition/Dashboard/scripts/widget.js`
+## script `GameData/ReDefinition/Dashboard/scripts/widget.js`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/widget.js#L1)
 
@@ -331,7 +331,7 @@ buttons and warp.
 
 [line 422](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/widget.js#L422)
 
-Countdowns read "T- hh:mm:ss" as at apoapsis and periapsis, and "T+" once passed.
+Countdowns read "T- [d] hh:mm:ss" as at apoapsis and periapsis, and "T+" once passed.
 
 ### function `renderBall`
 
@@ -458,8 +458,8 @@ The dot product of two 3-vectors.
 
 [line 701](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/widget.js#L701)
 
-The roll as the readout shows it (against the horizon), and the top that gives a roll at a nose.
-Straight up or down the roll has no meaning, and the turned top is kept as it is.
+The roll as the readout shows it, against the horizon. Straight up or down it has no meaning;
+topForRoll then keeps the turned top as it is.
 
 ### function `topForRoll`
 
@@ -507,8 +507,8 @@ The target's nose and top a tap at d.x0, d.y0 gives.
 
 [line 770](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/widget.js#L770)
 
-Sets the target's roll (as the readout shows it) to what `to` makes of it: snapped to the nearest
-multiple of 45 degrees, or 0; without a target the vessel's attitude is the one turned.
+Sets the target's roll (as the readout shows it) to what `to` makes of the present one, in radians
+(snapRoll and levelRoll pass theirs); without a target the vessel's attitude is the one turned.
 
 ### function `snapRoll`
 

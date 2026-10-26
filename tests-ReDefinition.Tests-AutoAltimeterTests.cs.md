@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/AutoAltimeterTests.cs)
 
-### class `ReDefinition.Tests.AutoAltimeterTests`
+## class `ReDefinition.Tests.AutoAltimeterTests`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/AutoAltimeterTests.cs#L8)
 

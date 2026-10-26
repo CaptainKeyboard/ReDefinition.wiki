@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs)
 
-### class `ReDefinition.Probe.VendorProbe`
+## class `ReDefinition.Probe.VendorProbe`
 
 [line 23](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L23)
 
@@ -143,12 +143,6 @@ Whether the window in front belongs to this process.
 
 One keyboard INPUT for SendInput: the virtual key down, or up with KEYEVENTF\_KEYUP.
 
-### struct `ReDefinition.Probe.VendorProbe.KeyboardInput`
-
-[line 179](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L179)
-
-KEYBDINPUT, laid out as Windows declares it.
-
 ### field `ReDefinition.Probe.VendorProbe.KeyboardInput.VirtualKey`
 
 [line 183](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L183)
@@ -178,12 +172,6 @@ The virtual key, the unused scan code, the KEYEVENTF flags, the time stamp (0: t
 [line 187](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L187)
 
 (with the comment of the run above)
-
-### struct `ReDefinition.Probe.VendorProbe.Input`
-
-[line 191](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L191)
-
-INPUT with the union as large as its largest member, MOUSEINPUT.
 
 ### field `ReDefinition.Probe.VendorProbe.Input.Type`
 
@@ -220,4 +208,16 @@ The process that owns a window, to tell whether the window in front is KSP's.
 [line 212](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L212)
 
 Brings a window to the front, so that the sent keys reach it.
+
+## struct `ReDefinition.Probe.VendorProbe.KeyboardInput`
+
+[line 179](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L179)
+
+KEYBDINPUT, laid out as Windows declares it.
+
+## struct `ReDefinition.Probe.VendorProbe.Input`
+
+[line 191](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/VendorProbe.cs#L191)
+
+INPUT with the union as large as its largest member, MOUSEINPUT.
 

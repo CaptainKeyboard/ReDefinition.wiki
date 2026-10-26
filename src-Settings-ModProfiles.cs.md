@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModProfiles.cs)
 
-### class `ReDefinition.Settings.ModProfiles`
+## class `ReDefinition.Settings.ModProfiles`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModProfiles.cs#L10)
 

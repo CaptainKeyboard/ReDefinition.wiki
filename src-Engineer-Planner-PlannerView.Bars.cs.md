@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Bars.cs)
 
-### class `ReDefinition.Engineer.PlannerView`
+## class `ReDefinition.Engineer.PlannerView`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Bars.cs#L9)
 

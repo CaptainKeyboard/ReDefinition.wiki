@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/FramePacketLayoutTests.cs)
 
-### class `ReDefinition.Tests.FramePacketLayoutTests`
+## class `ReDefinition.Tests.FramePacketLayoutTests`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/FramePacketLayoutTests.cs#L10)
 

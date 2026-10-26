@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/LoadingScreenWindows.cs)
 
-### class `ReDefinition.Window.LoadingScreenWindows`
+## class `ReDefinition.Window.LoadingScreenWindows`
 
 [line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/LoadingScreenWindows.cs#L15)
 

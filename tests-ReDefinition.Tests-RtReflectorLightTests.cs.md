@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/RtReflectorLightTests.cs)
 
-### class `ReDefinition.Tests.RtReflectorLightTests`
+## class `ReDefinition.Tests.RtReflectorLightTests`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/RtReflectorLightTests.cs#L9)
 

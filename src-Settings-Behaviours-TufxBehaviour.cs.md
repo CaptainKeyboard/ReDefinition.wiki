@@ -2,17 +2,17 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs)
 
-### class `ReDefinition.Settings.Behaviours.TufxBehaviour`
+## class `ReDefinition.Settings.Behaviours.TufxBehaviour`
 
-[line 31](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L31)
+[line 27](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L27)
 
 TUFX applies a post-processing profile per scene, at every scene load and
-change of camera mode: in the main menu the one in its configuration
+change of camera mode. In the main menu it applies the one in its configuration
 (TUFX\_CONFIGURATION), elsewhere the one in the loaded save's game parameters
 (TUFXGameSettings), and with no save loaded the configuration's
 (GetProfileNameForScene). Its window's choice goes through
-ChangeProfileForScene: for the main menu into its configuration, whose file
-it saves; for any other scene into the save, which KSP writes when it saves
+ChangeProfileForScene. For the main menu it goes into its configuration, whose file
+it saves. For any other scene it goes into the save, which KSP writes when it saves
 the game.
 
 A choice here goes the same way: the main menu's into the configuration,
@@ -25,156 +25,153 @@ made in TUFX's own window becomes the choice here (a Harmony postfix on
 ChangeProfileForScene). Its profiles are known only from the running mod, so
 a choice waits until TUFX has loaded them.
 
-Utils.GetCurrentScene calls everything it does not know Flight -- the loading
-screen, KSP's settings screen -- so a profile is applied at once only in the
-five scenes TUFX has profiles for.
-
 ### constant `ReDefinition.Settings.Behaviours.TufxBehaviour.HarmonyId`
 
-[line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L34)
+[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L30)
 
 The Harmony id of the hook on TUFX's window.
 
 ### constant `ReDefinition.Settings.Behaviours.TufxBehaviour.Any`
 
-[line 36](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L36)
+[line 32](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L32)
 
 Every member, of any visibility, static or not.
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.ProfileApplied`
 
-[line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L40)
+[line 36](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L36)
 
 After a TUFX profile is applied: the upscaler's camera stack is put
 back in order over it (HostStack.ReassertNow).
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.hooked`
 
-[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L43)
+[line 39](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L39)
 
 The mod the hook reports to; one per run.
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.instance`
 
-[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L49)
+[line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L46)
 
-TUFX's members as Attach finds them: the loader's instance, its profiles, the profile applied, a
-profile by name, the name for a scene, the window's change, Utils' current scene; the configuration,
-its file, its main-menu profile and its node's name; the save's settings type and its setter; the
-scene enum and its MainMenu.
+TUFX's members as Attach finds them.
+The loader's instance, its profiles, the profile applied, a profile by name, the name for a scene,
+the window's change, and Utils' current scene.
+The configuration, its file, its main-menu profile and its node's name.
+Also the save's settings type and its setter, and the scene enum and its MainMenu.
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.profiles`
 
-[line 50](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L50)
+[line 47](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L47)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.applyProfile`
 
-[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L51)
+[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L48)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.profileByName`
 
-[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L52)
+[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L49)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.nameForScene`
 
-[line 53](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L53)
+[line 50](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L50)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.changeProfile`
 
-[line 54](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L54)
+[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L51)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.currentScene`
 
-[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L55)
+[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L52)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.configuration`
 
-[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L56)
+[line 53](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L53)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.configurationUrl`
 
-[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L57)
+[line 54](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L54)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.mainMenuProfile`
 
-[line 58](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L58)
+[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L55)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.configurationNode`
 
-[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L59)
+[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L56)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.gameSettings`
 
-[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L60)
+[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L57)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.setProfileName`
 
-[line 61](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L61)
+[line 58](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L58)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.sceneType`
 
-[line 62](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L62)
+[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L59)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.mainMenuScene`
 
-[line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L63)
+[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L60)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.emptyProfile`
 
-[line 66](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L66)
+[line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L63)
 
 The profile TUFX applies for a name it does not have
 (Configuration.EMPTY\_PROFILE\_NAME, GetProfileByName).
 
 ### field `ReDefinition.Settings.Behaviours.TufxBehaviour.configurationChanged`
 
-[line 67](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L67)
+[line 64](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L64)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Attach(RegisteredMod)`
 
-[line 70](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L70)
+[line 67](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L67)
 
 The members this is written against; false where this build of TUFX lacks one.
 
 ### constant `ReDefinition.Settings.Behaviours.TufxBehaviour.AmbientOcclusionCheck`
 
-[line 112](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L112)
+[line 109](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L109)
 
 The check Volumetric Clouds' requirement names: whether the flight profile has ambient occlusion.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Build(RegisteredMod)`
 
-[line 119](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L119)
+[line 116](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L116)
 
 TUFX is the same build either way; its defaults are Volumetric Clouds'
 author's where that is installed -- the author's profile in every scene.
@@ -184,57 +181,57 @@ folder, which no path of TUFX's reaches.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Check(RegisteredMod,string,string)`
 
-[line 126](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L126)
+[line 123](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L123)
 
 Volumetric Clouds' requirement on the profile in flight (EVE's
 registration): whether TUFX renders that profile with ambient occlusion.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Provides(string)`
 
-[line 132](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L132)
+[line 129](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L129)
 
 The ambient occlusion check above.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Reach(RegisteredMod,SettingRegistration,Func<string>,Action<string>,Type)`
 
-[line 138](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L138)
+[line 135](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L135)
 
 The scene profiles, profile&lt;Scene&gt;, by TUFX's scene of that name, and its toolbar switch.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Finish(RegisteredMod,BundledSetting,SettingRegistration)`
 
-[line 163](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L163)
+[line 160](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L160)
 
 The profiles as a choice among the names TUFX has loaded, which waits until it has them -- a save's
 scene also for a save loaded.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Save(RegisteredMod)`
 
-[line 179](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L179)
+[line 176](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L176)
 
 The configuration's file, as TUFX's own window saves it for the main menu
 (ChangeProfileForScene). A save's choices KSP writes as it saves the game.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.InstallHooks(RegisteredMod)`
 
-[line 193](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L193)
+[line 190](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L190)
 
 A postfix on ChangeProfileForScene, so a choice in TUFX's own window becomes the choice here.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.HasEffect(string,string)`
 
-[line 208](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L208)
+[line 205](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L205)
 
-Whether TUFX renders the profile of that name with the effect of that type
-switched on: the profile it has loaded (TUFXProfile.Settings, each effect
-with its `enabled`), so a change made in its window counts, or -- as it
-applies a name it does not have -- its empty one (GetProfileByName). Null
-while its profiles are not loaded, or where they are not the shape this
+Whether TUFX renders the profile of that name with the effect of that type switched on.
+It reads the profile TUFX has loaded (TUFXProfile.Settings, each effect
+with its `enabled`), so a change made in its window counts.
+For a name TUFX does not have it reads its empty profile, as TUFX applies that (GetProfileByName).
+The result is null while its profiles are not loaded, or where they are not the shape this
 was written against.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.ToolbarSwitch(RegisteredMod,Func<string>,Action<string>,Type)`
 
-[line 237](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L237)
+[line 234](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L234)
 
 Whether TUFX shows its button, from its configuration -- for the reset, not
 shown in the window, whose bundling hides the button either way. Read as
@@ -242,26 +239,26 @@ TUFX starts.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.ChangeProfilePostfix(object[])`
 
-[line 268](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L268)
+[line 265](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L265)
 
 A profile chosen in TUFX's own window, which has set, saved and applied it:
 the choice here follows.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Loader`
 
-[line 277](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L277)
+[line 274](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L274)
 
 TUFX's loader object; null before it has started.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.TufxScene`
 
-[line 283](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L283)
+[line 280](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L280)
 
 Whether KSP shows one of the five scenes TUFX has profiles for.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.SceneValue(string)`
 
-[line 291](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L291)
+[line 288](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/TufxBehaviour.cs#L288)
 
 TUFX's scene of that name; null where this build has none.
 
@@ -271,6 +268,9 @@ TUFX's scene of that name; null where this build has none.
 
 Whether this is the scene TUFX is showing -- then a profile for it is
 applied at once.
+Utils.GetCurrentScene calls everything it does not know Flight -- the loading
+screen, KSP's settings screen -- so a profile is applied at once only in the
+five scenes TUFX has profiles for.
 
 ### method `ReDefinition.Settings.Behaviours.TufxBehaviour.Read(object)`
 

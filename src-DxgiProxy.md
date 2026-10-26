@@ -1,86 +1,95 @@
-# src/DxgiProxy
+# DxgiProxy
 
-- [src/DxgiProxy/AmdUpscaler.cpp](src-DxgiProxy-AmdUpscaler.cpp) -- The DLL's file name, looked for in RuntimeFolder().
-- [src/DxgiProxy/AmdUpscaler.h](src-DxgiProxy-AmdUpscaler.h) -- One frame for AMD's upscaler, written by the managed side and sent through Unity's render thread like the DLSS packet (Dlss.h).
-- [src/DxgiProxy/BrakeController.h](src-DxgiProxy-BrakeController.h) -- The latency brake's controller (LowLatency::Brake), free of the GPU and of the clock so that the harness can run it (ProxyHarness.cpp, "brake controller").
-- [src/DxgiProxy/Config.cpp](src-DxgiProxy-Config.cpp) -- The settings, the ini's write time they were read at, and when the file was last looked at (once a second at most).
-- [src/DxgiProxy/Config.h](src-DxgiProxy-Config.h) -- Every setting of the ini's [Proxy] section, with its default.
-- [src/DxgiProxy/CpuSampler.cpp](src-DxgiProxy-CpuSampler.cpp) -- The bytes of the stack copied from its top a sample, and the most module addresses kept from them.
-- [src/DxgiProxy/CpuSampler.h](src-DxgiProxy-CpuSampler.h) -- The main thread's sampler described above, one run at a time.
-- [src/DxgiProxy/D3d12Compute.cpp](src-DxgiProxy-D3d12Compute.cpp) -- A shared copy not used for this long is released.
-- [src/DxgiProxy/D3d12Compute.h](src-DxgiProxy-D3d12Compute.h) -- The packets of the Direct3D 12 service, written by the managed side (D3d12Bridge.cs) and sent through Unity's render thread; each checked by size and magic, and the two larger ones by KspD3d12CreatePacketSize and KspD3d12DispatchPacketSize before the first.
-- [src/DxgiProxy/D3d12Util.h](src-DxgiProxy-D3d12Util.h) -- FrameGenerationInputs.cpp: the typed format of a typeless one.
-- [src/DxgiProxy/Dlss.cpp](src-DxgiProxy-Dlss.cpp) -- NVSDK\_NGX\_Feature\_SuperSampling, and DLAA's quality value (DlssPacket::quality).
-- [src/DxgiProxy/Dlss.h](src-DxgiProxy-Dlss.h) -- One frame for DLSS, written by the managed side and sent through Unity's render thread like the frame generation packet (FrameGeneration.h): the textures are Unity's own RenderTextures, which DLSS reads and writes on Unity's D3D11 device.
-- [src/DxgiProxy/DlssRayReconstruction.cpp](src-DxgiProxy-DlssRayReconstruction.cpp) -- NVSDK\_NGX\_Feature\_RayReconstruction (nvsdk\_ngx\_defs.h).
-- [src/DxgiProxy/DlssRayReconstruction.h](src-DxgiProxy-DlssRayReconstruction.h) -- One frame for DLSS Ray Reconstruction through NGX: the proxy's Direct3D 12 copies of the frame's textures and the guides, and the values Streamline's sl.dlss\_d would hand NGX for the same RtReconstructPacket.
-- [src/DxgiProxy/DxgiExports.cpp](src-DxgiProxy-DxgiExports.cpp) -- The system dxgi.dll once loaded, and the once flags of loading it and patching the factory vtable.
-- [src/DxgiProxy/FidelityFx.cpp](src-DxgiProxy-FidelityFx.cpp) -- Next to the executable, where the player package puts it.
-- [src/DxgiProxy/FidelityFx.h](src-DxgiProxy-FidelityFx.h) -- The FidelityFX runtime, loaded at run time rather than linked.
-- [src/DxgiProxy/FileUtil.cpp](src-DxgiProxy-FileUtil.cpp) -- 
-- [src/DxgiProxy/FileUtil.h](src-DxgiProxy-FileUtil.h) -- UTF-8, for log lines and status texts.
-- [src/DxgiProxy/FrameGeneration.cpp](src-DxgiProxy-FrameGeneration.cpp) -- 
-- [src/DxgiProxy/FrameGeneration.h](src-DxgiProxy-FrameGeneration.h) -- Unity creates its RenderTextures typeless (R32\_TYPELESS for RFloat, R16G16\_TYPELESS for RGHalf, R8G8B8A8\_TYPELESS for ARGB32).
-- [src/DxgiProxy/FrameGenerationCheck.cpp](src-DxgiProxy-FrameGenerationCheck.cpp) -- One character per tile of the HUD-less check's map: nothing, tenths, or all of it.
-- [src/DxgiProxy/FrameGenerationContext.cpp](src-DxgiProxy-FrameGenerationContext.cpp) -- 
-- [src/DxgiProxy/FrameGenerationDlss.cpp](src-DxgiProxy-FrameGenerationDlss.cpp) -- How many of the stored errors were logged already.
-- [src/DxgiProxy/FrameGenerationDump.cpp](src-DxgiProxy-FrameGenerationDump.cpp) -- The bytes into a new file at path; nothing where it cannot be opened.
-- [src/DxgiProxy/FrameGenerationInputs.cpp](src-DxgiProxy-FrameGenerationInputs.cpp) -- 
-- [src/DxgiProxy/FrameGenerationPrepare.cpp](src-DxgiProxy-FrameGenerationPrepare.cpp) -- The swapchain calls this when it wants an interpolated frame, and it is forwarded to the frame generation context.
-- [src/DxgiProxy/FrameGenerationRate.cpp](src-DxgiProxy-FrameGenerationRate.cpp) -- 
-- [src/DxgiProxy/FrameGenerationUi.cpp](src-DxgiProxy-FrameGenerationUi.cpp) -- Both frames are compared, and the plane written, as stored: an sRGB view would decode one and not the other.
-- [src/DxgiProxy/FrameGenerationXess.cpp](src-DxgiProxy-FrameGenerationXess.cpp) -- How long XeSS-FG stays off after it switched itself off or refused to come on, before it is asked again.
-- [src/DxgiProxy/GpuProfiler.cpp](src-DxgiProxy-GpuProfiler.cpp) -- 
-- [src/DxgiProxy/GpuProfiler.h](src-DxgiProxy-GpuProfiler.h) -- The proxy's own markers inside the raytracing's and Ray Reconstruction's events, named by the mod (GpuProfiler.cs, NativeLabels): each ends the segment of the D3D11 work, or the wait for D3D12, before it.
-- [src/DxgiProxy/HarnessPass.hlsl](src-DxgiProxy-HarnessPass.hlsl) -- The harness's compute pass for Direct3D 12 for mods, compiled to DXIL by the build (CMakeLists.txt) where the Windows SDK's dxc is found; ProxyHarness.cpp compiles the same source to DXBC itself.
-- [src/DxgiProxy/LoadMonitor.cpp](src-DxgiProxy-LoadMonitor.cpp) -- A FILETIME as one 64-bit count of 100 ns units.
-- [src/DxgiProxy/LoadMonitor.h](src-DxgiProxy-LoadMonitor.h) -- One second's load: the two threads' share of a core, the GPU engine's and this process' part of it.
-- [src/DxgiProxy/Log.cpp](src-DxgiProxy-Log.cpp) -- The open log file, null while closed, and the mutex every line and the opening and closing hold.
-- [src/DxgiProxy/Log.h](src-DxgiProxy-Log.h) -- Opens the log file anew, emptying it; nothing where it is already open.
-- [src/DxgiProxy/LowLatency.cpp](src-DxgiProxy-LowLatency.cpp) -- Declared from NVIDIA's NVAPI headers (MIT; nvapi.h and nvapi\_interface.h, github.com/NVIDIA/nvapi): the functions' ids for nvapi\_QueryInterface and the structures.
-- [src/DxgiProxy/LowLatency.h](src-DxgiProxy-LowLatency.h) -- Lower latency for the game's frames where Streamline's Reflex does not run -- frame generation off, FSR's, DLSS Ray Reconstruction alone -- and a measure of it on every GPU.
-- [src/DxgiProxy/ManagedBridge.cpp](src-DxgiProxy-ManagedBridge.cpp) -- Unity spells its render event callback with this macro.
-- [src/DxgiProxy/NgxCore.cpp](src-DxgiProxy-NgxCore.cpp) -- The driver's NGX core once loaded, and the lock its loading takes.
-- [src/DxgiProxy/NgxCore.h](src-DxgiProxy-NgxCore.h) -- Only as pointer types in NGX's parameter map.
-- [src/DxgiProxy/NvidiaGpu.cpp](src-DxgiProxy-NvidiaGpu.cpp) -- Declared from NVIDIA's NVAPI headers (MIT; nvapi.h, nvapi\_lite\_common.h and nvapi\_interface.h in the Streamline SDK's external/nvapi): the functions' ids for nvapi64.dll's nvapi\_QueryInterface, and the two structures used.
-- [src/DxgiProxy/NvidiaGpu.h](src-DxgiProxy-NvidiaGpu.h) -- An NVIDIA GPU as NVAPI names it.
-- [src/DxgiProxy/OmmProbe.hlsl](src-DxgiProxy-OmmProbe.hlsl) -- The harness's check of an opacity micromap against the driver (RaytracingHarness.cpp, RaytracingOmmHarness.cpp): a ray at the centre of each micro-triangle of each of a grid of triangles, every triangle with an OMM of its own.
-- [src/DxgiProxy/ProjectIdentity.h](src-DxgiProxy-ProjectIdentity.h) -- What ReDefinition tells NVIDIA's libraries it is, DLSS (Dlss.cpp) and DLSS frame generation (Streamline.cpp) alike: a custom engine with a project ID of its own -- GUID-like, as NGX requires of a CUSTOM engine's project ID (guide 5.2.1) -- and the Unity version KSP runs on.
-- [src/DxgiProxy/ProxyHarness.cpp](src-DxgiProxy-ProxyHarness.cpp) -- The window's and the swapchain's size, and the frames each plain run presents.
-- [src/DxgiProxy/Raytracing.cpp](src-DxgiProxy-Raytracing.cpp) -- Never destroyed, like D3d12Compute: at process exit the devices it holds may be gone.
-- [src/DxgiProxy/Raytracing.h](src-DxgiProxy-Raytracing.h) -- The values and layouts the managed side and the shaders share are the contract's (RaytracingShaders/RtContract.h); the static\_asserts below hold the structures to it.
-- [src/DxgiProxy/RaytracingBuild.cpp](src-DxgiProxy-RaytracingBuild.cpp) -- The value rounded up to a multiple of the granularity.
-- [src/DxgiProxy/RaytracingBuild.h](src-DxgiProxy-RaytracingBuild.h) -- A range of an RtBufferPool's chunk.
-- [src/DxgiProxy/RaytracingBuildFrame.h](src-DxgiProxy-RaytracingBuildFrame.h) -- One frame's work on the meshes' structures.
-- [src/DxgiProxy/RaytracingCache.cpp](src-DxgiProxy-RaytracingCache.cpp) -- The slots of a bucket, searched by linear probing (Capsaicin's tiles per bucket; Binder et al.'s restricted probing).
-- [src/DxgiProxy/RaytracingDenoise.cpp](src-DxgiProxy-RaytracingDenoise.cpp) -- The à-trous filter's steps a frame, each at twice the spacing of the one before.
-- [src/DxgiProxy/RaytracingDevice.cpp](src-DxgiProxy-RaytracingDevice.cpp) -- The proxy's own DLL, whose resources hold the shaders.
-- [src/DxgiProxy/RaytracingHarness.cpp](src-DxgiProxy-RaytracingHarness.cpp) -- The frame's size in pixels, and the render event a frame goes through (event 30).
-- [src/DxgiProxy/RaytracingInternal.h](src-DxgiProxy-RaytracingInternal.h) -- Per vertex: normal (three floats), texture coordinate (two), colour (four bytes).
-- [src/DxgiProxy/RaytracingMegaGeometry.cpp](src-DxgiProxy-RaytracingMegaGeometry.cpp) -- The triangles of a cluster, as RtCommon.hlsli's RT\_TRIANGLE counts them.
-- [src/DxgiProxy/RaytracingMegaGeometry.h](src-DxgiProxy-RaytracingMegaGeometry.h) -- The functions' ids for nvapi\_QueryInterface (nvapi\_interface.h), each NVAPI name beside it.
-- [src/DxgiProxy/RaytracingOmm.cpp](src-DxgiProxy-RaytracingOmm.cpp) -- The 64-bit FNV-1a offset basis and prime.
-- [src/DxgiProxy/RaytracingOmm.h](src-DxgiProxy-RaytracingOmm.h) -- The functions' ids for nvapi\_QueryInterface (nvapi\_interface.h), each NVAPI name beside it.
-- [src/DxgiProxy/RaytracingOmmBake.cpp](src-DxgiProxy-RaytracingOmmBake.cpp) -- The levels whose tables are made, 0 to 8, the finest the baker bakes.
-- [src/DxgiProxy/RaytracingOmmBake.h](src-DxgiProxy-RaytracingOmmBake.h) -- A micro-triangle's state, as the OMM stores it in two bits (4-state) or one (2-state): D3D12\_RAYTRACING\_OPACITY\_MICROMAP\_STATE.
-- [src/DxgiProxy/RaytracingOmmHarness.cpp](src-DxgiProxy-RaytracingOmmHarness.cpp) -- NVAPI's opacity micromap declarations (RaytracingOmm.h).
-- [src/DxgiProxy/RaytracingReconstruct.cpp](src-DxgiProxy-RaytracingReconstruct.cpp) -- A packet's matrix, rows first, as Streamline's float4x4, copied as it is.
-- [src/DxgiProxy/RaytracingRegenerate.cpp](src-DxgiProxy-RaytracingRegenerate.cpp) -- The file name of AMD's denoiser DLL.
-- [src/DxgiProxy/RaytracingScene.cpp](src-DxgiProxy-RaytracingScene.cpp) -- The inverse transpose of a 3x3 given as the first three columns of a 3x4, rows first, into three padded rows.
-- [src/DxgiProxy/ScreenRecorder.cpp](src-DxgiProxy-ScreenRecorder.cpp) -- The cut-out's size at most, around the middle of the window, and the most frames one recording takes.
-- [src/DxgiProxy/ScreenRecorder.h](src-DxgiProxy-ScreenRecorder.h) -- Declared only: the recorder takes them as pointers.
-- [src/DxgiProxy/Streamline.cpp](src-DxgiProxy-Streamline.cpp) -- The version the headers in extern/Streamline declare (sl\_version.h), as the DLL's version resource reads.
-- [src/DxgiProxy/Streamline.h](src-DxgiProxy-Streamline.h) -- NVIDIA's DLSS Frame Generation, through Streamline -- NVIDIA's DLLs next to KSP\_x64.exe (or in streamlineDirectory), which the player downloads from NVIDIA's release (NvidiaDownloader).
-- [src/DxgiProxy/SwapChainProxy.cpp](src-DxgiProxy-SwapChainProxy.cpp) -- 
-- [src/DxgiProxy/SwapChainProxy.h](src-DxgiProxy-SwapChainProxy.h) -- Stands in for the swapchain Unity asked for.
-- [src/DxgiProxy/SwapChainProxyBuffers.cpp](src-DxgiProxy-SwapChainProxyBuffers.cpp) -- 
-- [src/DxgiProxy/SwapChainProxyForwarding.cpp](src-DxgiProxy-SwapChainProxyForwarding.cpp) -- 
-- [src/DxgiProxy/SwapChainProxyPacing.cpp](src-DxgiProxy-SwapChainProxyPacing.cpp) -- How evenly generated frames are spaced.
-- [src/DxgiProxy/SwapChainProxyPresent.cpp](src-DxgiProxy-SwapChainProxyPresent.cpp) -- 
-- [src/DxgiProxy/SwapChainProxyStreamline.cpp](src-DxgiProxy-SwapChainProxyStreamline.cpp) -- 
-- [src/DxgiProxy/SwapChainProxyXess.cpp](src-DxgiProxy-SwapChainProxyXess.cpp) -- 
-- [src/DxgiProxy/WaitStats.h](src-DxgiProxy-WaitStats.h) -- The waits told apart, each with its own sum; Count is their number.
-- [src/DxgiProxy/XessFg.cpp](src-DxgiProxy-XessFg.cpp) -- The two DLLs' file names, looked for in RuntimeFolder().
-- [src/DxgiProxy/XessFg.h](src-DxgiProxy-XessFg.h) -- The DLL's context, opaque: only pointers to it are handed back and forth.
-- [src/DxgiProxy/XessUpscaler.cpp](src-DxgiProxy-XessUpscaler.cpp) -- The DLL's file name, looked for in RuntimeFolder().
-- [src/DxgiProxy/XessUpscaler.h](src-DxgiProxy-XessUpscaler.h) -- One frame for XeSS, in the same layout as AMD's (AmdUpscaler.h), which the managed side fills alike; a magic of its own.
+The proxy: ReDefinition's `dxgi.dll`, native code beside `KSP_x64.exe`. It presents the game's
+frames through Direct3D 12 and runs the upscalers and frame generation. It also runs the compute
+and raytracing passes that mods ask for.
+
+## Start here
+
+| File | Read it for |
+|---|---|
+| [`src/DxgiProxy/CMakeLists.txt`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/CMakeLists.txt) | The targets, the shader compile, the version resource, the deploy step |
+| [`src/DxgiProxy/SwapChain/DxgiExports.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/SwapChain/DxgiExports.cpp) | How the DLL stands in for Windows' `dxgi.dll` and hooks the swapchain |
+| [`src/DxgiProxy/SwapChain/SwapChainProxy.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/SwapChain/SwapChainProxy.h) | The swapchain Unity gets in place of its own |
+| [`src/DxgiProxy/Managed/ManagedBridge.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Managed/ManagedBridge.cpp) | Every export the mod calls, and the render event dispatcher |
+| [`src/DxgiProxy/Common/Config.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Common/Config.h) | Every setting the proxy reads from `ReDefinitionProxy.ini` |
+| [`src/DxgiProxy/ReDefinitionProxy.ini`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/ReDefinitionProxy.ini) | The template of the player's settings file, built into the DLL |
+
+## What it does
+
+| Folder | Holds |
+|---|---|
+| [`src/DxgiProxy/SwapChain`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/SwapChain) | The DLL's exports and the proxy swapchain that presents through Direct3D 12 |
+| [`src/DxgiProxy/FrameGeneration`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/FrameGeneration) | Frame generation by FSR, DLSS (Streamline) and XeSS, and its inputs |
+| [`src/DxgiProxy/Upscalers`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Upscalers) | DLSS, AMD's upscaler, XeSS and DLSS Ray Reconstruction |
+| [`src/DxgiProxy/Raytracing`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Raytracing) | The raytracing service, its shaders and its acceleration structures |
+| [`src/DxgiProxy/Latency`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Latency) | NVIDIA Reflex, AMD Anti-Lag 2, Intel XeLL, the latency brake, the load monitor |
+| [`src/DxgiProxy/Managed`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Managed) | The flat C exports and render events the mod calls, and Direct3D 12 for mods |
+| [`src/DxgiProxy/Diagnostics`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Diagnostics) | The GPU profiler and the screen recorder |
+| [`src/DxgiProxy/Common`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Common) | The settings, the log, file helpers and Direct3D 12 helpers every folder uses |
+| [`src/DxgiProxy/extern`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/extern) | Headers of other vendors, compiled into the DLL |
+
+Each folder except `extern` has a README of its own. The managed half of the proxy is [`src/Proxy`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Proxy).
+
+How the pieces connect:
+
+- [The four channels to native code](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-native-channels.md)
+- [The proxy's present path](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-proxy-present.md)
+- [Raytracing from scene to screen](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-raytracing.md)
+- [How shaders reach the game](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-shaders.md)
+
+## Build it
+
+You need MSVC with the C++ workload, a Windows 10 SDK and CMake.
+
+```
+cmake -S src/DxgiProxy -B build/DxgiProxy -G "Visual Studio 17 2022" -A x64
+cmake --build build/DxgiProxy --config Release
+```
+
+- The target `ReDefinitionProxy` is a shared library with `OUTPUT_NAME` `dxgi`. The loader finds
+  it before the system's file because it lies in the game's folder.
+- CMake reads `<Version>` from [`src/ReDefinition.csproj`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/ReDefinition.csproj) into the DLL's version resource
+  ([`src/DxgiProxy/ReDefinitionProxy.rc.in`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/ReDefinitionProxy.rc.in)). The same resource embeds `ReDefinitionProxy.ini`.
+- If the Windows SDK's `dxc` is found, CMake compiles each raytracing entry point to DXIL and
+  embeds it as `RT_<entry>`. Without `dxc` the DLL has no raytracing and CMake warns.
+- If `KSP_DIR` exists, the build copies `dxgi.dll` there. It copies the ini only when none is
+  there yet. Pass `-DKSP_DIR=...` for another game folder.
+- The targets `ProxyHarness` and `RaytracingHarness` build from [`tests/DxgiProxy`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/tests/DxgiProxy) beside the DLL.
+- Do not build while KSP runs, because the game holds the file.
+
+More: [Building and testing](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/building-and-testing.md).
+
+## What it uses and what uses it
+
+[`tests/ReDefinition.Tests/ArchitectureTests.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ArchitectureTests.cs) skips [`src/DxgiProxy`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy), so this comes from the
+`#include` lines. Inside it, every folder uses `Common`, and `Common` uses nothing. The mod
+reaches it through the exports of [`src/DxgiProxy/Managed/ManagedBridge.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Managed/ManagedBridge.cpp), from [`src/Proxy`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Proxy).
+The harnesses in [`tests/DxgiProxy`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/tests/DxgiProxy) include its headers.
+
+## Rules of the area
+
+- With `enabled=0` every export passes through to the system's `dxgi.dll`
+  ([`src/DxgiProxy/Common/Config.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Common/Config.h), `ProxyConfig.enabled`). If making the proxy swapchain
+  fails, the original `CreateSwapChainForHwnd` runs ([`src/DxgiProxy/SwapChain/DxgiExports.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/SwapChain/DxgiExports.cpp)).
+- The ids and layouts shared with the mod stand in two headers:
+  [`src/DxgiProxy/Managed/ProxyContract.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Managed/ProxyContract.h) and [`src/DxgiProxy/Raytracing/Shaders/RtContract.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Raytracing/Shaders/RtContract.h).
+  [`tests/ReDefinition.Tests/ProxyContractTests.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ProxyContractTests.cs) and
+  [`tests/ReDefinition.Tests/RtContractTests.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/RtContractTests.cs) hold the mod's constants to them.
+- A new setting goes into [`src/DxgiProxy/ReDefinitionProxy.ini`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/ReDefinitionProxy.ini) with its comment and default.
+  The proxy adds the keys a player's file lacks from that template
+  ([`src/DxgiProxy/Common/Config.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Common/Config.cpp)).
+- The vendors' runtimes load at run time from next to the executable, never from `DllMain`
+  ([`src/DxgiProxy/FrameGeneration/FidelityFx.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/FrameGeneration/FidelityFx.h), [`src/DxgiProxy/FrameGeneration/Streamline.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/FrameGeneration/Streamline.h)).
+- The singletons that hold Direct3D objects are never destroyed, because at process exit the
+  devices may be gone (`FrameGeneration::Get`, `Raytracing::Get`, `D3d12Compute::Get`).
+- [`src/DxgiProxy/extern`](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/extern) holds the vendors' headers. Their licences are in `licenses/`, and
+  [Credits and licences](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/credits-and-licences.md) names them. Intel's
+  `xefg_swapchain*.h` are not vendored, and [`src/DxgiProxy/FrameGeneration/XessFg.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/FrameGeneration/XessFg.h) declares
+  their types.
+
+83 elements in 1 files, 100.0 % documented.
+
+| File | What it is |
+|---|---|
+| [ReDefinitionProxy.ini](src-DxgiProxy-ReDefinitionProxy.ini) | ReDefinition proxy Next to KSP\_x64.exe, alongside dxgi.dll. |

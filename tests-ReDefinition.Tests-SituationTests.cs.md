@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/SituationTests.cs)
 
-### class `ReDefinition.Tests.SituationTests`
+## class `ReDefinition.Tests.SituationTests`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/SituationTests.cs#L10)
 

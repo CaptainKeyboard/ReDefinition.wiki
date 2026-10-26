@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Runner/RtTurnUpscale.cs)
 
-### class `ReDefinition.RaytracingPlayer.RtTurnPass`
+## class `ReDefinition.RaytracingPlayer.RtTurnPass`
 
 [line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Runner/RtTurnUpscale.cs#L15)
 

@@ -2,22 +2,22 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/RunwayLights.cs)
 
-### class `ReDefinition.Scenery.RunwayLights`
+## class `ReDefinition.Scenery.RunwayLights`
 
 [line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/RunwayLights.cs#L21)
 
 The runway's lights dimmed. KSP draws them, pools of light around each lamp
 included, with the runway's light meshes (Section1\_lights to Section4\_lights,
-End09\_lights, End27\_lights; measured 2026-10-05: without them the pools are gone):
-each an additive sprite (model\_vab\_interior\_lights, Legacy Shaders/Particles/Additive)
+End09\_lights, End27\_lights; measured 2026-10-05: without them the pools are gone).
+Each is an additive sprite (model\_vab\_interior\_lights, Legacy Shaders/Particles/Additive)
 and a lamp (model\_vab\_exterior\_details\_01, KSP/Scenery/Emissive/Specular), both
 materials the other buildings' lights share. KSP brightens them by the time of day
 each LateUpdate, a property block per renderer with its colour for the materials it
 animates (TimeOfDayAnimation.MaterialProperty, by the material's name). Next to the
-other lights of the space centre the runway's stood out far too bright (the player,
+other lights of the space centre the runway's stand out far too bright (the player,
 2026-10-05). Before each camera draws, after KSP set its block, every material of
 the runway's light meshes gets a block of its own, which Unity uses in place of the
-renderer's: KSP's colour of this frame, or the material's own, scaled.
+renderer's. It holds KSP's colour of this frame, or the material's own, scaled.
 
 ### field `ReDefinition.Scenery.RunwayLights.RunwayLight`
 
@@ -49,15 +49,6 @@ renderers found, kept for the scene; the brightness, 0.5 unless the light probe 
 [line 32](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/RunwayLights.cs#L32)
 
 The time-of-day animations in the scene, from which a material's colour of the frame is read.
-
-### class `ReDefinition.Scenery.RunwayLights.Light`
-
-[line 37](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/RunwayLights.cs#L37)
-
-Per light, found with it: its materials and, for each, the property its colour is
-in and the time-of-day animation that sets it, if one does -- looked up when the
-lights are looked for, not every frame (names, arrays and delegates would be new
-garbage each time).
 
 ### field `ReDefinition.Scenery.RunwayLights.Light.Renderer`
 
@@ -126,11 +117,11 @@ The runway's light renderers found so far.
 
 [line 76](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/RunwayLights.cs#L76)
 
-The lights looked for as the scene starts, 5 and 20 seconds into it for the models
-spawned after it began, and a second after the space centre's buildings changed:
+The lights are looked for as the scene starts, 5 and 20 seconds into it for the models
+spawned after it began, and a second after the space centre's buildings changed.
 KSP switches a city's parts on and off by distance without changing its hierarchy,
 and the inactive ones are found too. Every ten seconds only while none is found, as
-in a flight far from the space centre, whose city is not active then; not
+in a flight far from the space centre, whose city is not active then. Not
 throughout, each look going through every renderer of every city.
 
 ### method `ReDefinition.Scenery.RunwayLights.OnDestroy`
@@ -192,4 +183,13 @@ Each light's materials with the property and the animation of each, found anew f
 
 The time-of-day animation that colours the material, and its property: KSP's
 colour of the frame is the animation's then.
+
+## class `ReDefinition.Scenery.RunwayLights.Light`
+
+[line 37](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/RunwayLights.cs#L37)
+
+Per light, found with it: its materials and, for each, the property its colour is
+in and the time-of-day animation that sets it, if one does. They are looked up when the
+lights are looked for, not every frame (names, arrays and delegates would be new
+garbage each time).
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/NotShownTests.cs)
 
-### class `ReDefinition.Tests.PersistentFake`
+## class `ReDefinition.Tests.PersistentFake`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/NotShownTests.cs#L9)
 
@@ -39,7 +39,7 @@ The saved settings; addedLater stands for one a newer build added.
 
 Not saved: no setting of the mod's.
 
-### class `ReDefinition.Tests.PersistentBaseFake`
+## class `ReDefinition.Tests.PersistentBaseFake`
 
 [line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/NotShownTests.cs#L24)
 
@@ -51,7 +51,7 @@ A settings class that inherits saved fields from its base.
 
 A saved field the derived class inherits.
 
-### class `ReDefinition.Tests.PersistentDerivedFake`
+## class `ReDefinition.Tests.PersistentDerivedFake`
 
 [line 31](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/NotShownTests.cs#L31)
 
@@ -69,7 +69,7 @@ The instance the registrations' members reach.
 
 A saved field of the derived class's own.
 
-### class `ReDefinition.Tests.NotShownTests`
+## class `ReDefinition.Tests.NotShownTests`
 
 [line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/NotShownTests.cs#L43)
 

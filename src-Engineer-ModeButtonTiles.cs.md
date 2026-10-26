@@ -2,15 +2,15 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/ModeButtonTiles.cs)
 
-### class `ReDefinition.Engineer.ModeButtonTiles`
+## class `ReDefinition.Engineer.ModeButtonTiles`
 
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/ModeButtonTiles.cs#L16)
 
 The planner button's tiles, made in the game from the cargo button's
 tiles as they are: KSP's own, or a UI theme's such as ZTheme's, which
-replaces them with flat ones. For each state the button takes, the same
-sprite, with the cargo glyph painted over in the face's colours row by
-row and "Δv" laid on in the glyph's own colour
+replaces them with flat ones. For each state the button takes, a tile is
+the same sprite. The cargo glyph is painted over in the face's colours row by
+row, and "Δv" is laid on in the glyph's own colour
 (GameData/ReDefinition/Icons/EngineerGlyph\_Fill.png, drawn by
 tools/make\_icon.py). So the button has the form, size and colours of its
 neighbours. Textures are not readable from the CPU, so each is copied

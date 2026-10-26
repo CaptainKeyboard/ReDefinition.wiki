@@ -2,15 +2,15 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ShaderInventory.cs)
 
-### class `ReDefinition.Probe.ShaderInventory`
+## class `ReDefinition.Probe.ShaderInventory`
 
 [line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ShaderInventory.cs#L19)
 
-With -redefinitionShaderInventory: six seconds into each scene, every renderer's
-materials grouped by shader, with what each says about its shine -- specular colour,
-shininess, smoothness, metallic, their maps, a reflection cube -- and where the
-renderers stand (a vessel's part, the space centre's buildings, the terrain), into
-the session's capture folder, shader-inventory-&lt;scene&gt;.txt. What the shine of a
+With -redefinitionShaderInventory, six seconds into each scene, the probe writes every renderer's
+materials grouped by shader. It writes what each says about its shine: specular colour,
+shininess, smoothness, metallic, their maps, a reflection cube. It writes where the
+renderers stand (a vessel's part, the space centre's buildings, the terrain). The file is
+shader-inventory-&lt;scene&gt;.txt in the session's capture folder. What the shine of a
 surface is meant to be is read from these, per shader family.
 
 ### constant `ReDefinition.Probe.ShaderInventory.Argument`
@@ -42,12 +42,6 @@ The material properties read: numbers as they are, colours by their largest chan
 [line 31](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ShaderInventory.cs#L31)
 
 (with the comment of the run above)
-
-### class `ReDefinition.Probe.ShaderInventory.Group`
-
-[line 35](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ShaderInventory.cs#L35)
-
-One shader's materials and what they hold.
 
 ### field `ReDefinition.Probe.ShaderInventory.Group.Shader`
 
@@ -122,4 +116,10 @@ One value of a property added to the group's list for it.
 [line 233](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ShaderInventory.cs#L233)
 
 A number with up to three decimals, for the file.
+
+## class `ReDefinition.Probe.ShaderInventory.Group`
+
+[line 35](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/ShaderInventory.cs#L35)
+
+One shader's materials and what they hold.
 

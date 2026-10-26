@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/CloudLightBlendTests.cs)
 
-### class `ReDefinition.Tests.CloudLightBlendTests`
+## class `ReDefinition.Tests.CloudLightBlendTests`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/CloudLightBlendTests.cs#L8)
 

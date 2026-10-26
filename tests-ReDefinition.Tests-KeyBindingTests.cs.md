@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/KeyBindingTests.cs)
 
-### class `ReDefinition.Tests.KeyBindingTests`
+## class `ReDefinition.Tests.KeyBindingTests`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/KeyBindingTests.cs#L11)
 
@@ -33,7 +33,7 @@ counts in that group's situations, any other everywhere.
 
 [line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/KeyBindingTests.cs#L59)
 
-A binding whose default is no key binding is left out and reported.
+A binding whose default is no key binding, such as "Banana", is left out of the registration and reported.
 
 ### method `ReDefinition.Tests.KeyBindingTests.ABindingNeedsNoMemberOfItsOwn`
 

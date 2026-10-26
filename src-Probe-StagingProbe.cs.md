@@ -2,16 +2,16 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/StagingProbe.cs)
 
-### class `ReDefinition.Probe.StagingProbe`
+## class `ReDefinition.Probe.StagingProbe`
 
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/StagingProbe.cs#L16)
 
--redefinitionProbeLaunch &lt;craft&gt;: the probe's save's flight a new launch of that craft from the VAB's ships
+-redefinitionProbeLaunch &lt;craft&gt; makes the probe save's flight a new launch of that craft from the VAB's ships
 (Ships/VAB/&lt;craft&gt;.craft), its first seat crewed, in place of the vessel on the pad.
--redefinitionProbeStaging &lt;seconds&gt;: then the launch flown -- full throttle, the first stage, and after that
-many seconds the next, which drops what it decouples -- with the desktop recorded from just before the
-drop (ScreenRecordingBridge, frame generation's frames included; with -redefinitionProbeDumps its inputs
-too), and shots before and after. For what frame generation makes of parts the vessel drops.
+The switch -redefinitionProbeStaging &lt;seconds&gt; then flies the launch: full throttle, the first stage, and after that
+many seconds the next, which drops what it decouples. The desktop is recorded from just before the
+drop (ScreenRecordingBridge, frame generation's frames included, and with -redefinitionProbeDumps its inputs
+too), and shots are taken before and after. The probe shows what frame generation makes of parts the vessel drops.
 
 ### constant `ReDefinition.Probe.StagingProbe.LaunchArgument`
 

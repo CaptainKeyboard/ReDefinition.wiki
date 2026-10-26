@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/CaptureFolder.cs)
 
-### class `ReDefinition.Core.CaptureFolder`
+## class `ReDefinition.Core.CaptureFolder`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/CaptureFolder.cs#L8)
 

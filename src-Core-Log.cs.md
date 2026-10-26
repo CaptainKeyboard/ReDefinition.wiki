@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/Log.cs)
 
-### class `ReDefinition.Core.Log`
+## class `ReDefinition.Core.Log`
 
 [line 4](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/Log.cs#L4)
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/menu.js)
 
-### script `GameData/ReDefinition/Dashboard/scripts/menu.js`
+## script `GameData/ReDefinition/Dashboard/scripts/menu.js`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/menu.js#L1)
 

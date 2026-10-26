@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/WebSocketServer.cs)
 
-### class `ReDefinition.Dashboard.WebSocketServer`
+## class `ReDefinition.Dashboard.WebSocketServer`
 
 [line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/WebSocketServer.cs#L19)
 
@@ -172,12 +172,6 @@ are answered; a close, an unmasked or an oversized frame ends the connection.
 
 Exactly that many bytes from the stream; throws where it ends before.
 
-### class `ReDefinition.Dashboard.WebSocketServer.Client`
-
-[line 308](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/WebSocketServer.cs#L308)
-
-One WebSocket connection, with its own writer thread that sends the queued frames.
-
 ### field `ReDefinition.Dashboard.WebSocketServer.Client.tcp`
 
 [line 312](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/WebSocketServer.cs#L312)
@@ -268,4 +262,10 @@ The writer thread: writes the queued frames as they come; a failed write closes 
 [line 384](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/WebSocketServer.cs#L384)
 
 Ends the writer and closes the connection, which ends the reader too; safe to call twice.
+
+## class `ReDefinition.Dashboard.WebSocketServer.Client`
+
+[line 308](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/WebSocketServer.cs#L308)
+
+One WebSocket connection, with its own writer thread that sends the queued frames.
 

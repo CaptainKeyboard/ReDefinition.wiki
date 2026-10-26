@@ -2,12 +2,12 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs)
 
-### enum `ReDefinition.Engineer.StepRole`
+## enum `ReDefinition.Engineer.StepRole`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L11)
 
 The steps on the way from one destination to the next, each to a place of its
-own: up from the surface into an orbit, across to the next body's orbit or
+own. They go up from the surface into an orbit, across to the next body's orbit or
 straight into its air (or from one orbit to another around the same body), and
 down onto the surface. Where the player splits the way across, Transfer is the
 burn that leaves and Arrive the burns after it.
@@ -37,7 +37,7 @@ down onto the surface.
 
 (with the comment of the run above)
 
-### enum `ReDefinition.Engineer.SectionKind`
+## enum `ReDefinition.Engineer.SectionKind`
 
 [line 23](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L23)
 
@@ -63,7 +63,7 @@ stays at its destination.
 
 (with the comment of the run above)
 
-### class `ReDefinition.Engineer.RouteSection`
+## class `ReDefinition.Engineer.RouteSection`
 
 [line 33](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L33)
 
@@ -112,7 +112,7 @@ It has a docking port, and the rest one to dock with.
 
 A satellite: the destination it stays at, -1 for none.
 
-### enum `ReDefinition.Engineer.FlyerKind`
+## enum `ReDefinition.Engineer.FlyerKind`
 
 [line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L52)
 
@@ -136,7 +136,7 @@ The whole vessel; one section, with the sections part of it; the vessel leaving 
 
 (with the comment of the run above)
 
-### struct `ReDefinition.Engineer.Flyer`
+## struct `ReDefinition.Engineer.Flyer`
 
 [line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L63)
 
@@ -192,7 +192,7 @@ From the number kept in a stop's By.
 
 Whether it is of that kind, and for a section alone or left, that section.
 
-### class `ReDefinition.Engineer.RouteStep`
+## class `ReDefinition.Engineer.RouteStep`
 
 [line 107](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L107)
 
@@ -310,7 +310,7 @@ What makes the step impossible as set, for the player; null where none.
 
 The leg it belongs to, counted from 0.
 
-### class `ReDefinition.Engineer.GoneSection`
+## class `ReDefinition.Engineer.GoneSection`
 
 [line 144](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L144)
 
@@ -335,114 +335,97 @@ with what flies.
 
 (with the comment of the run above)
 
-### class `ReDefinition.Engineer.RouteSteps`
+## class `ReDefinition.Engineer.RouteSteps`
 
-[line 169](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L169)
+[line 164](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L164)
 
-The steps of a route (docs/development/planner.md). Between two destinations
+The steps of a route (src/Engineer/README.md). Between two destinations
 come the steps the way needs, each flown by the whole vessel, one of its
 sections alone, or the vessel leaving a section behind. A section alone takes the
-sections that are part of it along; where the whole vessel flies the step after
-it, it docks first, and where the vessel leaves it behind then, it docks and is
-left from there; a satellite stays at its destination; a capsule leaves
+sections that are part of it along. Where the whole vessel flies the step after
+it, the section docks first. Where the vessel leaves it behind then, it docks and is
+left from there. A satellite stays at its destination. A capsule leaves
 everything else for good. Who flies each step is worked out first, as a
 section's climb goes to the rest's own orbit only where it docks after it. Who flies a step is the
-player's choice (RouteStop.By), or else: the capsule once it has left; the capsule
-for a landing on parachutes on the last destination, where what carries it is in
-the air already; a lander for a landing short of the route's end; from a surface
-whoever stands on it; across to another body the whole vessel where a lander that
-docks waits in an orbit of the body the rest is at; otherwise whoever flew the
-step before. A section climbs to the rest's own orbit where the rest waits around
-the body it starts from and the whole vessel flies on after it. Free of Unity,
-tested.
+player's choice (RouteStop.By), or else Default's. A section climbs to the rest's own
+orbit where the rest waits around the body it starts from and the whole vessel flies
+on after it. Free of Unity, tested.
 
 ### constant `ReDefinition.Engineer.RouteSteps.Rendezvous`
 
-[line 172](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L172)
+[line 167](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L167)
 
 Finding the rest in its orbit and docking, over the climb to that orbit.
 
-### class `ReDefinition.Engineer.RouteSteps.SectionState`
-
-[line 175](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L175)
-
-Where one section is and what became of it, as the steps are walked through.
-
 ### field `ReDefinition.Engineer.RouteSteps.SectionState.Section`
 
-[line 178](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L178)
+[line 173](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L173)
 
 The section as the route has it.
 
 ### field `ReDefinition.Engineer.RouteSteps.SectionState.Away`
 
-[line 180](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L180)
+[line 175](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L175)
 
 Flying on its own, rather than part of what carries it.
 
 ### field `ReDefinition.Engineer.RouteSteps.SectionState.Gone`
 
-[line 182](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L182)
+[line 177](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L177)
 
 Left for good, and where, in words for the player; where it is while away; the last step it flew.
 
 ### field `ReDefinition.Engineer.RouteSteps.SectionState.GoneAt`
 
-[line 183](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L183)
+[line 178](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L178)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.RouteSteps.SectionState.At`
 
-[line 184](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L184)
+[line 179](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L179)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.RouteSteps.SectionState.LastStep`
 
-[line 185](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L185)
+[line 180](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L180)
 
 (with the comment of the run above)
 
-### class `ReDefinition.Engineer.RouteSteps.Walk`
-
-[line 189](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L189)
-
-The rest and the sections as the steps are walked through, one destination after the other.
-
 ### field `ReDefinition.Engineer.RouteSteps.Walk.Rest`
 
-[line 192](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L192)
+[line 187](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L187)
 
 Where the rest is; each section's state, by id and in the player's order; who flew the step before.
 
 ### field `ReDefinition.Engineer.RouteSteps.Walk.Sections`
 
-[line 193](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L193)
+[line 188](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L188)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.RouteSteps.Walk.Order`
 
-[line 194](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L194)
+[line 189](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L189)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.RouteSteps.Walk.Last`
 
-[line 195](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L195)
+[line 190](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L190)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.RouteSteps.Walk.CapsuleOut`
 
-[line 197](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L197)
+[line 192](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L192)
 
 The capsule that has left everything else, 0 for none.
 
 ### field `ReDefinition.Engineer.RouteSteps.Walk.Index`
 
-[line 201](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L201)
+[line 196](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L196)
 
 The step being flown, and whether a section's climb on it is followed by
 its docking; null while who flies is still being worked out, when a
@@ -450,79 +433,79 @@ section that docks by itself is taken to.
 
 ### field `ReDefinition.Engineer.RouteSteps.Walk.Returns`
 
-[line 202](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L202)
+[line 197](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L197)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Engineer.RouteSteps.Walk.Of(int)`
 
-[line 205](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L205)
+[line 200](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L200)
 
 The section's state; null for the rest (0) or an id the vessel does not have.
 
 ### method `ReDefinition.Engineer.RouteSteps.Walk.Location(int)`
 
-[line 212](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L212)
+[line 207](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L207)
 
 Where a section is: where it flew to, or wherever what carries it is.
 
 ### method `ReDefinition.Engineer.RouteSteps.Walk.Carried(int)`
 
-[line 225](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L225)
+[line 220](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L220)
 
 The section, or the rest (0), and every section still part of it.
 
 ### method `ReDefinition.Engineer.RouteSteps.Walk.Carrier(int)`
 
-[line 243](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L243)
+[line 238](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L238)
 
 The section a section is part of that flies on its own, or the rest (0).
 
 ### method `ReDefinition.Engineer.RouteSteps.Build(IList<PlannerBody>,IList<RouteStop>,IList<RouteSection>,bool)`
 
-[line 260](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L260)
+[line 255](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L255)
 
 The route's steps; with sections, walked through twice: who flies each step first, then the steps again with each
 section's climb going to the rest where it docks after it.
 
 ### method `ReDefinition.Engineer.RouteSteps.Rejoins(List<RouteStep>,IList<RouteSection>,int)`
 
-[line 274](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L274)
+[line 269](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L269)
 
-A section that flies step `index` docks after it: the next step of the whole
-vessel, or the one that leaves it behind, comes before it flies again itself or
-a capsule leaves; the steps of other sections in between wait with it.
+Whether a section that flies step `index` docks after it. That is so when the next step of
+the whole vessel, or the one that leaves it behind, comes before it flies again itself or
+a capsule leaves. The steps of other sections in between wait with it.
 
 ### method `ReDefinition.Engineer.RouteSteps.Walkthrough(IList<PlannerBody>,IList<RouteStop>,IList<RouteSection>,bool,List<RouteStep>,System.Func<int,bool>)`
 
-[line 291](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L291)
+[line 286](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L286)
 
 The steps, their flyers the player's or the planner's; or, with `flown`, the
 ones worked out before.
 
 ### method `ReDefinition.Engineer.RouteSteps.RolesBetween(IList<PlannerBody>,RouteStop,RouteStop)`
 
-[line 330](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L330)
+[line 325](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L325)
 
 The steps the way from one destination to the next needs.
 
 ### method `ReDefinition.Engineer.RouteSteps.Crosses(RouteStop,RouteStop)`
 
-[line 345](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L345)
+[line 340](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L340)
 
 Across to another body, or from one orbit to another around this one; a
 launch straight into the destination's orbit needs no more.
 
 ### method `ReDefinition.Engineer.RouteSteps.Splits(IList<PlannerBody>,RouteStop,RouteStop)`
 
-[line 352](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L352)
+[line 347](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L347)
 
 The way across has a burn that leaves and one that arrives, so that it can be
 two steps: not straight into the air, not down into it by aerobraking.
 
 ### method `ReDefinition.Engineer.RouteSteps.Available(Walk,Flyer)`
 
-[line 369](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L369)
+[line 364](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L364)
 
 Who the vessel has to fly a step: the whole vessel, or a section it has.
 
@@ -530,7 +513,12 @@ Who the vessel has to fly a step: the whole vessel, or a section it has.
 
 [line 375](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L375)
 
-Who flies a step the player left to the planner, as the class's comment lists.
+Who flies a step the player left to the planner. The capsule flies once it has left.
+The capsule flies a landing on parachutes on the last destination, where what carries it
+is in the air already. A lander flies a landing short of the route's end. From a surface,
+whoever stands on it flies. Across to another body, the whole vessel flies where a lander
+that docks waits in an orbit of the body the rest is at. Otherwise whoever flew the step
+before flies it.
 
 ### method `ReDefinition.Engineer.RouteSteps.Usable(Walk,Flyer)`
 
@@ -597,10 +585,10 @@ leaves it there to fly on its own.
 
 [line 635](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L635)
 
-Where a step goes: the destination itself where the step reaches it; the
+Where a step goes. It is the destination itself where the step reaches it. It is the
 body's low orbit, or the rest's own orbit where a section climbs to it to dock
-after; into the air for a landing on parachutes straight from the way across;
-on the way across, where the player splits it.
+after. It is into the air for a landing on parachutes straight from the way across.
+It is a point on the way across, where the player splits it.
 
 ### method `ReDefinition.Engineer.RouteSteps.Across(IList<PlannerBody>,RouteStop)`
 
@@ -645,4 +633,16 @@ The section's name as it reads inside a sentence, its first letter small; "secti
 
 "Mun surface", "Kerbin orbit", "Kerbin's atmosphere": a body named with its
 article, as KSP names the Mun, without it.
+
+## class `ReDefinition.Engineer.RouteSteps.SectionState`
+
+[line 170](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L170)
+
+Where one section is and what became of it, as the steps are walked through.
+
+## class `ReDefinition.Engineer.RouteSteps.Walk`
+
+[line 184](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RouteSteps.cs#L184)
+
+The rest and the sections as the steps are walked through, one destination after the other.
 

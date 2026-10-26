@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs)
 
-### class `ReDefinition.Settings.BundledState`
+## class `ReDefinition.Settings.BundledState`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L9)
 
@@ -46,7 +46,7 @@ time, by id. A mod that is not in here, or one whose build has changed
 since, never had this profile's values -- it is installed or updated
 after the fact, and gets them without the player pressing Apply.
 
-### interface `ReDefinition.Settings.IStoreHost`
+## interface `ReDefinition.Settings.IStoreHost`
 
 [line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L34)
 
@@ -89,7 +89,7 @@ The save a per-save mod keeps its values for now; empty outside a save.
 
 [line 50](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L50)
 
-What installed mods require of a setting (Requirements).
+The value the installed mods' requirements allow for the setting: `value` itself where it passes (Requirements).
 
 ### method `ReDefinition.Settings.IStoreHost.Allows(BundledSetting,string)`
 
@@ -122,7 +122,7 @@ A warning in the log.
 
 A warning of its kind, said a few times at most.
 
-### class `ReDefinition.Settings.BundledFile`
+## class `ReDefinition.Settings.BundledFile`
 
 [line 68](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L68)
 
@@ -132,70 +132,72 @@ the store that touches KSP's ConfigNode and the disk.
 
 ### constant `ReDefinition.Settings.BundledFile.RootName`
 
-[line 72](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L72)
-
-The file's root node; its values, its values from before ReDefinition with a SAVE node per save, the
-profile's builds per mod; a SAVE node's name key; the key that lists the keys marked to be put back.
-
-### constant `ReDefinition.Settings.BundledFile.ValuesName`
-
-[line 73](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L73)
-
-(with the comment of the run above)
-
-### constant `ReDefinition.Settings.BundledFile.BackupName`
-
 [line 74](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L74)
 
-(with the comment of the run above)
+The file's root node.
+Its children are the values, the values from before ReDefinition with a SAVE node per save, and the
+profile's builds per mod.
+Also named here are a SAVE node's name key and the key that lists the keys marked to be put back.
 
-### constant `ReDefinition.Settings.BundledFile.AppliedName`
+### constant `ReDefinition.Settings.BundledFile.ValuesName`
 
 [line 75](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L75)
 
 (with the comment of the run above)
 
-### constant `ReDefinition.Settings.BundledFile.SaveName`
+### constant `ReDefinition.Settings.BundledFile.BackupName`
 
 [line 76](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L76)
 
 (with the comment of the run above)
 
-### constant `ReDefinition.Settings.BundledFile.RestoreName`
+### constant `ReDefinition.Settings.BundledFile.AppliedName`
 
 [line 77](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L77)
 
 (with the comment of the run above)
 
+### constant `ReDefinition.Settings.BundledFile.SaveName`
+
+[line 78](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L78)
+
+(with the comment of the run above)
+
+### constant `ReDefinition.Settings.BundledFile.RestoreName`
+
+[line 79](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L79)
+
+(with the comment of the run above)
+
 ### method `ReDefinition.Settings.BundledFile.Read(string,BundledLedger,BundledState,IStoreHost)`
 
-[line 81](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L81)
+[line 83](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L83)
 
 A file that cannot be read is set aside, not written over: what it held
 stays there for a look, and the main-menu notice asks again.
 
 ### method `ReDefinition.Settings.BundledFile.Write(string,BundledLedger,BundledState,IStoreHost)`
 
-[line 157](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L157)
+[line 159](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L159)
 
 The ledger and the state written whole, the folder made where it is missing; false, with a warning,
 where that failed.
 
 ### method `ReDefinition.Settings.BundledFile.ReadBackups(BundledLedger,string,ConfigNode)`
 
-[line 203](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L203)
+[line 205](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L205)
 
 One save's values from before ReDefinition into the ledger, with their marks to be put back.
 
 ### method `ReDefinition.Settings.BundledFile.WriteBackups(ConfigNode,Dictionary<string,BundledLedger.Backup>)`
 
-[line 218](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L218)
+[line 220](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L220)
 
 One save's values from before ReDefinition, and the list of those marked to be put back.
 
 ### method `ReDefinition.Settings.BundledFile.SetAside(string,IStoreHost)`
 
-[line 231](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L231)
+[line 233](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledFile.cs#L233)
 
 The unreadable file renamed to .unreadable, so it is not written over; the bundled settings start
 afresh.

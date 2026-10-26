@@ -2,13 +2,13 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/replay_measure.py)
 
-### module `tools/replay_measure.py`
+## module `tools/replay_measure.py`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/replay_measure.py#L1)
 
-Cuts a replay recording (tools/replay\_fg.ps1) to the replay window, deletes the
-rest, names each frame after the dumped frame it shows or the pair it was generated
-between, and prints the detail of the runway and of the vessel.
+Cuts a replay recording (tools/replay\_fg.ps1) to the replay window and deletes the
+rest. It names each frame after the dumped frame it shows or the pair it was generated
+between. It prints the detail of the runway and of the vessel.
 
 Usage: python tools/replay\_measure.py &lt;recording folder&gt; &lt;dump folder&gt;
 

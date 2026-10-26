@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/KeyCombination.cs)
 
-### struct `ReDefinition.Settings.KeyCombination`
+## struct `ReDefinition.Settings.KeyCombination`
 
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/KeyCombination.cs#L16)
 

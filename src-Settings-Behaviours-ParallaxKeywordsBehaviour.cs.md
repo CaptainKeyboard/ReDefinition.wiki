@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ParallaxKeywordsBehaviour.cs)
 
-### class `ReDefinition.Settings.Behaviours.ParallaxKeywordsBehaviour`
+## class `ReDefinition.Settings.Behaviours.ParallaxKeywordsBehaviour`
 
 [line 20](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ParallaxKeywordsBehaviour.cs#L20)
 

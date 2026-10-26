@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/MotionVectorCheck/MotionVectorProbeRepair.cs)
 
-### class `ReDefinition.MotionVectorCheck.MotionVectorProbe`
+## class `ReDefinition.MotionVectorCheck.MotionVectorProbe`
 
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/MotionVectorCheck/MotionVectorProbeRepair.cs#L16)
 

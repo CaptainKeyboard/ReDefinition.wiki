@@ -2,17 +2,17 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/PlannerPanel.cs)
 
-### class `ReDefinition.Engineer.PlannerPanel`
+## class `ReDefinition.Engineer.PlannerPanel`
 
 [line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/PlannerPanel.cs#L21)
 
 The planner (docs/player/planner.md) as a fifth panel of the editor, made
-as KSP's crew panel is: a copy of its frame -- its transition, its
-background, its content area -- with the planner's rows in the content
+as KSP's crew panel is. It is a copy of the crew panel's frame (its transition, its
+background, its content area) with the planner's rows in the content
 area (EditorPanels.crew, "Panel Crew" in the editor scene, read with
 UnityPy). The copy is added to KSP's panel manager
 (UIPanelTransitionManager.panels), so KSP brings it in and out as it does
-its own panels: bringing it in takes the parts list out, and bringing in
+its own panels. Bringing it in takes the parts list out, and bringing in
 any other panel takes it out. The rows are KSP's dialog elements, created
 as a PopupDialog creates its content (DialogGUIBase.Create, decompiled).
 
@@ -70,7 +70,7 @@ What is left between the list and the panel's right edge.
 [line 62](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/PlannerPanel.cs#L62)
 
 Copies the crew panel's frame, empties its content area, adds the copy to KSP's panel manager, and fills it with
-the planner's rows in a scroll list as wide as the parts list; false where the crew panel has no content area.
+the planner's rows in a scroll list as wide as the parts list. It returns false where the crew panel has no content area.
 
 ### property `ReDefinition.Engineer.PlannerPanel.Shown`
 

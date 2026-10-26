@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/FrameGenerationTechniqueTests.cs)
 
-### class `ReDefinition.Tests.FrameGenerationTechniqueTests`
+## class `ReDefinition.Tests.FrameGenerationTechniqueTests`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/FrameGenerationTechniqueTests.cs#L9)
 

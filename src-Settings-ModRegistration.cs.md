@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs)
 
-### enum `ReDefinition.Settings.RequirementTest`
+## enum `ReDefinition.Settings.RequirementTest`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L9)
 
@@ -38,11 +38,11 @@ The setting must stand at the last of its choices.
 
 A named check decides; the fix, where given, is the value that passes it.
 
-### class `ReDefinition.Settings.SettingRegistration`
+## class `ReDefinition.Settings.SettingRegistration`
 
 [line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L24)
 
-One setting of a registered mod, as its SETTING node gives it.
+One setting of a registered mod, as its SETTING node gives it, or its KEY node for a binding.
 
 ### field `ReDefinition.Settings.SettingRegistration.Name`
 
@@ -247,7 +247,7 @@ and vessels, General -- or a name of the mod's own; null is Mods.
 Whether the mod asks for every modifier member at once (Deferred) rather
 than for either of them (Scatterer): one modifier then goes into both.
 
-### class `ReDefinition.Settings.DialogRegistration`
+## class `ReDefinition.Settings.DialogRegistration`
 
 [line 83](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L83)
 
@@ -333,7 +333,7 @@ As a setting's: a reason, or True.
 
 The dialog's width where the block names none; a width is taken from 200 to 1200.
 
-### class `ReDefinition.Settings.BuildRegistration`
+## class `ReDefinition.Settings.BuildRegistration`
 
 [line 108](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L108)
 
@@ -351,7 +351,7 @@ The build's name, which a block's `build` refers to, and the member path whose p
 
 (with the comment of the run above)
 
-### class `ReDefinition.Settings.ValueBlock`
+## class `ReDefinition.Settings.ValueBlock`
 
 [line 117](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L117)
 
@@ -400,7 +400,7 @@ How a problem names the block, after its mod.
 
 The " for build X" a problem's place ends with; empty for a block of every build.
 
-### class `ReDefinition.Settings.DefaultsRegistration`
+## class `ReDefinition.Settings.DefaultsRegistration`
 
 [line 146](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L146)
 
@@ -430,7 +430,7 @@ The mod's version the defaults were taken from, as its `version` key gives it.
 
 "&lt;mod&gt;, defaults", with the build where it names one.
 
-### class `ReDefinition.Settings.ProfileRegistration`
+## class `ReDefinition.Settings.ProfileRegistration`
 
 [line 172](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L172)
 
@@ -461,7 +461,7 @@ The graphics profile it is for, as GraphicsProfile names them.
 
 "&lt;mod&gt;, profile '&lt;name&gt;'", with the build where it names one.
 
-### class `ReDefinition.Settings.AllProfilesRegistration`
+## class `ReDefinition.Settings.AllProfilesRegistration`
 
 [line 199](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L199)
 
@@ -487,11 +487,11 @@ None: every key besides `build` is a setting's.
 
 "&lt;mod&gt;, every profile", with the build where it names one.
 
-### class `ReDefinition.Settings.RequirementRegistration`
+## class `ReDefinition.Settings.RequirementRegistration`
 
 [line 221](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L221)
 
-What a mod needs of another setting while it is installed.
+What a mod needs of a setting, in force while the mod and the one `WhenInstalled` names are loaded.
 
 ### field `ReDefinition.Settings.RequirementRegistration.Setting`
 
@@ -535,7 +535,7 @@ The value of equals, atMost or atLeast; the check's name for check.
 
 (with the comment of the run above)
 
-### class `ReDefinition.Settings.ModRegistration`
+## class `ReDefinition.Settings.ModRegistration`
 
 [line 244](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistration.cs#L244)
 

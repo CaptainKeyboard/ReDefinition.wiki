@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/ApiInfo.cs)
 
-### class `ReDefinition.Api.ApiInfo`
+## class `ReDefinition.Api.ApiInfo`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/ApiInfo.cs#L13)
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/Fsr3ConstantsLayoutTests.cs)
 
-### class `ReDefinition.Tests.Fsr3ConstantsLayoutTests`
+## class `ReDefinition.Tests.Fsr3ConstantsLayoutTests`
 
 [line 14](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/Fsr3ConstantsLayoutTests.cs#L14)
 

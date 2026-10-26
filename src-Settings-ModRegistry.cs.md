@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistry.cs)
 
-### class `ReDefinition.Settings.ModRegistry`
+## class `ReDefinition.Settings.ModRegistry`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistry.cs#L11)
 
@@ -15,10 +15,10 @@ the mods built from them.
 [line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistry.cs#L21)
 
 Whether the GameDatabase holds the registrations with ModuleManager's
-patches applied. GameDatabase.IsReady alone is not that: ModuleManager
-puts its PostPatchLoader right after the GameDatabase among the loading
-screen's loaders and patches once the database has loaded, and its own
-reload waits for the GameDatabase, the PostPatchLoader and PartLoader in
+patches applied. GameDatabase.IsReady alone is not that.
+ModuleManager puts its PostPatchLoader right after the GameDatabase among the loading
+screen's loaders and patches once the database has loaded.
+Its own reload waits for the GameDatabase, the PostPatchLoader and PartLoader in
 that order (ModuleManager 4.2.3, decompiled: ModuleManager.Awake and
 DataBaseReloadWithMM). PartLoader ready is after both, with
 ModuleManager or without it.
@@ -56,26 +56,21 @@ reported: a pack meant to change one uses ModuleManager's @.
 
 ### method `ReDefinition.Settings.ModRegistry.Build(IList<ModRegistration>,List<string>)`
 
-[line 117](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistry.cs#L117)
+[line 112](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistry.cs#L112)
 
 A mod for every registration, by title, then name; one whose detect type is
 not loaded is there, not installed. One that cannot be built is reported and
 left out, and the others are built.
+The order is by title as the player reads it, a localization tag in their language.
+So the list of bundled mods, the main-menu notice, the Advanced buttons and rows of
+the same order stand the same wherever a registration's file is.
+The GameDatabase holds them in the order of their folders and files.
 
-By title as the player reads it, a localization tag in their language: the
-list of bundled mods, the main-menu notice, the Advanced buttons and rows of
-the same order stand the same wherever a registration's file is -- the
-GameDatabase holds them in the order of their folders and files.
-
-What one mod holds of another's settings is left out, once all are built,
-while the other is loaded -- bundled or not: its own code holds them. Firefly
-sets KSP's aerodynamic FX to its lowest as it loads and warns whenever it is
-raised (AssetLoader, EventManager.OnGameSettingsApplied; its source), whether
-ReDefinition bundles it or not.
+Once all are built, each leaves out what another loaded mod holds for itself (RegisteredMod.LeaveOutHeld).
 
 ### method `ReDefinition.Settings.ModRegistry.Reason(Exception)`
 
-[line 148](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistry.cs#L148)
+[line 143](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ModRegistry.cs#L143)
 
 Without CompatibilityLog, which the check outside the game cannot call.
 

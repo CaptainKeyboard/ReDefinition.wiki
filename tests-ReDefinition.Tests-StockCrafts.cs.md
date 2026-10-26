@@ -2,11 +2,11 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCrafts.cs)
 
-### class `ReDefinition.Tests.StockCrafts`
+## class `ReDefinition.Tests.StockCrafts`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCrafts.cs#L8)
 
-(undocumented)
+(documented at its other declaration)
 
 ### field `ReDefinition.Tests.StockCrafts.Density`
 

@@ -2,12 +2,12 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/UiScaling.cs)
 
-### class `ReDefinition.Scaling.UiScaling`
+## class `ReDefinition.Scaling.UiScaling`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/UiScaling.cs#L9)
 
 The scale for what KSP draws at a fixed number of pixels, whatever its UI
-scale (docs/development/ui-scaling.md), and the mods that scale the same
+scale (src/Scaling/README.md), and the mods that scale the same
 things, whose scaling OtherScalers turns off.
 
 ### constant `ReDefinition.Scaling.UiScaling.FourkSpMap`

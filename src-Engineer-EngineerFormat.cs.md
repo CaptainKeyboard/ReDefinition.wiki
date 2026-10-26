@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EngineerFormat.cs)
 
-### class `ReDefinition.Engineer.EngineerFormat`
+## class `ReDefinition.Engineer.EngineerFormat`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EngineerFormat.cs#L9)
 

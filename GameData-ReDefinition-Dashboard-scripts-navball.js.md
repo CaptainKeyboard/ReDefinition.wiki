@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/navball.js)
 
-### script `GameData/ReDefinition/Dashboard/scripts/navball.js`
+## script `GameData/ReDefinition/Dashboard/scripts/navball.js`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/navball.js#L1)
 

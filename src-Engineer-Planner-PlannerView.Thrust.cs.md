@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Thrust.cs)
 
-### class `ReDefinition.Engineer.PlannerView`
+## class `ReDefinition.Engineer.PlannerView`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Thrust.cs#L9)
 
@@ -12,12 +12,12 @@ The planner's thrust section: its rows, and the heading's summary.
 
 [line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Thrust.cs#L19)
 
-Whether the thrust does the job, for every step that burns: the thrust
-against the weight where it decides, a launch and a landing on the engines;
-the time each burn in orbit takes against the orbit it is in. Each step with
-what it needs and what it has; open, each stage it burns with its TWR as it
-starts and as it ends its part, in the air where the body has any, its thrust
-and how long it burns, then each burn in orbit and the body.
+Whether the thrust does the job, for every step that burns. It checks the thrust
+against the weight where it decides, a launch and a landing on the engines, and
+the time each burn in orbit takes against the orbit it is in. Each step shows
+what it needs and what it has. Open, a step shows each stage it burns, with its TWR as it
+starts and as it ends its part (in the air where the body has any), its thrust
+and how long it burns. After the stages come each burn in orbit and the body.
 
 ### constant `ReDefinition.Engineer.PlannerView.IspColumn`
 
@@ -54,12 +54,6 @@ and how long it burns, then each burn in orbit and the body.
 [line 25](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Thrust.cs#L25)
 
 (with the comment of the run above)
-
-### class `ReDefinition.Engineer.PlannerView.ThrustStep`
-
-[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Thrust.cs#L28)
-
-A step as the thrust section shows it, worked out with the budget.
 
 ### field `ReDefinition.Engineer.PlannerView.ThrustStep.Step`
 
@@ -333,4 +327,10 @@ The burn's time ("+" where the stages fall short), its share of the orbit, the o
 
 "Enough thrust on every step", or the steps where it is too little or a burn
 too long.
+
+## class `ReDefinition.Engineer.PlannerView.ThrustStep`
+
+[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.Thrust.cs#L28)
+
+A step as the thrust section shows it, worked out with the budget.
 

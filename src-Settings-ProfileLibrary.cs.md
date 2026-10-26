@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ProfileLibrary.cs)
 
-### class `ReDefinition.Settings.ProfileLibrary`
+## class `ReDefinition.Settings.ProfileLibrary`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ProfileLibrary.cs#L10)
 

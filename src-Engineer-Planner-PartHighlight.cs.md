@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PartHighlight.cs)
 
-### class `ReDefinition.Engineer.PartHighlight`
+## class `ReDefinition.Engineer.PartHighlight`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PartHighlight.cs#L13)
 

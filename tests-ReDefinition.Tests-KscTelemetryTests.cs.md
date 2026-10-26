@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/KscTelemetryTests.cs)
 
-### class `ReDefinition.Tests.KscTelemetryTests`
+## class `ReDefinition.Tests.KscTelemetryTests`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/KscTelemetryTests.cs#L8)
 

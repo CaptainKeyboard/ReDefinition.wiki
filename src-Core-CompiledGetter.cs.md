@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/CompiledGetter.cs)
 
-### class `ReDefinition.Core.CompiledGetter`
+## class `ReDefinition.Core.CompiledGetter`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/CompiledGetter.cs#L10)
 

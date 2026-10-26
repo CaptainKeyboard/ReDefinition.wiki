@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/VesselShadowLayerTests.cs)
 
-### class `ReDefinition.Tests.VesselShadowLayerTests`
+## class `ReDefinition.Tests.VesselShadowLayerTests`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/VesselShadowLayerTests.cs#L8)
 

@@ -2,14 +2,14 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledSettings.cs)
 
-### class `ReDefinition.Settings.BundledSettings`
+## class `ReDefinition.Settings.BundledSettings`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledSettings.cs#L13)
 
 The bundled mods and their settings as the rest of ReDefinition reaches them
 (docs/development/architecture.md): the mods, built from their registrations,
-and the store (BundledStore) with the game as its host -- bundled.cfg in
-GameData/ReDefinition/PluginData, KSP's loaded save, what installed mods
+and the store (BundledStore) with the game as its host.
+The game supplies bundled.cfg in GameData/ReDefinition/PluginData, KSP's loaded save, what installed mods
 require, and ReDefinition's log.
 
 ### constant `ReDefinition.Settings.BundledSettings.FileName`
@@ -293,17 +293,11 @@ The mods as asked about by the main-menu notice.
 
 The mod's value now; null, with a warning, where reading it threw.
 
-### class `ReDefinition.Settings.BundledSettings.GameHost`
-
-[line 325](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledSettings.cs#L325)
-
-The game as the store's host.
-
 ### method `ReDefinition.Settings.BundledSettings.GameHost.Read(BundledLedger,BundledState)`
 
 [line 328](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledSettings.cs#L328)
 
-bundled.cfg into the ledger and the state.
+Fills the ledger and the state from bundled.cfg in ReDefinition's PluginData (BundledFile.Read).
 
 ### method `ReDefinition.Settings.BundledSettings.GameHost.Write(BundledLedger,BundledState)`
 
@@ -364,4 +358,10 @@ A warning in ReDefinition's log.
 [line 388](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledSettings.cs#L388)
 
 A warning of a kind said a few times at most (CompatibilityLog.Warn).
+
+## class `ReDefinition.Settings.BundledSettings.GameHost`
+
+[line 325](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/BundledSettings.cs#L325)
+
+The game as the store's host.
 

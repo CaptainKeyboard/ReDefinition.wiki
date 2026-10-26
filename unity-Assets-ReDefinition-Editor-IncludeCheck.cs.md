@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Editor/IncludeCheck.cs)
 
-### class `ReDefinition.EditorTools.IncludeCheck`
+## class `ReDefinition.EditorTools.IncludeCheck`
 
 [line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Editor/IncludeCheck.cs#L15)
 

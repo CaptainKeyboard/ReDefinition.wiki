@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledFileTests.cs)
 
-### class `ReDefinition.Tests.BundledFileTests`
+## class `ReDefinition.Tests.BundledFileTests`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledFileTests.cs#L10)
 

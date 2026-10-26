@@ -2,11 +2,11 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StreamlineCameraTests.cs)
 
-### class `ReDefinition.Tests.StreamlineCameraTests`
+## class `ReDefinition.Tests.StreamlineCameraTests`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StreamlineCameraTests.cs#L11)
 
-The camera matrices DLSS frame generation gets (StreamlineCamera): Unity's
+The camera matrices DLSS frame generation gets (StreamlineCamera). The tests cover Unity's
 column-vector matrices as Streamline's row-major row-vector ones, a view
 space looking down +z, and the reprojection from this frame's clip space
 into the last one's.

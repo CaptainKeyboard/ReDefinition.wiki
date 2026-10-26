@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ProvidedSettingsTests.cs)
 
-### class `ReDefinition.Tests.ProviderFake`
+## class `ReDefinition.Tests.ProviderFake`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ProvidedSettingsTests.cs#L9)
 
@@ -75,7 +75,7 @@ The list the quality setting offers, none for the others.
 
 Counts each save the store asks for.
 
-### class `ReDefinition.Tests.ProviderWithoutReadFake`
+## class `ReDefinition.Tests.ProviderWithoutReadFake`
 
 [line 66](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ProvidedSettingsTests.cs#L66)
 
@@ -93,7 +93,7 @@ The instance the registration's behaviour reaches.
 
 A save routine without Read and Write beside it.
 
-### class `ReDefinition.Tests.RefusingProviderFake`
+## class `ReDefinition.Tests.RefusingProviderFake`
 
 [line 78](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ProvidedSettingsTests.cs#L78)
 
@@ -123,7 +123,7 @@ Takes the value but refuses 9, answering false.
 
 Saves nothing: the values live in the field.
 
-### class `ReDefinition.Tests.StaticProviderFake`
+## class `ReDefinition.Tests.StaticProviderFake`
 
 [line 104](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ProvidedSettingsTests.cs#L104)
 
@@ -147,7 +147,7 @@ The value of detail, null for any other name.
 
 Takes the value of detail and ignores any other name.
 
-### class `ReDefinition.Tests.ProvidedSettingsTests`
+## class `ReDefinition.Tests.ProvidedSettingsTests`
 
 [line 124](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ProvidedSettingsTests.cs#L124)
 

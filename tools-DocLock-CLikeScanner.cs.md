@@ -2,21 +2,15 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs)
 
-### class `DocLock.CLikeScanner`
+## class `DocLock.CLikeScanner`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L13)
 
-The elements of the brace languages -- C, C++, HLSL, the CG code in Unity's shaders, compute shaders --
-read token by token at the scopes where declarations stand (the file, namespaces, structs, classes,
-cbuffers), not inside function bodies: functions and their declarations, structs, classes, unions,
-enums and their members, cbuffers, typedefs and using aliases, variables and fields, macros (not include
-guards). A function declared in one place and defined in another is documented where either is.
-
-### enum `DocLock.CLikeScanner.T`
-
-[line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L16)
-
-A token's kind.
+The brace languages are C, C++, HLSL, the CG code in Unity's shaders, and compute shaders. Their elements
+are read token by token at the scopes where declarations stand (the file, namespaces, structs, classes,
+cbuffers), not inside function bodies. The elements are functions and their declarations, structs, classes,
+unions, enums and their members, cbuffers, typedefs and using aliases, variables and fields, and macros (not
+include guards). A function declared in one place and defined in another is documented where either is.
 
 ### enum member `DocLock.CLikeScanner.T.Word`
 
@@ -48,12 +42,6 @@ one character of punctuation, or '::'
 
 a whole preprocessor line
 
-### struct `DocLock.CLikeScanner.Token`
-
-[line 26](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L26)
-
-One token: its kind, its text, its line.
-
 ### field `DocLock.CLikeScanner.Token.Kind`
 
 [line 29](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L29)
@@ -71,12 +59,6 @@ What it is, as written, and the line it stands on.
 [line 31](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L31)
 
 (with the comment of the run above)
-
-### class `DocLock.CLikeScanner.Comment`
-
-[line 35](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L35)
-
-A comment block: its first and last line, its text without markers, whether it stands on lines of its own.
 
 ### field `DocLock.CLikeScanner.Comment.First, Last`
 
@@ -101,12 +83,6 @@ nothing but the comment on its first line
 [line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L43)
 
 Every element of a file in a brace language into the list.
-
-### class `DocLock.CLikeScanner.Parser`
-
-[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L56)
-
-The parse of one file's tokens: its scopes, the elements in them, their comments.
 
 ### field `DocLock.CLikeScanner.Parser.Path, Language`
 
@@ -315,4 +291,28 @@ A pass's ShaderLab and the pragmas in it, as far as its closing brace.
 [line 612](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L612)
 
 The // lines directly above a ShaderLab line.
+
+## enum `DocLock.CLikeScanner.T`
+
+[line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L16)
+
+A token's kind.
+
+## struct `DocLock.CLikeScanner.Token`
+
+[line 26](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L26)
+
+One token: its kind, its text, its line.
+
+## class `DocLock.CLikeScanner.Comment`
+
+[line 35](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L35)
+
+A comment block: its first and last line, its text without markers, whether it stands on lines of its own.
+
+## class `DocLock.CLikeScanner.Parser`
+
+[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/CLikeScanner.cs#L56)
+
+The parse of one file's tokens: its scopes, the elements in them, their comments.
 

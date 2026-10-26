@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/DlssPacketLayoutTests.cs)
 
-### class `ReDefinition.Tests.DlssPacketLayoutTests`
+## class `ReDefinition.Tests.DlssPacketLayoutTests`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/DlssPacketLayoutTests.cs#L11)
 

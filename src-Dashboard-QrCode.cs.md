@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/QrCode.cs)
 
-### class `ReDefinition.Dashboard.QrCode`
+## class `ReDefinition.Dashboard.QrCode`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/QrCode.cs#L13)
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs)
 
-### class `ReDefinition.Tests.GaugeReadingTests`
+## class `ReDefinition.Tests.GaugeReadingTests`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L11)
 
@@ -21,9 +21,9 @@ tonnes a second.
 [line 27](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L27)
 
 A core of 20 t at 0.1 t/s with two pairs of boosters, 4 t and 6 t each at
-0.08 t/s, dropped pair by pair as they burn out: 50 s, then 25 s more,
+0.08 t/s, dropped pair by pair as they burn out. That takes 50 s, then 25 s more,
 then the core alone. The digits are the time until the stage's boosters
-are empty, as KSP counts a stage; flown in half seconds. Throughout, the
+are empty, as KSP counts a stage. The test flies in half seconds. Throughout, the
 arc stands at the digits' share of the timed engine's full burn, falls
 with them, and is empty as the stage ends.
 
@@ -39,7 +39,7 @@ the arc stood there.
 
 [line 91](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L91)
 
-No stage gauge without engines or without a burn time left.
+GaugeReadings.Stage gives no reading, null, for a list of no engines or for a burn time of 0.
 
 ### method `ReDefinition.Tests.GaugeReadingTests.TheImpactArcReachesItsTickAtTheMomentToBrake`
 
@@ -52,8 +52,8 @@ to brake, and the arc reaches it as that moment comes.
 
 [line 126](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L126)
 
-On the Mun from 5000 m at 50 m/s down (1.63 m/s^2, 5 of thrust): the
-ground in (-50 + sqrt(2500 + 2 \* 1.63 \* 5000)) / 1.63 = 53.4 s; the burn
+The case is the Mun from 5000 m at 50 m/s down (1.63 m/s^2, 5 of thrust). The
+ground comes in (-50 + sqrt(2500 + 2 \* 1.63 \* 5000)) / 1.63 = 53.4 s. The burn
 lights in 38.4 s, at 1880 m and 112.6 m/s, from where the fall would take
 15.1 s more. The tick stands at those 15.1 s: the time to impact the
 gauge shows as the moment to brake comes. With the countdown at the speed
@@ -67,28 +67,29 @@ The same time to impact stands at the same place, whatever the limit.
 
 ### method `ReDefinition.Tests.GaugeReadingTests.ClosingAgainstTheSafeSpeed`
 
-[line 151](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L151)
+[line 152](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L152)
 
 Closing on a target, the tick stands at the safe speed, a hundredth of the distance per second but at
-least 0.2 m/s: caution above it, warning beyond one and a half times it, an empty arc moving away.
+least 0.2 m/s. The level is caution above it and warning beyond one and a half times it. An empty arc means
+moving away.
 
 ### method `ReDefinition.Tests.GaugeReadingTests.TheBurnCountsDownThenRunsOut`
 
-[line 167](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L167)
+[line 168](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L168)
 
 Before a burn the arc counts down the time to it, caution in the last ten seconds; during it, the
 delta-v left as a share of what the burn started with, caution in the last tenth.
 
 ### method `ReDefinition.Tests.GaugeReadingTests.TheAngleOfAttackAgainstTheStall`
 
-[line 182](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L182)
+[line 183](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L183)
 
 The angle of attack fills the arc from 0 to 40 degrees either way: caution from four fifths of the
 stall angle, warning beyond it, the warning band starting at the stall.
 
 ### method `ReDefinition.Tests.GaugeReadingTests.BandsLieOnTheScale`
 
-[line 193](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L193)
+[line 194](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/GaugeReadingTests.cs#L194)
 
 Every band lies on the scale, from its lower to its upper end.
 

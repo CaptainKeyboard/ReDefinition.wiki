@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs)
 
-### class `ReDefinition.Probe.RenderDocCapture`
+## class `ReDefinition.Probe.RenderDocCapture`
 
 [line 17](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L17)
 
@@ -11,8 +11,8 @@ RenderDoc's in-application API, where KSP was started under RenderDoc
 of its camera move, to look at Unity's motion vector pass draw by draw. Nothing
 where renderdoc.dll is not in the process.
 
-renderdoc\_app.h (RenderDoc 1.x): RENDERDOC\_GetAPI(eRENDERDOC\_API\_Version\_1\_1\_2,
-&api) hands out a table of function pointers, of which SetCaptureFilePathTemplate
+In renderdoc\_app.h (RenderDoc 1.x), RENDERDOC\_GetAPI(eRENDERDOC\_API\_Version\_1\_1\_2,
+&api) hands out a table of function pointers. SetCaptureFilePathTemplate
 is the twelfth, TriggerCapture the sixteenth and TriggerMultiFrameCapture the
 twenty-third.
 
@@ -39,30 +39,6 @@ eRENDERDOC\_API\_Version\_1\_1\_2, and the entries' places in the table it hands
 [line 23](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L23)
 
 (with the comment of the run above)
-
-### delegate `ReDefinition.Probe.RenderDocCapture.GetApi`
-
-[line 26](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L26)
-
-RENDERDOC\_GetAPI: 1 where the version is served, with the table in api.
-
-### delegate `ReDefinition.Probe.RenderDocCapture.SetPathTemplate`
-
-[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L28)
-
-SetCaptureFilePathTemplate: where the captures go, the path and file name's start.
-
-### delegate `ReDefinition.Probe.RenderDocCapture.Trigger`
-
-[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L30)
-
-TriggerCapture: the next frame captured.
-
-### delegate `ReDefinition.Probe.RenderDocCapture.TriggerMulti`
-
-[line 32](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L32)
-
-TriggerMultiFrameCapture: the next frames captured, this many.
 
 ### field `ReDefinition.Probe.RenderDocCapture.trigger`
 
@@ -119,4 +95,28 @@ The handle of a DLL already loaded into the process, zero where it is not.
 [line 97](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L97)
 
 The address of a DLL's exported function.
+
+## delegate `ReDefinition.Probe.RenderDocCapture.GetApi`
+
+[line 26](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L26)
+
+RENDERDOC\_GetAPI: 1 where the version is served, with the table in api.
+
+## delegate `ReDefinition.Probe.RenderDocCapture.SetPathTemplate`
+
+[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L28)
+
+SetCaptureFilePathTemplate: where the captures go, the path and file name's start.
+
+## delegate `ReDefinition.Probe.RenderDocCapture.Trigger`
+
+[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L30)
+
+TriggerCapture: the next frame captured.
+
+## delegate `ReDefinition.Probe.RenderDocCapture.TriggerMulti`
+
+[line 32](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/RenderDocCapture.cs#L32)
+
+TriggerMultiFrameCapture: the next frames captured, this many.
 

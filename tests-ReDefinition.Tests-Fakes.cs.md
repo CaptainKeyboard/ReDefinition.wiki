@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/Fakes.cs)
 
-### class `ReDefinition.Tests.FakeMod`
+## class `ReDefinition.Tests.FakeMod`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/Fakes.cs#L9)
 
@@ -154,7 +154,7 @@ How often the setting of that name was written.
 Adds a toggle setting of that name holding the value, read and written through Values, its writes
 counted, the next write throwing WriteFails where that is set.
 
-### class `ReDefinition.Tests.FakeHost`
+## class `ReDefinition.Tests.FakeHost`
 
 [line 106](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/Fakes.cs#L106)
 

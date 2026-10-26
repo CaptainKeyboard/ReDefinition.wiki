@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs)
 
-### class `ReDefinition.Tests.BundledStoreTests`
+## class `ReDefinition.Tests.BundledStoreTests`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L10)
 
@@ -150,40 +150,41 @@ the save and the reasons are told; an allowed one becomes the choice.
 
 ### method `ReDefinition.Tests.BundledStoreTests.WhatTheModsRequireCountsOverEveryValueSet`
 
-[line 355](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L355)
+[line 356](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L356)
 
-What the installed mods require of a setting counts over the value set.
+What the installed mods require of a setting counts over the value set: with a requirement that adjusts every
+value to 1, setting 3 leaves the mod at 1.
 
 ### method `ReDefinition.Tests.BundledStoreTests.AChoiceTheModDoesNotOfferWaitsUntilItDoes`
 
-[line 368](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L368)
+[line 369](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L369)
 
 A choice the mod does not offer now stays kept and reaches it once the mod offers it again.
 
 ### method `ReDefinition.Tests.BundledStoreTests.AValueWhoseSaveFailedIsSavedAgainAtTheNextSceneChange`
 
-[line 387](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L387)
+[line 388](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L388)
 
 A value whose mod failed to save it stays kept, with a warning, and is saved again at the next scene
 change.
 
 ### method `ReDefinition.Tests.BundledStoreTests.SwitchingTheBundlingOffDropsWhatOnlyReDefinitionKept`
 
-[line 407](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L407)
+[line 408](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L408)
 
 Switching the bundling off drops the values only ReDefinition kept and sets nothing more; the profile
 stays chosen, its upscaler part needing no bundling.
 
 ### method `ReDefinition.Tests.BundledStoreTests.SwitchingTheBundlingOnAgainCatchesNothingUp`
 
-[line 425](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L425)
+[line 426](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L426)
 
 Switched on again, the mods installed now count as having had the
 profile: the next start does not put its values over what they hold.
 
 ### method `ReDefinition.Tests.BundledStoreTests.AValueChangedFromOutsideAheadOfTheStepsKeepsItsValueFromBefore`
 
-[line 440](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L440)
+[line 441](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L441)
 
 KSP's own reset runs before the window's steps: what KSP held before it
 stays the value from before ReDefinition, which Restore puts back --
@@ -191,32 +192,32 @@ also for a setting the steps give back the value it had.
 
 ### method `ReDefinition.Tests.BundledStoreTests.AValueFromBeforeKeptAlreadyIsNotReplacedAheadOfTheSteps`
 
-[line 474](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L474)
+[line 475](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L475)
 
 A value from before already kept is not replaced by what KSP holds ahead of the window's steps.
 
 ### method `ReDefinition.Tests.BundledStoreTests.AValueFromBeforeThatCannotBeWrittenIsSaid`
 
-[line 487](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L487)
+[line 488](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L488)
 
 Where the value from before cannot be written to disk, KeepBefore says so.
 
 ### method `ReDefinition.Tests.BundledStoreTests.AValueThatCouldNotBePutBackIsTriedAgainInTheNextSceneNotOnEveryTick`
 
-[line 499](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L499)
+[line 500](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L500)
 
 A value that could not be put back is tried again in the next scene, not on every tick of this one.
 
 ### method `ReDefinition.Tests.BundledStoreTests.AModInstalledOrBuiltDifferentlySinceTheProfileIsNamed`
 
-[line 520](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L520)
+[line 521](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L521)
 
 A mod installed since the profile was applied, or now of another build, is named as lacking the
 profile, until the profile is applied again.
 
 ### method `ReDefinition.Tests.BundledStoreTests.WithNoProfileOrWithTheBundlingOffNoModIsNamed`
 
-[line 540](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L540)
+[line 541](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BundledStoreTests.cs#L541)
 
 Without a profile chosen, or with the bundling off, no mod is named as lacking the profile.
 

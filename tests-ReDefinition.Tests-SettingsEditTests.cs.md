@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/SettingsEditTests.cs)
 
-### class `ReDefinition.Tests.SettingsEditTests`
+## class `ReDefinition.Tests.SettingsEditTests`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/SettingsEditTests.cs#L10)
 
@@ -114,16 +114,16 @@ row keeps what it holds and is compared with KSP's value after it.
 
 [line 241](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/SettingsEditTests.cs#L241)
 
-Apply's steps follow where each row's value came from: the player's change is set, a handed back row
+Apply's steps follow where each row's value came from. The player's change is set, a handed back row
 released, a profile's value set where the mod holding it is not enough, and an unchanged row left out.
 
 ### method `ReDefinition.Tests.SettingsEditTests.AResetSetsEveryRowOfItsProfileAndHandsNothingBack`
 
 [line 274](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/SettingsEditTests.cs#L274)
 
-The reset chooses High over the defaults: every row High fills is set,
-even one that held High's value as the window opened -- KSP's own reset
-runs first and puts KSP's defaults there -- and nothing is handed back.
+The reset chooses High over the defaults. Every row High fills is set,
+even one that held High's value as the window opened, because KSP's own reset
+runs first and puts KSP's defaults there. Nothing is handed back.
 
 ### method `ReDefinition.Tests.SettingsEditTests.AfterTheResetTheStatusLineIsHighsOwn`
 

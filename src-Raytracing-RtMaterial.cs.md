@@ -2,24 +2,24 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtMaterial.cs)
 
-### struct `ReDefinition.Raytracing.RtMaterial`
+## struct `ReDefinition.Raytracing.RtMaterial`
 
 [line 22](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtMaterial.cs#L22)
 
 What a ray that hits a surface takes of its material: albedo, specular colour,
 smoothness and emission, from the material's properties.
 
-KSP's part shaders are legacy Blinn-Phong ones (\_Shininess, \_SpecColor): the
-specular colour over pi as Deferred takes it for its G-buffer (LegacyToStandard.cginc,
-Deferred 1.3.5, GPL 3.0), the smoothness as KSP's own shaders give the highlight --
-Blinn-Phong's exponent 128 times the shininess, Beckmann's m = sqrt(2 / (n + 2)) --,
-as the raytracing takes the G-buffer's (RtCommon.hlsli, LegacySmoothness), not
+KSP's part shaders are legacy Blinn-Phong ones (\_Shininess, \_SpecColor). The
+specular colour is taken over pi as Deferred takes it for its G-buffer (LegacyToStandard.cginc,
+Deferred 1.3.5, GPL 3.0). The smoothness is taken as KSP's own shaders give the highlight:
+Blinn-Phong's exponent 128 times the shininess, Beckmann's m = sqrt(2 / (n + 2)).
+That is how the raytracing takes the G-buffer's smoothness (RtCommon.hlsli, LegacySmoothness), not
 Deferred's look, which turns many parts into mirrors.
 
 Unity's standard shaders give the diffuse light less than their albedo, what the
 specular colour takes of it (UnityStandardUtils.cginc, Unity's built-in shaders
-2019.4): the specular setup's albedo times 1 - the specular colour's largest
-channel, the metallic setup's times 1 - reflectivity, whose dielectric specular
+2019.4). The specular setup gives its albedo times 1 - the specular colour's largest
+channel. The metallic setup gives its albedo times 1 - reflectivity, whose dielectric specular
 colour is the colour space's (unity\_ColorSpaceDielectricSpec). The rays take the
 same, so that the light they bring matches what those shaders add.
 
@@ -71,9 +71,9 @@ The main texture of Unity's and KSP's shaders.
 [line 102](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtMaterial.cs#L102)
 
 Parallax's terrain shaders (Parallax.shader, KSCTerrain.shader, Parallax
-Continued) have no \_Color or \_MainTex but a texture per altitude band, of which
-the material's keyword says which are used (PARALLAX\_SINGLE\_LOW to
-PARALLAX\_FULL, TerrainShaderQuadData.cs); the KSC's has the low one only. The
+Continued) have no \_Color or \_MainTex but a texture per altitude band. The
+material's keyword says which are used (PARALLAX\_SINGLE\_LOW to
+PARALLAX\_FULL, TerrainShaderQuadData.cs). The KSC's has the low one only. The
 lowest band used stands for the ground.
 
 ### field `ReDefinition.Raytracing.RtMaterial.MidTexId`
@@ -87,13 +87,6 @@ lowest band used stands for the ground.
 [line 104](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtMaterial.cs#L104)
 
 (with the comment of the run above)
-
-### enum `ReDefinition.Raytracing.RtMaterial.TextureKind`
-
-[line 108](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtMaterial.cs#L108)
-
-Where a shader keeps its main texture, as MainTexture tells them apart: none, \_MainTex, \_MainTexLow
-alone, or all three bands.
 
 ### enum member `ReDefinition.Raytracing.RtMaterial.TextureKind.None`
 
@@ -139,4 +132,11 @@ terrain shaders tile theirs over world positions (biplanar), not the mesh's UVs
 
 Unity's metallic setup: the specular from the dielectric's towards the albedo, the albedo times what the
 specular leaves (1 - reflectivity).
+
+## enum `ReDefinition.Raytracing.RtMaterial.TextureKind`
+
+[line 108](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtMaterial.cs#L108)
+
+Where a shader keeps its main texture, as MainTexture tells them apart: none, \_MainTex, \_MainTexLow
+alone, or all three bands.
 

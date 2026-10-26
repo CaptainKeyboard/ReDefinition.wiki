@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/GameRestart.cs)
 
-### class `ReDefinition.Window.GameRestart`
+## class `ReDefinition.Window.GameRestart`
 
 [line 23](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/GameRestart.cs#L23)
 
@@ -42,7 +42,7 @@ cannot.
 
 [line 64](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/GameRestart.cs#L64)
 
-The scenes in which a game is loaded.
+Whether the scene is one in which a game is loaded: flight, the editor, the space centre or the tracking station.
 
 ### method `ReDefinition.Window.GameRestart.Save(string)`
 

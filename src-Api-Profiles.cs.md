@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/Profiles.cs)
 
-### class `ReDefinition.Api.Profiles`
+## class `ReDefinition.Api.Profiles`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/Profiles.cs#L9)
 
@@ -15,9 +15,9 @@ The graphics profile the player chose in ReDefinition's window.
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Api/Profiles.cs#L16)
 
 &lt;summary&gt;
-The profile's name as its &lt;c&gt;GRAPHICS\_PROFILE&lt;/c&gt; node gives it -- &lt;c&gt;low&lt;/c&gt;,
-&lt;c&gt;medium&lt;/c&gt;, &lt;c&gt;high&lt;/c&gt;, &lt;c&gt;ultra&lt;/c&gt;, &lt;c&gt;max&lt;/c&gt; -- or null while none is chosen, when
-ReDefinition's upscaler and frame generation are off.
+The profile's name as its &lt;c&gt;GRAPHICS\_PROFILE&lt;/c&gt; node gives it: &lt;c&gt;low&lt;/c&gt;,
+&lt;c&gt;medium&lt;/c&gt;, &lt;c&gt;high&lt;/c&gt;, &lt;c&gt;ultra&lt;/c&gt; or &lt;c&gt;max&lt;/c&gt;. It is null while none is chosen,
+when ReDefinition's upscaler and frame generation are off.
 &lt;/summary&gt;
 
 ### method `ReDefinition.Api.Profiles.RegisterChanged(Action<string>)`

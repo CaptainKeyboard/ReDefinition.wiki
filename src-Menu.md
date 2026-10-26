@@ -1,4 +1,58 @@
-# src/Menu
+# Menu
 
-- [src/Menu/KscArrival.cs](src-Menu-KscArrival.cs) -- The way from the main menu to the space centre as one flight: the menu's camera closes in on Kerbin over the space centre's place; while KSP loads -- the game stands still for seconds there and draws nothing (measured 2026-10-05: 2.5 s and 1.6 s) -- the last picture of it stays on the screen in place of KSP's black loading screen; in the space centre the camera starts over the same place at the same height, the picture fades and the camera comes down to KSP's own view.
-- [src/Menu/MenuFireworks.cs](src-Menu-MenuFireworks.cs) -- Fireworks on Kerbin's night side in the main menu (OwnSettings.MenuFireworks).
+What ReDefinition adds to the main menu scene: fireworks on Kerbin's night side, and the camera
+flight from the menu down to the space centre.
+
+## Start here
+
+| File | Read it for |
+|---|---|
+| [`src/Menu/MenuFireworks.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Menu/MenuFireworks.cs) | The fireworks: finding the menu's Kerbin and sun, the pool of bursts, and the failure path. |
+| [`src/Menu/KscArrival.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Menu/KscArrival.cs) | The way in: `KscArrival.Install`, the menu half `KscArrivalMenu` and the space centre half `KscArrivalDescent`. |
+
+## What it does
+
+- `MenuFireworks` is a `[KSPAddon(KSPAddon.Startup.MainMenu, false)]`. It shoots bursts from points
+  of the sphere where the sun is below the horizon, in a pool of particle systems.
+- `KscArrival` holds the shared state and a prefix on `HighLogic.LoadScene`. The prefix holds
+  back the menu's load of the space centre until the camera has flown in.
+- `KscArrivalMenu` flies the menu's camera in and leaves the last picture on screen over KSP's
+  loading. `KscArrivalOverlay` shows that picture.
+- `KscArrivalDescent` fades the picture and brings the camera down to KSP's own view in the space
+  centre.
+- `MenuSun` turns every directional light of the menu, so that the menu's sun stands over the space
+  centre as the save's sun does.
+- `KscArrivalCheck` and the `-redefinitionKscArrivalTest` switch run the way in by itself with
+  screenshots, for tests.
+
+The area is a stop on [The features on screen](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-game-ui.md) and on
+[Startup and scenes](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-startup.md).
+
+## What it uses and what uses it
+
+It uses Core, Modules, Probe and Upscaler. No other area names it; KSP starts its add-ons.
+`OwnSettings.MenuFireworks` and `OwnSettings.MenuKscZoom` switch the two features.
+
+## Rules of the area
+
+- Both features read their switch through `ReDefinitionAddon.Live` and are on by default
+  (`MenuFireworks.Enabled`, `KscArrival.Enabled`).
+- Anything that fails ends the fireworks with one line in `KSP.log` and leaves the menu as KSP built
+  it (`MenuFireworks.Fail`).
+- If the hook on `HighLogic.LoadScene` cannot be installed, the way from the menu to the space
+  centre stays KSP's own (`KscArrival.Install`).
+- The menu's sun is the light `MenuFireworks.Rank` ranks highest: `PlanetLight` or
+  "Directional light", never the back light ([`src/Menu/MenuFireworks.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Menu/MenuFireworks.cs)).
+- `MenuSun.Turn` turns each light from where it stood before the last turn, because Parallax's main
+  menu sets its lights' directions in every `Update` ([`src/Menu/KscArrival.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Menu/KscArrival.cs)).
+- If the descent is left early, `KscArrivalDescent.OnDestroy` puts KSP's interface back and closes
+  the picture, which would otherwise outlive the scene.
+
+124 elements in 2 files, 100.0 % documented.
+
+**Uses:** [Core](src-Core), [Modules](src-Modules)
+
+| File | What it is |
+|---|---|
+| [KscArrival.cs](src-Menu-KscArrival.cs) | The way from the main menu to the space centre as one flight. |
+| [MenuFireworks.cs](src-Menu-MenuFireworks.cs) | Fireworks on Kerbin's night side in the main menu (OwnSettings.MenuFireworks). |

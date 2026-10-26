@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.Dialogs.cs)
 
-### class `ReDefinition.Settings.RegisteredMod`
+## class `ReDefinition.Settings.RegisteredMod`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.Dialogs.cs#L10)
 

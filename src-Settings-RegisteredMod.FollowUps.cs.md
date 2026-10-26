@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.FollowUps.cs)
 
-### class `ReDefinition.Settings.RegisteredMod`
+## class `ReDefinition.Settings.RegisteredMod`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/RegisteredMod.FollowUps.cs#L11)
 

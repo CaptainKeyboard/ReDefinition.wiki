@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/KeptBindings.cs)
 
-### class `ReDefinition.Settings.KeptBindings`
+## class `ReDefinition.Settings.KeptBindings`
 
 [line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/KeptBindings.cs#L15)
 

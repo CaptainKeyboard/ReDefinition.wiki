@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BindingMembersTests.cs)
 
-### class `ReDefinition.Tests.BindingFake`
+## class `ReDefinition.Tests.BindingFake`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BindingMembersTests.cs#L10)
 
@@ -33,7 +33,7 @@ The members a KEY block names: the key, two modifiers kept beside it, and a comb
 
 (with the comment of the run above)
 
-### class `ReDefinition.Tests.BindingMembersTests`
+## class `ReDefinition.Tests.BindingMembersTests`
 
 [line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/BindingMembersTests.cs#L21)
 

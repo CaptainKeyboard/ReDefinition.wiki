@@ -2,36 +2,24 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs)
 
-### class `ReDefinition.Settings.Behaviours.ProvidedSettings`
+## class `ReDefinition.Settings.Behaviours.ProvidedSettings`
 
-[line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L40)
+[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L28)
 
-A behaviour a mod brings itself: where `behaviour` holds a type name rather
+A behaviour a mod brings itself. Where `behaviour` holds a type name rather
 than one of ReDefinition's own names (`behaviour = MyMod.SettingsBridge`),
 that type comes from the mod's own folder and answers for the settings a
-member path cannot reach -- what ReDefinition's behaviours do for the mods it
+member path cannot reach.
+That is what ReDefinition's behaviours do for the mods it
 ships registrations for (docs/modders/registering-a-mod.md).
 
 Its members are found by name and signature, so the mod needs no reference to
-ReDefinition and runs without it:
-
-string Read(string name)                 needed -- the value as text, null
-where it cannot be read now
-void Write(string name, string value)    needed -- bool may be returned:
-False is a value the mod refused
-bool Ready                               property, field or method: whether
-the mod can take values now
-void Save()                              as the mod's own window saves
-string[] Choices(string name)            a list only the running mod knows
-string Default(string name)              a default only the running game
-can tell; null keeps `default`
-string Version                           property, field or method
-
-Static members are called on the type. For members that are not, a static
-Instance -- a property or field of the type itself -- is used where the type
-has one, and where it has none the type is made once through its parameterless
-constructor. A component of the scene without such an Instance is not reached:
-Unity makes those, and the log says so.
+ReDefinition and runs without it.
+The needed members are `string Read(string name)` and `void Write(string name, string value)`.
+The optional ones are `void Save()`, `string[] Choices(string name)`, `string Default(string name)`,
+`bool Ready` and `string Version`. Ready and Version may be a property, a field or a method.
+Value, Set, Save, Choices, Default, IsReady and Version say what each one does.
+Target says on what object the members are called.
 
 Every setting of the registration without a `member` goes through it; one with
 a `member` keeps its path. Key bindings are not taken over: a binding without a
@@ -40,157 +28,161 @@ ReDefinition.Api.Keys.
 
 ### constant `ReDefinition.Settings.Behaviours.ProvidedSettings.Any`
 
-[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L43)
+[line 31](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L31)
 
 Every member of any visibility, static or not; and the static ones only, for Instance.
 
 ### constant `ReDefinition.Settings.Behaviours.ProvidedSettings.StaticAny`
 
-[line 44](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L44)
+[line 32](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L32)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.typeName`
 
-[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L48)
+[line 36](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L36)
 
-The type as the registration names it and as found; its Read and Write, and the optional members of
-the table above as found -- null where the type has none of that shape -- and its static Instance.
+The type as the registration names it and as found; its Read and Write, and the optional members the
+class comment names as found (null where the type has none of that shape); and its static Instance.
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.type`
 
-[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L49)
+[line 37](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L37)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.read`
 
-[line 50](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L50)
+[line 38](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L38)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.write`
 
-[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L51)
+[line 39](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L39)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.save`
 
-[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L52)
+[line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L40)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.choices`
 
-[line 53](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L53)
+[line 41](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L41)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.defaultOf`
 
-[line 54](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L54)
+[line 42](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L42)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.ready`
 
-[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L55)
+[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L43)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.version`
 
-[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L56)
+[line 44](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L44)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.instance`
 
-[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L57)
+[line 45](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L45)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.listed`
 
-[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L59)
+[line 47](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L47)
 
 The settings whose list has been asked for, once each.
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.made`
 
-[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L60)
+[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L48)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Settings.Behaviours.ProvidedSettings.cannotMake`
 
-[line 61](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L61)
+[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L49)
 
 (with the comment of the run above)
 
 ### constructor `ReDefinition.Settings.Behaviours.ProvidedSettings.ProvidedSettings(string,Type,MethodInfo,MethodInfo)`
 
-[line 64](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L64)
+[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L52)
 
 The optional members looked up; Read and Write were found by For.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.For(string,ModFolder,string)`
 
-[line 84](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L84)
+[line 72](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L72)
 
 Null where the type is not there or has no Read and Write, with the reason.
 
 ### property `ReDefinition.Settings.Behaviours.ProvidedSettings.Saves`
 
-[line 106](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L106)
+[line 94](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L94)
 
 Whether values reach the mod's own files through this behaviour: a
 registration that says they do is checked against it.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Version(RegisteredMod)`
 
-[line 112](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L112)
+[line 101](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L101)
 
 The type's Version, where it has one and it answers.
+Version is a property, a field or a method.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Reach(RegisteredMod,SettingRegistration,Func<string>,Action<string>,Type)`
 
-[line 129](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L129)
+[line 118](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L118)
 
 Every setting without a member and not a key binding, through Read and Write; its type from the
 registration (TypeOf).
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Finish(RegisteredMod,BundledSetting,SettingRegistration)`
 
-[line 147](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L147)
+[line 136](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L136)
 
 Ready gating every setting of the mod, and the setting's list asked for where the type has Choices.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Save(RegisteredMod)`
 
-[line 171](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L171)
+[line 161](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L161)
 
 Before the `save` a registration names. Not while the mod cannot take
 values: what waits for it would count as saved; the store tries again at
 the next scene change.
+The type's Save does what the mod's own window does to save.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Value(string)`
 
-[line 184](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L184)
+[line 175](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L175)
 
 The type's Read for the setting; null where its object is not there.
+Read answers the value as text, null where it cannot be read now.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Set(string,string)`
 
-[line 193](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L193)
+[line 185](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L185)
 
+The type's Write may return a bool.
 A Write that answers False has refused the value: the store says so and
 keeps the value, as for a member path that throws.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.AskedForTheList(BundledSetting,string,bool)`
 
-[line 206](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L206)
+[line 198](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L198)
 
 The setting's list, asked once the mod can answer it: with a list, its row
 chooses from it; without one, the setting keeps the control its value's
@@ -198,22 +190,25 @@ type gives. Always true: this stands in the row's Applicable.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Default(RegisteredMod,string)`
 
-[line 221](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L221)
+[line 214](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L214)
 
 The type's Default for the setting, where it has one; null keeps the registration's.
+Default is for a default only the running game can tell.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Choices(string)`
 
-[line 229](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L229)
+[line 223](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L223)
 
 The type's Choices for the setting; null where its object is not there or it has no answer yet.
+Choices is for a list only the running mod knows.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.IsReady`
 
-[line 238](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L238)
+[line 233](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/Behaviours/ProvidedSettings.cs#L233)
 
 Whether the mod can take values now. A Ready that throws counts as not
 ready: this is asked while the window draws.
+Ready is a property, a field or a method.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Target(bool,object)`
 
@@ -222,6 +217,11 @@ ready: this is asked while the window draws.
 The object a member that is not static is called on: the type's own
 Instance where it has one -- null while the mod has not made it yet -- or
 one made here.
+Static members are called on the type. For members that are not, a static
+Instance, a property or field of the type itself, is used where the type
+has one, and where it has none the type is made once through its parameterless
+constructor. A component of the scene without such an Instance is not reached:
+Unity makes those, and the log says so.
 
 ### method `ReDefinition.Settings.Behaviours.ProvidedSettings.Method(Type,string,Type[])`
 

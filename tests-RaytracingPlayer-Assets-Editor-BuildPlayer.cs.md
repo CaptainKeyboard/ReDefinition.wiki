@@ -2,14 +2,14 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Editor/BuildPlayer.cs)
 
-### class `ReDefinition.RaytracingPlayer.BuildPlayer`
+## class `ReDefinition.RaytracingPlayer.BuildPlayer`
 
 [line 18](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Editor/BuildPlayer.cs#L18)
 
-Builds the raytracing test player (docs/development/raytracing.md, "Testing
-without the game"): a Windows player set up as KSP's is, Direct3D 11 with
+Builds the raytracing test player (docs/development/flow-raytracing.md, "Testing
+without the game"). It is a Windows player set up as KSP's is, Direct3D 11 with
 native graphics jobs and gamma colour space, with one scene that holds the
-runner. tools/build\_rt\_player.py copies ReDefinition's raytracing sources and
+runner. The script tools/build\_rt\_player.py copies ReDefinition's raytracing sources and
 shaders in first and calls this in batch mode:
 
 Unity.exe -batchmode -quit -projectPath tests/RaytracingPlayer

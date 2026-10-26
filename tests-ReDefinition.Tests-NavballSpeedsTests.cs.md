@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/NavballSpeedsTests.cs)
 
-### class `ReDefinition.Tests.NavballSpeedsTests`
+## class `ReDefinition.Tests.NavballSpeedsTests`
 
 [line 7](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/NavballSpeedsTests.cs#L7)
 

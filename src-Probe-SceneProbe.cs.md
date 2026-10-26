@@ -2,32 +2,32 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs)
 
-### class `ReDefinition.Probe.SceneProbe`
+## class `ReDefinition.Probe.SceneProbe`
 
-[line 29](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L29)
+[line 31](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L31)
 
 A measurement the game runs on its own, started with -redefinitionProbe on KSP's
-command line: KSP loads the save ReDefinitionProbe, goes to the flight of the
-vessel waiting on the launch pad, turns the flight camera on a fixed path from
-the vessel up into the sky, and writes what the scene camera holds at each stage
-of its rendering, around the vessel, into ReDefinitionCaptures\\&lt;time&gt;-probe --
-each run twice, with the vessel and with its renderers hidden, so that the
-difference is what the vessel does to the sky around it, whatever the clouds;
-then the same with each other mod's component and command buffer on the flight's
-cameras switched off in turn, and quits. tools/analyze\_probe.py measures the
+command line. KSP loads the save ReDefinitionProbe and goes to the flight of the
+vessel waiting on the launch pad. It turns the flight camera on a fixed path from
+the vessel up into the sky. It writes what the scene camera holds at each stage
+of its rendering, around the vessel, into ReDefinitionCaptures\\&lt;time&gt;-probe.
+Each run is made twice, with the vessel and with its renderers hidden, so that the
+difference is what the vessel does to the sky around it, whatever the clouds.
+Then the same is made with each other mod's component and command buffer on the flight's
+cameras switched off in turn, and KSP quits. tools/analyze\_probe.py measures the
 halo and trail around the vessel in each.
 
 Nothing of it runs without the argument.
 
 ### constant `ReDefinition.Probe.SceneProbe.Argument`
 
-[line 32](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L32)
+[line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L34)
 
 The switch that starts the probe; every other probe switch works only with it.
 
 ### field `ReDefinition.Probe.SceneProbe.SaveFolder`
 
-[line 36](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L36)
+[line 38](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L38)
 
 -redefinitionProbeSave &lt;folder&gt;: another save than ReDefinitionProbe, a copy of a
 player's (the probe saves the flight it leaves into it); -redefinitionProbeVessel
@@ -35,13 +35,13 @@ player's (the probe saves the flight it leaves into it); -redefinitionProbeVesse
 
 ### field `ReDefinition.Probe.SceneProbe.VesselName`
 
-[line 37](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L37)
+[line 39](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L39)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Probe.SceneProbe.BodyName`
 
-[line 41](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L41)
+[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L43)
 
 -redefinitionProbeBody &lt;name&gt;: the sea capsule on that body's sea instead of the
 home body's (-redefinitionProbeSea); -redefinitionProbeMoon &lt;name&gt;: the moon the
@@ -49,51 +49,51 @@ light probe's "mun-" shots look at instead of the Mun.
 
 ### field `ReDefinition.Probe.SceneProbe.MoonName`
 
-[line 42](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L42)
+[line 44](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L44)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Probe.SceneProbe.ArgumentAfter(string)`
 
-[line 45](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L45)
+[line 47](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L47)
 
 The command line's word after the switch named; null where the switch is not given or ends the line.
 
 ### field `ReDefinition.Probe.SceneProbe.Launched`
 
-[line 53](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L53)
+[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L55)
 
 Whether the main menu has started the probe's flight already, so that a return to it does not again.
 
 ### constant `ReDefinition.Probe.SceneProbe.SeaArgument`
 
-[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L55)
+[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L57)
 
 -redefinitionProbeSea: a capsule afloat out at sea, no land within kilometres.
 
 ### constant `ReDefinition.Probe.SceneProbe.CoastArgument`
 
-[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L57)
+[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L59)
 
 -redefinitionProbeCoast, with it: the capsule off the island airfield's shore.
 
 ### constant `ReDefinition.Probe.SceneProbe.GrassArgument`
 
-[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L60)
+[line 62](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L62)
 
 -redefinitionProbeGrass: a capsule on a field of Parallax's grass, kilometres from the
 space centre, instead of the launch pad (the benchmark's grass scene).
 
 ### constant `ReDefinition.Probe.SceneProbe.GrassVesselName`
 
-[line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L63)
+[line 65](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L65)
 
 The grass scene's vessel; one left in a save the probe loaded from "persistent" is taken out
 before the next is made, so that two capsules never stand on the same spot.
 
 ### constant `ReDefinition.Probe.SceneProbe.StayArgument`
 
-[line 67](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L67)
+[line 69](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L69)
 
 -redefinitionProbeStay: the flight left to the player, the clouds hidden, no
 measurement, KSP left running (with -redefinitionProbeSea: a capsule at sea to
@@ -101,7 +101,7 @@ look at the water's reflections oneself).
 
 ### field `ReDefinition.Probe.SceneProbe.ScenesLeft`
 
-[line 73](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L73)
+[line 75](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L75)
 
 -redefinitionProbeScenes &lt;n&gt;: n round trips from the flight to the space
 centre and back, each flight settled, for what scene changes leave behind
@@ -110,103 +110,103 @@ where not asked for.
 
 ### field `ReDefinition.Probe.SceneProbe.EditorVisited`
 
-[line 75](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L75)
+[line 77](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L77)
 
 On each round trip the space centre first opens the VAB, then the flight.
 
 ### method `ReDefinition.Probe.SceneProbe.SceneCount`
 
-[line 78](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L78)
+[line 80](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L80)
 
 The round trips -redefinitionProbeScenes asks for; -1 without it.
 
 ### property `ReDefinition.Probe.SceneProbe.Variants`
 
-[line 89](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L89)
+[line 91](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L91)
 
 The variants to run, -redefinitionProbeVariants &lt;part of their name, or all&gt;:
 none without it. The baseline first says at which stage the halo enters.
 
 ### property `ReDefinition.Probe.SceneProbe.Requested`
 
-[line 102](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L102)
+[line 104](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L104)
 
 Whether -redefinitionProbe is on the command line, in any case.
 
-### class `ReDefinition.Probe.SceneProbeLauncher`
+## class `ReDefinition.Probe.SceneProbeLauncher`
 
-[line 114](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L114)
+[line 116](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L116)
 
 In the main menu: the save's flight, once.
 
 ### method `ReDefinition.Probe.SceneProbeLauncher.Start`
 
-[line 119](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L119)
+[line 121](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L121)
 
 3 s after the menu stands: a profile applied and KSP quit (-redefinitionProbeProfile), or the probe's
 save loaded and the flight of its vessel started.
 
 ### method `ReDefinition.Probe.SceneProbeLauncher.GrassCapsule(Game)`
 
-[line 223](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L223)
+[line 225](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L225)
 
-A Mk1 command pod on the ground where Parallax's Kerbin grass grows thick: the first
+A Mk1 command pod on the ground where Parallax's Kerbin grass grows thick. It stands at the first
 place, by distance from the launch pad, in the Grasslands biome (Kerbin.cfg's grass
 scatters grow from 25 m of altitude and are blacklisted from water, deserts and
-ice), on level ground that is grassland and above 80 m all round, 3 km from the pad
-at least. Made as KSP makes a vessel and set on the ground by KSP.
+ice). The place is on level ground that is grassland and above 80 m all round, 3 km from the pad
+at least. The pod is made as KSP makes a vessel and set on the ground by KSP.
 
 ### method `ReDefinition.Probe.SceneProbeLauncher.SeaCapsule(Game)`
 
-[line 290](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L290)
+[line 292](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L292)
 
 A Mk1 command pod afloat out at sea east of the space centre, no land within
 kilometres: the first of a few places where the sea floor lies deep there and
 round it. Made as KSP makes a vessel (ProtoVessel.CreateVesselNode), splashed at
 sea level and not set down on the ground, which there is the sea floor.
 
-### class `ReDefinition.Probe.SceneProbeReturn`
+## class `ReDefinition.Probe.SceneProbeReturn`
 
-[line 348](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L348)
+[line 350](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L350)
 
 At the space centre during the scene round trips: back to the vessel's flight.
 
 ### method `ReDefinition.Probe.SceneProbeReturn.Start`
 
-[line 353](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L353)
+[line 355](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L355)
 
 A pending new launch of the staging probe first; else, 10 s in, every other round trip into the VAB,
 the others back to the flight of the vessel on the pad.
 
-### class `ReDefinition.Probe.SceneProbeEditor`
+## class `ReDefinition.Probe.SceneProbeEditor`
 
-[line 388](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L388)
+[line 390](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L390)
 
 In the VAB during the scene round trips: back to the space centre.
 
 ### method `ReDefinition.Probe.SceneProbeEditor.Start`
 
-[line 392](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L392)
+[line 394](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L394)
 
 35 s in: the VAB's shots, then the space centre.
 
-### class `ReDefinition.Probe.SceneProbeRunner`
+## class `ReDefinition.Probe.SceneProbeRunner`
 
-[line 423](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L423)
+[line 425](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L425)
 
 In the probe's flight: whichever measurement the switches ask for, by default the camera path's stages
 around the vessel with and without it, for each variant; then KSP quits.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.KspCpuSample(int,string)`
 
-[line 428](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L428)
+[line 430](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L430)
 
-The proxy's CPU sampler (src/DxgiProxy/CpuSampler.h): the main thread sampled for seconds into path; 1
+The proxy's CPU sampler (src/DxgiProxy/Latency/CpuSampler.h): the main thread sampled for seconds into path; 1
 started, 0 not.
 
 ### constant `ReDefinition.Probe.SceneProbeRunner.Crop`
 
-[line 435](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L435)
+[line 437](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L437)
 
 The crop around the vessel, in pixels, and the frames of a run: steady, then
 the camera pitched up by a degree a frame, then steady again. Per frame, not
@@ -214,220 +214,209 @@ per second, so the path is the same at any frame rate.
 
 ### constant `ReDefinition.Probe.SceneProbeRunner.SteadyFrames`
 
-[line 436](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L436)
+[line 438](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L438)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Probe.SceneProbeRunner.StartPitchDegrees`
 
-[line 438](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L438)
+[line 440](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L440)
 
 Below the vessel's middle, looking up past it into the sky.
 
 ### constant `ReDefinition.Probe.SceneProbeRunner.SettleSeconds`
 
-[line 439](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L439)
+[line 441](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L441)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Probe.SceneProbeRunner.CameraNames`
 
-[line 442](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L442)
+[line 444](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L444)
 
 The flight's cameras whose foreign components and command buffers the variants switch off in turn.
 
-### struct `ReDefinition.Probe.SceneProbeRunner.Station`
-
-[line 445](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L445)
-
-A stage of the scene camera's rendering a capture crops.
-
 ### field `ReDefinition.Probe.SceneProbeRunner.Station.Name`
 
-[line 448](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L448)
+[line 450](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L450)
 
 Its name in the files (&lt;capture&gt;-&lt;name&gt;.bin); the camera event at whose end it is copied.
 
 ### field `ReDefinition.Probe.SceneProbeRunner.Station.Event`
 
-[line 449](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L449)
+[line 451](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L451)
 
 (with the comment of the run above)
 
-### class `ReDefinition.Probe.SceneProbeRunner.Read`
-
-[line 453](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L453)
-
-A crop waiting to be read back: the file it goes to and the texture it is in.
-
 ### field `ReDefinition.Probe.SceneProbeRunner.Read.Path`
 
-[line 456](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L456)
+[line 458](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L458)
 
 The file the crop's bytes are written to; the texture, released once read.
 
 ### field `ReDefinition.Probe.SceneProbeRunner.Read.Texture`
 
-[line 457](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L457)
+[line 459](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L459)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Probe.SceneProbeRunner.scene`
 
-[line 464](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L464)
-
-The scene camera (Camera 00); the run's folder; meta.txt's lines; the stations; the probe's command buffer
-on each event; the crops waiting to be read and 1 while one is read; the vessel's mask material and the
-full-size mask; the variant running; the capture's number and file prefix ("h" without the vessel); the
-path's segment being captured; the heading both passes start from; whether a sweep captures in RenderDoc.
-
-### field `ReDefinition.Probe.SceneProbeRunner.folder`
-
-[line 465](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L465)
-
-(with the comment of the run above)
-
-### field `ReDefinition.Probe.SceneProbeRunner.meta`
-
-[line 466](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L466)
-
-(with the comment of the run above)
-
-### field `ReDefinition.Probe.SceneProbeRunner.stations`
-
 [line 467](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L467)
 
-(with the comment of the run above)
+The scene camera (Camera 00), the run's folder and meta.txt's lines. Then come the stations, the probe's
+command buffer on each event, and the crops waiting to be read and 1 while one is read. Then come the
+vessel's mask material and the full-size mask, and the variant running. Then come the capture's number
+and file prefix ("h" without the vessel), the path's segment being captured, and the heading both passes
+start from. The last field says whether a sweep captures in RenderDoc.
 
-### field `ReDefinition.Probe.SceneProbeRunner.buffers`
+### field `ReDefinition.Probe.SceneProbeRunner.folder`
 
 [line 468](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L468)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.reads`
+### field `ReDefinition.Probe.SceneProbeRunner.meta`
 
 [line 469](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L469)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.busy`
+### field `ReDefinition.Probe.SceneProbeRunner.stations`
 
 [line 470](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L470)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.maskMaterial`
+### field `ReDefinition.Probe.SceneProbeRunner.buffers`
 
 [line 471](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L471)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.fullMask`
+### field `ReDefinition.Probe.SceneProbeRunner.reads`
 
 [line 472](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L472)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.variant`
+### field `ReDefinition.Probe.SceneProbeRunner.busy`
 
 [line 473](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L473)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.captureIndex`
+### field `ReDefinition.Probe.SceneProbeRunner.maskMaterial`
 
 [line 474](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L474)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.capturePrefix`
+### field `ReDefinition.Probe.SceneProbeRunner.fullMask`
 
 [line 475](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L475)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.phase`
+### field `ReDefinition.Probe.SceneProbeRunner.variant`
 
 [line 476](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L476)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.startHeading`
+### field `ReDefinition.Probe.SceneProbeRunner.captureIndex`
 
 [line 477](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L477)
 
 (with the comment of the run above)
 
-### field `ReDefinition.Probe.SceneProbeRunner.captureDuringSweep`
+### field `ReDefinition.Probe.SceneProbeRunner.capturePrefix`
 
 [line 478](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L478)
 
 (with the comment of the run above)
 
-### property `ReDefinition.Probe.SceneProbeRunner.CaptureStep`
+### field `ReDefinition.Probe.SceneProbeRunner.phase`
+
+[line 479](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L479)
+
+(with the comment of the run above)
+
+### field `ReDefinition.Probe.SceneProbeRunner.startHeading`
+
+[line 480](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L480)
+
+(with the comment of the run above)
+
+### field `ReDefinition.Probe.SceneProbeRunner.captureDuringSweep`
 
 [line 481](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L481)
+
+(with the comment of the run above)
+
+### property `ReDefinition.Probe.SceneProbeRunner.CaptureStep`
+
+[line 484](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L484)
 
 The sweep's step RenderDoc captures: where its turn reverses, of the
 frames the halo shows in (-redefinitionProbeCaptureStep, default 21).
 
 ### field `ReDefinition.Probe.SceneProbeRunner.sweepSubdivide`
 
-[line 492](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L492)
+[line 495](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L495)
 
 The sweep in this many frames a step of the path (FlipProbe).
 
 ### method `ReDefinition.Probe.SceneProbeRunner.EnvironmentFaces(string,string)`
 
-[line 496](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L496)
+[line 499](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L499)
 
 The reflection probe the rays see the sky in (RtKsp, Environment), its six faces
 into `folder` as &lt;shot&gt;-env&lt;face&gt;.ppm, clamped to 0..1.
 
 ### field `ReDefinition.Probe.SceneProbeRunner.StageEvents`
 
-[line 540](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L540)
+[line 543](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L543)
 
 The camera events at whose end Stages reads the camera's target.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Stages(string)`
 
-[line 549](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L549)
+[line 552](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L552)
 
 At the nearest visible renderer so named (&lt;name&gt;@&lt;parent's name&gt;), a 32-pixel window of Camera 00's target
 at each of StageEvents: the brightest pixel and the mean into the log.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.LightBuffer(string,string)`
 
-[line 623](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L623)
+[line 626](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L626)
 
 Camera 00's target after the G-buffer and before the lighting, each as &lt;shot&gt;-&lt;event&gt;.bin: width, height,
 then RGBA floats.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.WritePrivateProfileString(string,string,string,string)`
 
-[line 669](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L669)
+[line 672](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L672)
 
 Windows' ini writer, for ReDefinitionProxy.ini's keys.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.GetPrivateProfileString(string,string,string,StringBuilder,uint,string)`
 
-[line 673](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L673)
+[line 676](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L676)
 
 Windows' ini reader: a key's value, or fallback where it is missing.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.DiagnosticsShots(string)`
 
-[line 680](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L680)
+[line 683](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L683)
 
-The diagnostics window, step by step: each step's commands applied, 2 s for the window and
-its strip to settle, then the frame as the screen shows it, window included. 20 s in
-first, for the upscaler and the frame generation to be set up.
+Shoots the diagnostics window, step by step. Each step's commands are applied, then 2 s pass for the
+window and its strip to settle, then the frame is shot as the screen shows it, window included. It waits
+20 s first, for the upscaler and the frame generation to be set up.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.IniShots(string,string,string)`
 
-[line 701](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L701)
+[line 704](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L704)
 
 A key mod.&lt;key&gt; is one of ReDefinition's own settings (OwnSettings, its key in
 settings.cfg: mod.technique=Dlss, mod.raytracing=Full, mod.rayReconstruction=False),
@@ -435,165 +424,177 @@ applied as the settings window applies it; every other key the proxy's ini.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Rgb(Color)`
 
-[line 776](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L776)
+[line 779](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L779)
 
 A colour's red, green and blue for the log, four decimals, space-separated.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.LightValues`
 
-[line 785](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L785)
+[line 788](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L788)
 
-The raytraced camera's light at a few places of the pad's view, into the log: the
+Logs the raytraced camera's light at a few places of the pad's view. It logs the
 traced diffuse light (linear), the sun's visibility, the forward ratio (k, w),
 Unity's ambient probe up / side / down and the sun's colour.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Start`
 
-[line 970](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L970)
+[line 973](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L973)
 
-Only in the probe's flight, once it stands: the switches' single runs (each quits KSP), the scene round
-trips, else the default measurement -- the baseline, each variant asked for, the baseline again -- the
-reads finished, meta.txt written, and KSP quit.
+Runs only in the probe's flight, once it stands. It does the switches' single runs (each quits KSP), the
+scene round trips, else the default measurement. That measurement is the baseline, each variant asked for,
+and the baseline again. Then the reads are finished, meta.txt is written, and KSP quits.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Wanted(string,string)`
 
-[line 1412](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1412)
+[line 1415](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1415)
 
 Whether the variant is asked for: "all", or its name holds the text asked for, ignoring case.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Find(string)`
 
-[line 1419](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1419)
+[line 1422](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1422)
 
 The enabled camera so named; null where there is none.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Foreign(Type)`
 
-[line 1427](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1427)
+[line 1430](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1430)
 
 Whether a component is another mod's: not Unity's, KSP's or ReDefinition's own.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Safe(string)`
 
-[line 1435](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1435)
+[line 1438](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1438)
 
 A name for a folder: every character but letters and digits an underscore; "unnamed" for none.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.LogMotionModes(Vessel)`
 
-[line 1445](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1445)
+[line 1448](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1448)
 
 Unity draws a ForceNoMotion renderer into the motion vectors with zero
 motion; the vessel's renderers by mode, to read next to a capture.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Run(string)`
 
-[line 1472](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1472)
+[line 1475](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1475)
 
 One variant: the camera path with the vessel, then without.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.IntArgument(string)`
 
-[line 1493](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1493)
+[line 1496](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1496)
 
 The whole number after the switch named; 0 without it.
 
 ### property `ReDefinition.Probe.SceneProbeRunner.SoakSeconds`
 
-[line 1502](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1502)
+[line 1505](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1505)
 
 The soak's seconds, -redefinitionProbeSoak &lt;seconds&gt;; 0 without it.
 
 ### property `ReDefinition.Probe.SceneProbeRunner.Freeze`
 
-[line 1514](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1514)
+[line 1517](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1517)
 
 Whether -redefinitionProbeFreeze stops game time for both passes of a variant.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.HideVessel`
 
-[line 1520](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1520)
+[line 1523](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1523)
 
 The active vessel's enabled renderers disabled; those it disabled, to enable again.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Sweep(string)`
 
-[line 1535](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1535)
+[line 1538](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1538)
 
 For the vendors' checks: from below the vessel, the sky moving past it left
 and right, without captures of its own.
 
-### struct `ReDefinition.Probe.SceneProbeRunner.Segment`
-
-[line 1559](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1559)
-
-A stretch of the path: per frame the change of heading and pitch, in degrees.
-
 ### field `ReDefinition.Probe.SceneProbeRunner.Segment.Name`
 
-[line 1562](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1562)
+[line 1565](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1565)
 
 Its name, a capture's phase in meta.txt; the heading's and the pitch's change a frame; its frames.
 
 ### field `ReDefinition.Probe.SceneProbeRunner.Segment.Heading`
 
-[line 1563](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1563)
+[line 1566](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1566)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Probe.SceneProbeRunner.Segment.Pitch`
 
-[line 1564](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1564)
+[line 1567](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1567)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Probe.SceneProbeRunner.Segment.Frames`
 
-[line 1565](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1565)
+[line 1568](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1568)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Probe.SceneProbeRunner.Segments`
 
-[line 1570](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1570)
+[line 1573](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1573)
 
 From below the vessel, the sky behind it, the camera moves the sky past it to
 each side: left, right, down, up, each followed by a steady stretch.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Turn(string)`
 
-[line 1585](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1585)
+[line 1588](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1588)
 
 The camera path, with captures in the middle of each move and at the end of
 each steady stretch.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Capture`
 
-[line 1617](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1617)
+[line 1620](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1620)
 
 The stages of this frame's scene camera, around the vessel.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Target(RenderTextureFormat)`
 
-[line 1687](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1687)
+[line 1690](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1690)
 
 A new linear crop texture, Crop pixels square.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Buffer(CameraEvent)`
 
-[line 1695](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1695)
+[line 1698](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1698)
 
 The probe's command buffer on the scene camera's event, added the first time it is asked for.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.Detach`
 
-[line 1708](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1708)
+[line 1711](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1711)
 
 The probe's command buffers taken off the scene camera.
 
 ### method `ReDefinition.Probe.SceneProbeRunner.ReadNext`
 
-[line 1716](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1716)
+[line 1719](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1719)
 
 One read-back at a time, written by a thread.
+
+## struct `ReDefinition.Probe.SceneProbeRunner.Station`
+
+[line 447](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L447)
+
+A stage of the scene camera's rendering a capture crops.
+
+## class `ReDefinition.Probe.SceneProbeRunner.Read`
+
+[line 455](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L455)
+
+A crop waiting to be read back: the file it goes to and the texture it is in.
+
+## struct `ReDefinition.Probe.SceneProbeRunner.Segment`
+
+[line 1562](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/SceneProbe.cs#L1562)
+
+A stretch of the path: per frame the change of heading and pitch, in degrees.
 

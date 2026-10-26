@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ScalingHookTests.cs)
 
-### class `ReDefinition.Tests.ScalingHookTests`
+## class `ReDefinition.Tests.ScalingHookTests`
 
 [line 12](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ScalingHookTests.cs#L12)
 

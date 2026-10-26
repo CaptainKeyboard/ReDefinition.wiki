@@ -2,20 +2,19 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/WindowProbe.cs)
 
-### class `ReDefinition.Probe.WindowProbe`
+## class `ReDefinition.Probe.WindowProbe`
 
 [line 25](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/WindowProbe.cs#L25)
 
 -redefinitionProbeWindow "step;step;...": the settings window as the player uses it, for shots of what it
-shows -- the tooltips among them, which KSP shows where the pointer rests, so the pointer is moved there.
-Steps:
-open=&lt;tab&gt;[@&lt;0..1&gt;]      the window on that tab, scrolled (1 the top, 0 the bottom)
-set=&lt;module&gt;.&lt;key&gt;:&lt;value&gt;  a row set as a click sets it (nothing applied yet)
-accept                   Accept, as its button
-hover=&lt;text&gt;[#n]         the pointer on the n-th button (from the top) whose text is that
-hoverrow=&lt;row title&gt;     the pointer on the control of the row of that name
-click=&lt;text&gt;             a button of that text clicked (a dialog's)
-shot=&lt;name&gt;              a shot, &lt;shot&gt;-win-&lt;name&gt;.png
+shows. The tooltips are among them, which KSP shows where the pointer rests, so the pointer is moved there.
+The step open=&lt;tab&gt;[@&lt;0..1&gt;] puts the window on that tab, scrolled (1 the top, 0 the bottom).
+The step set=&lt;module&gt;.&lt;key&gt;:&lt;value&gt; sets a row as a click sets it (nothing applied yet).
+The step accept presses Accept, as its button.
+The step hover=&lt;text&gt;[#n] puts the pointer on the n-th button (from the top) whose text is that.
+The step hoverrow=&lt;row title&gt; puts the pointer on the control of the row of that name.
+The step click=&lt;text&gt; clicks a button of that text (a dialog's).
+The step shot=&lt;name&gt; takes a shot, &lt;shot&gt;-win-&lt;name&gt;.png.
 
 ### method `ReDefinition.Probe.WindowProbe.SetCursorPos(int,int)`
 

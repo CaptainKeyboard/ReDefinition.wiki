@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/pages.js)
 
-### script `GameData/ReDefinition/Dashboard/scripts/pages.js`
+## script `GameData/ReDefinition/Dashboard/scripts/pages.js`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/pages.js#L1)
 
@@ -12,8 +12,8 @@ The scene pages' shared helpers, published as window.Pages for menu.js, ksc.js a
 
 [line 6](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/pages.js#L6)
 
-What the scene pages (menu.js, ksc.js) share: their hold buttons, how they write numbers and
-times, and text made safe for their HTML.
+What the scene pages (menu.js, ksc.js, editor.js) share: their hold buttons, how they write
+numbers and times, and text made safe for their HTML.
 
 ### function `num`
 
@@ -86,6 +86,6 @@ T- before a moment, T+ after it.
 [line 61](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/pages.js#L61)
 
 KSP's rich text, as the mod's own panels write it (the planner's rows), as HTML: its colours,
-bold and underline; a &lt;pos=..&gt; column as a gap; sizes and alignment dropped. Everything else
+bold, italic and underline; a &lt;pos=..&gt; column as a gap; sizes and alignment dropped. Everything else
 stays text.
 

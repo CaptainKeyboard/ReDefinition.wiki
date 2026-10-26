@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Runner/DeferredStub.cs)
 
-### class `Deferred.Deferred`
+## class `Deferred.Deferred`
 
 [line 7](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Runner/DeferredStub.cs#L7)
 

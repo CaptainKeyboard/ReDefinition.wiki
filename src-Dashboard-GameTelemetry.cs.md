@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/GameTelemetry.cs)
 
-### class `ReDefinition.Dashboard.GameTelemetry`
+## class `ReDefinition.Dashboard.GameTelemetry`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/GameTelemetry.cs#L9)
 

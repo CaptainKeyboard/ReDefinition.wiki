@@ -2,14 +2,14 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/side_by_side.py)
 
-### module `tools/side_by_side.py`
+## module `tools/side_by_side.py`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/side_by_side.py#L1)
 
 Shots of the same names from two light probe runs side by side, one picture each,
 captioned: as with Scatterer and without it.
 
-  python tools/side\_by\_side.py &lt;left run folder&gt; &lt;right run folder&gt; &lt;out folder&gt;
+Usage: python tools/side\_by\_side.py &lt;left run folder&gt; &lt;right run folder&gt; &lt;out folder&gt;
       [--labels "with Scatterer" "without Scatterer"] [name ...]
 
 ### function `main`

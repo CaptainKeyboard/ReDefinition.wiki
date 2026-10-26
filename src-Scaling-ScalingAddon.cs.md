@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs)
 
-### class `ReDefinition.Scaling.ScalingAddon`
+## class `ReDefinition.Scaling.ScalingAddon`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs#L13)
 
@@ -22,7 +22,7 @@ Kept over scene changes; installs each part on its own.
 
 Runs one installer; a failure is logged as a warning of the kind `key`, and the others still install.
 
-### class `ReDefinition.Scaling.FlightScaling`
+## class `ReDefinition.Scaling.FlightScaling`
 
 [line 41](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs#L41)
 
@@ -56,14 +56,14 @@ Every frame: the labels, lines and gizmo at the UI scale; the log notes it once.
 
 [line 67](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs#L67)
 
-KSP keeps each label at the size of a pixel: it parents it keeping its
+KSP keeps each label at the size of a pixel. It parents the label keeping its
 world scale, and puts it back so as the UI scale changes
-(BaseLabel.ResetParent: SetParent(null), localScale one, SetParent back),
-and places it by anchoredPosition in the canvas's units (VesselLabels,
-WorldToMainCanvas); decompiled. Its own scale, about its anchor, is set
-here to the world scale wanted over its parent's.
+(BaseLabel.ResetParent: SetParent(null), localScale one, SetParent back).
+It places the label by anchoredPosition in the canvas's units (VesselLabels,
+WorldToMainCanvas); decompiled.
+Here the label's own scale, about its anchor, is set to the world scale wanted over its parent's.
 
-### class `ReDefinition.Scaling.TrackingStationScaling`
+## class `ReDefinition.Scaling.TrackingStationScaling`
 
 [line 85](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs#L85)
 
@@ -81,7 +81,7 @@ CommNet's lines, scaled in this scene.
 
 Every frame: CommNet's lines at the UI scale.
 
-### class `ReDefinition.Scaling.CommNetLines`
+## class `ReDefinition.Scaling.CommNetLines`
 
 [line 101](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs#L101)
 
@@ -113,7 +113,7 @@ The CommNetUI the widths were read from, and its own widths before scaling.
 
 Every frame: KSP's widths times the scale, read again from each new CommNetUI.
 
-### class `ReDefinition.Scaling.ManeuverGizmos`
+## class `ReDefinition.Scaling.ManeuverGizmos`
 
 [line 131](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs#L131)
 

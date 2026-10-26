@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/RaytracingPlayerStubTests.cs)
 
-### class `ReDefinition.Tests.RaytracingPlayerStubTests`
+## class `ReDefinition.Tests.RaytracingPlayerStubTests`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/RaytracingPlayerStubTests.cs#L11)
 

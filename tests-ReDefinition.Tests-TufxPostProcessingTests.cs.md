@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/TufxPostProcessingTests.cs)
 
-### class `ReDefinition.Tests.TufxPostProcessingTests`
+## class `ReDefinition.Tests.TufxPostProcessingTests`
 
 [line 7](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/TufxPostProcessingTests.cs#L7)
 

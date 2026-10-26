@@ -2,12 +2,12 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Runner/UpscalerRigStub.cs)
 
-### class `ReDefinition.Upscaler.UpscalerRig`
+## class `ReDefinition.Upscaler.UpscalerRig`
 
 [line 5](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/Assets/Runner/UpscalerRigStub.cs#L5)
 
 The one value of the game's rig that the FSR 3 port reads (Fsr3UpscalerContext's
-check of the sharpness), as src/Upscaler/UpscalerRig.cs has it.
+check of the sharpness), as src/Upscaler/Rig/UpscalerRig.cs has it.
 
 ### constant `ReDefinition.Upscaler.UpscalerRig.MaximumSharpness`
 

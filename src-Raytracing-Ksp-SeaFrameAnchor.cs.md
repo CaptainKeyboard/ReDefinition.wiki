@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/SeaFrameAnchor.cs)
 
-### class `ReDefinition.Raytracing.SeaFrameAnchor`
+## class `ReDefinition.Raytracing.SeaFrameAnchor`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/SeaFrameAnchor.cs#L11)
 

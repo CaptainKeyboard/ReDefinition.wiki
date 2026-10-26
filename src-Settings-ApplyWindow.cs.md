@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ApplyWindow.cs)
 
-### enum `ReDefinition.Settings.ApplyWindow`
+## enum `ReDefinition.Settings.ApplyWindow`
 
 [line 7](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ApplyWindow.cs#L7)
 

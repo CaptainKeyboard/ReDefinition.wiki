@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/EngineDryTests.cs)
 
-### class `ReDefinition.Tests.EngineDryTests`
+## class `ReDefinition.Tests.EngineDryTests`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/EngineDryTests.cs#L11)
 

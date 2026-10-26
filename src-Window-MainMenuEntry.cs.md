@@ -2,29 +2,23 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs)
 
-### class `ReDefinition.Window.MainMenuEntry`
+## class `ReDefinition.Window.MainMenuEntry`
 
-[line 36](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L36)
+[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L30)
 
 A ReDefinition entry in KSP's main menu, directly under Settings.
 
-The main menu's entries are no dialog but text objects in the scene: each a
-TextMeshPro with a TextProButton3D and a BoxCollider, all children of
-"stage 1" in one column -- Start Game, Settings, Community, Addons,
+The main menu's entries are no dialog but text objects in the scene.
+Each is a TextMeshPro with a TextProButton3D and a BoxCollider, all children of
+"stage 1" in one column: Start Game, Settings, Community, Addons,
 Credits, Merch, Quit (the main menu scene, level2, read with UnityPy).
 MainMenu holds them as fields and gives each its onTap in Start
 (decompiled). The entry is a copy of Settings, so it has the same parent,
 font, colours and hover; it gets its own text and tap. It takes the row
 under Settings, and the entries below move down by one row: the distance
-between Settings and the entry under it. The column then keeps the height
-it had: every entry is made smaller and moved towards the top one by the
-same factor, the old height over the new, so the last entry stands where
-it stood before and the rows stay evenly spaced.
+between Settings and the entry under it (KeepHeight).
 
-The entries fade in and out with the camera's distance: MainMenuEnvLogic
-sets the alpha of every text in its uiTexts each frame (DistanceFadeUI,
-decompiled), which is what makes them appear once the menu has loaded.
-The copy is added to that list wherever Settings is in it.
+The entries fade in with the camera's distance (FadeWithTheOthers).
 
 MainMenu locks its entries while one of its dialogs stands
 (lockEverything, unlockEverything); Harmony postfixes lock the copy with
@@ -34,60 +28,66 @@ Anything that fails leaves the menu as KSP built it.
 
 ### constant `ReDefinition.Window.MainMenuEntry.HarmonyId`
 
-[line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L40)
+[line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L34)
 
 The Harmony id of the lock postfixes, and the entry's text.
 
 ### constant `ReDefinition.Window.MainMenuEntry.Label`
 
-[line 41](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L41)
+[line 35](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L35)
 
 (with the comment of the run above)
 
 ### constant `ReDefinition.Window.MainMenuEntry.ColumnTolerance`
 
-[line 45](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L45)
+[line 39](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L39)
 
 Entries whose x differs by less than this stand in one column; the
 column's entries differ by a thousandth.
 
 ### field `ReDefinition.Window.MainMenuEntry.patched`
 
-[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L48)
+[line 42](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L42)
 
 Whether the postfixes are installed (once per run), and the entry made in the current main menu.
 
 ### field `ReDefinition.Window.MainMenuEntry.entry`
 
-[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L49)
+[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L43)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Window.MainMenuEntry.Start`
 
-[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L52)
+[line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L46)
 
 A frame after the menu has started: the postfixes installed and the entry added.
 
 ### method `ReDefinition.Window.MainMenuEntry.Add`
 
-[line 71](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L71)
+[line 65](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L65)
 
 Adds the entry under Settings and fits the column to its old height; false where it is left as KSP built it --
 or where KSP's Settings opens ReDefinition's window in its place.
 
 ### method `ReDefinition.Window.MainMenuEntry.KeepHeight(List<Transform>,float,float,float)`
 
-[line 137](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L137)
+[line 135](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L135)
 
 Every entry scaled by the old height over the new, and its distance from
 the top entry with it.
+The column then keeps the height it had.
+Every entry is made smaller and moved towards the top one by the
+same factor, the old height over the new, so the last entry stands where
+it stood before and the rows stay evenly spaced.
 
 ### method `ReDefinition.Window.MainMenuEntry.FadeWithTheOthers(MainMenu,TextMeshPro,TextMeshPro)`
 
 [line 151](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L151)
 
 Adds the copy to the texts MainMenuEnvLogic fades with the camera, where Settings is among them.
+MainMenuEnvLogic sets the alpha of every text in its uiTexts each frame (DistanceFadeUI,
+decompiled), which is what makes the entries appear once the menu has loaded.
 
 ### method `ReDefinition.Window.MainMenuEntry.ColliderOverText(GameObject,TextMeshPro)`
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs)
 
-### class `ReDefinition.Dashboard.Telemetry`
+## class `ReDefinition.Dashboard.Telemetry`
 
 [line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L15)
 
@@ -12,18 +12,6 @@ syntax (&lt;c&gt;f.setThrottle[0.5]&lt;/c&gt;) follow Telemachus' API (https://g
 MIT), so dashboards written for it keep working; what is behind them is this mod's own code.
 Unlike Telemachus nothing here depends on an antenna part or on the vessel's power.
 &lt;/summary&gt;
-
-### delegate `ReDefinition.Dashboard.Telemetry.Reader`
-
-[line 18](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L18)
-
-A key's value on the active vessel, from the arguments in its brackets.
-
-### delegate `ReDefinition.Dashboard.Telemetry.Action`
-
-[line 20](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L20)
-
-A command run on the active vessel with the arguments in its brackets.
 
 ### field `ReDefinition.Dashboard.Telemetry.readers`
 
@@ -36,19 +24,6 @@ The vessel's keys and commands by name, read and run in flight only, while the g
 [line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L24)
 
 (with the comment of the run above)
-
-### delegate `ReDefinition.Dashboard.Telemetry.SceneReader`
-
-[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L28)
-
-Keys and commands with no vessel, read and run in every scene: the menu's, the game's, the Space
-Center's and the editors' pages.
-
-### delegate `ReDefinition.Dashboard.Telemetry.SceneAction`
-
-[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L30)
-
-A command of that kind, run with the arguments in its brackets.
 
 ### field `ReDefinition.Dashboard.Telemetry.sceneReaders`
 
@@ -239,4 +214,29 @@ the command (DashboardServer.Run logs it).
 [line 518](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L518)
 
 &lt;summary&gt;"f.setThrottle[0.5]" becomes ("f.setThrottle", ["0.5"]).&lt;/summary&gt;
+
+## delegate `ReDefinition.Dashboard.Telemetry.Reader`
+
+[line 18](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L18)
+
+A key's value on the active vessel, from the arguments in its brackets.
+
+## delegate `ReDefinition.Dashboard.Telemetry.Action`
+
+[line 20](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L20)
+
+A command run on the active vessel with the arguments in its brackets.
+
+## delegate `ReDefinition.Dashboard.Telemetry.SceneReader`
+
+[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L28)
+
+Keys and commands with no vessel, read and run in every scene: the menu's, the game's, the Space
+Center's and the editors' pages.
+
+## delegate `ReDefinition.Dashboard.Telemetry.SceneAction`
+
+[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Telemetry.cs#L30)
+
+A command of that kind, run with the arguments in its brackets.
 

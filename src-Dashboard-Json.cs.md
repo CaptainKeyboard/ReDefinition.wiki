@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Json.cs)
 
-### class `ReDefinition.Dashboard.Json`
+## class `ReDefinition.Dashboard.Json`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Json.cs#L13)
 
@@ -16,12 +16,6 @@ strings, numbers and arrays of strings in. KSP's Mono has no JSON library worth 
 [line 16](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Json.cs#L16)
 
 An object as JSON text, its values written as WriteValue does.
-
-### class `ReDefinition.Dashboard.Json.Raw`
-
-[line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Json.cs#L34)
-
-&lt;summary&gt;JSON already written, put in as it is.&lt;/summary&gt;
 
 ### field `ReDefinition.Dashboard.Json.Raw.Text`
 
@@ -45,8 +39,8 @@ One value as JSON text; the dashboard's server compares these to send only what 
 
 [line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Json.cs#L52)
 
-Writes null, Raw, bools, strings, numbers, objects and any enumerable as an array; anything else as its
-ToString in quotes.
+Writes null, Raw, bools, strings, doubles, floats, ints, longs, string-keyed dictionaries as objects and any
+other enumerable as an array; anything else, other number types included, as its ToString in quotes.
 
 ### method `ReDefinition.Dashboard.Json.WriteNumber(StringBuilder,double)`
 
@@ -96,4 +90,10 @@ Moves i past any white space.
 [line 195](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Json.cs#L195)
 
 Steps past c at i, or throws where another character stands there.
+
+## class `ReDefinition.Dashboard.Json.Raw`
+
+[line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Dashboard/Json.cs#L34)
+
+&lt;summary&gt;JSON already written, put in as it is.&lt;/summary&gt;
 

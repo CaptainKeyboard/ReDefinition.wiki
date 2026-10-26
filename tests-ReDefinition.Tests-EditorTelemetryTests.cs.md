@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/EditorTelemetryTests.cs)
 
-### class `ReDefinition.Tests.EditorTelemetryTests`
+## class `ReDefinition.Tests.EditorTelemetryTests`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/EditorTelemetryTests.cs#L8)
 

@@ -2,12 +2,12 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs)
 
-### class `ReDefinition.Engineer.PlannerIcons`
+## class `ReDefinition.Engineer.PlannerIcons`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L13)
 
 The planner's symbols (GameData/ReDefinition/Icons/Planner\_\*.png, drawn by
-tools/make\_icon.py): white on clear, laid over a button of KSP's skin, so
+tools/make\_icon.py) are white on clear. They are laid over a button of KSP's skin, so
 that the button's own states and a UI theme stay as they are.
 
 ### constant `ReDefinition.Engineer.PlannerIcons.Path`
@@ -22,7 +22,7 @@ Where the symbols lie, without the symbol's name.
 
 The symbol of that name; null where it is not loaded.
 
-### class `ReDefinition.Engineer.PlannerColors`
+## class `ReDefinition.Engineer.PlannerColors`
 
 [line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L28)
 
@@ -72,7 +72,7 @@ The colour of the stage at that place in firing order.
 
 The colour as rich text takes it: "#5c9cff".
 
-### class `ReDefinition.Engineer.Tint`
+## class `ReDefinition.Engineer.Tint`
 
 [line 61](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L61)
 
@@ -88,7 +88,7 @@ fixed width, since the scroll list stretches its rows under its bar.
 the element reaches its handler. `sprite`: a shape stretched over it, such
 as rounded corners (Rounded). The image once created, to change its shape.
 
-### class `ReDefinition.Engineer.TintImage`
+## class `ReDefinition.Engineer.TintImage`
 
 [line 97](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L97)
 
@@ -106,7 +106,7 @@ Null until the element is created.
 
 Its shape, set only when it changes.
 
-### class `ReDefinition.Engineer.Rounded`
+## class `ReDefinition.Engineer.Rounded`
 
 [line 113](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L113)
 
@@ -143,7 +143,7 @@ The shape with its top corners, its bottom corners, both or neither rounded.
 
 Draws the shape into a texture of its own, its edges smoothed, sliced one pixel inside the corners.
 
-### class `ReDefinition.Engineer.AfterCreate`
+## class `ReDefinition.Engineer.AfterCreate`
 
 [line 160](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L160)
 
@@ -168,7 +168,7 @@ Adds an action for once the elements are created.
 
 Runs every action, once.
 
-### class `ReDefinition.Engineer.PlannerWidgets`
+## class `ReDefinition.Engineer.PlannerWidgets`
 
 [line 191](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L191)
 
@@ -200,9 +200,9 @@ ExecuteEvents).
 [line 232](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L232)
 
 A scroll list as KSP's own panels show one. Its content is held at
-the top edge and always as tall as its rows: KSP's DialogGUIContentSizer
+the top edge and always as tall as its rows. KSP's DialogGUIContentSizer
 (decompiled) sizes it only while it is taller than the view and then
-leaves it at its last height, so a list grown short stays scrollable
+leaves it at its last height. So a list grown short stays scrollable
 into empty room below its rows (as TabScrollList). Its background, a
 lighter box of KSP's scroll view prefab, is cleared, so that the panel
 it stands in shows one background.
@@ -211,9 +211,9 @@ it stands in shows one background.
 
 [line 254](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L254)
 
-KSP's scroll view insets its content 4 units at each side, and its
-vertical bar, 16 wide, stands 3 units in from the right edge (the
-prefab, read with UnityPy): what a row may fill of a list this wide.
+What a row may fill of a list this wide. KSP's scroll view insets its content 4 units
+at each side, and its vertical bar, 16 wide, stands 3 units in from the right edge
+(the prefab, read with UnityPy).
 
 ### method `ReDefinition.Engineer.PlannerWidgets.Icon(string,float,Color)`
 
@@ -233,7 +233,7 @@ A plain rectangle of one colour.
 
 Lays the symbol over the item, centred, a little smaller than it, not taking the pointer.
 
-### class `ReDefinition.Engineer.Sizer`
+## class `ReDefinition.Engineer.Sizer`
 
 [line 297](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L297)
 
@@ -270,7 +270,7 @@ Adds an element to size, and hands it back.
 
 Sets every element's width, where it changed by half a unit or more.
 
-### class `ReDefinition.Engineer.SegmentBar`
+## class `ReDefinition.Engineer.SegmentBar`
 
 [line 344](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L344)
 
@@ -344,7 +344,7 @@ Pieces as (width, colour); the rest are hidden.
 
 One piece's colour and width, a unit at least, on its image and layout.
 
-### class `ReDefinition.Engineer.Choice`
+## class `ReDefinition.Engineer.Choice`
 
 [line 419](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L419)
 
@@ -386,7 +386,7 @@ Room left of it, for a list with levels: a moon under its planet.
 
 Told when the pointer comes onto the entry and leaves it, or the list closes.
 
-### class `ReDefinition.Engineer.Dropdown`
+## class `ReDefinition.Engineer.Dropdown`
 
 [line 436](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerWidgets.cs#L436)
 

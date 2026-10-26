@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/fg_dump.py)
 
-### module `tools/fg_dump.py`
+## module `tools/fg_dump.py`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/fg_dump.py#L1)
 

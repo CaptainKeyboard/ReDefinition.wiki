@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs)
 
-### class `ReDefinition.Engineer.PlannerBody`
+## class `ReDefinition.Engineer.PlannerBody`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L8)
 
@@ -102,7 +102,7 @@ level's, in m/s.
 
 Whether it has air at all.
 
-### enum `ReDefinition.Engineer.StopKind`
+## enum `ReDefinition.Engineer.StopKind`
 
 [line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L49)
 
@@ -136,7 +136,7 @@ On the ground; in a circular orbit; on the way down into the air; on the way acr
 
 (with the comment of the run above)
 
-### class `ReDefinition.Engineer.RouteStop`
+## class `ReDefinition.Engineer.RouteStop`
 
 [line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L59)
 
@@ -183,8 +183,8 @@ The steps a way can have: launch, transfer, arrival, landing (StepRole).
 
 [line 78](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L78)
 
-For each step on the way here (by StepRole, RouteSteps): who flies it, as a
-Flyer's code, -1 where the planner works it out; and whether a section that
+For each step on the way here (by StepRole, RouteSteps), By holds who flies it, as a
+Flyer's code, -1 where the planner works it out. Refuel holds whether a section that
 docks at the step's end is refilled from the rest's tanks.
 
 ### field `ReDefinition.Engineer.RouteStop.Refuel`
@@ -239,7 +239,7 @@ For a Transfer point: where the way across starts and where it ends.
 
 A copy whose arrays and stage plans can be changed without changing this stop.
 
-### class `ReDefinition.Engineer.LegLine`
+## class `ReDefinition.Engineer.LegLine`
 
 [line 109](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L109)
 
@@ -270,7 +270,7 @@ where it is no such burn (a launch, a landing, a plane change on the way).
 
 (with the comment of the run above)
 
-### class `ReDefinition.Engineer.Leg`
+## class `ReDefinition.Engineer.Leg`
 
 [line 121](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L121)
 
@@ -306,15 +306,15 @@ The delta-v of all its burns, in m/s.
 
 Adds a burn, leaving out one under half a metre per second.
 
-### class `ReDefinition.Engineer.RoutePlanner`
+## class `ReDefinition.Engineer.RoutePlanner`
 
 [line 153](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L153)
 
 The delta-v of a route, from the bodies' own gravity, size, rotation,
-atmosphere and orbits (docs/development/planner.md). Transfers are Hohmann
+atmosphere and orbits (src/Engineer/README.md). Transfers are Hohmann
 transfers between circular orbits, with patched conics across spheres of
-influence: a burn from a low orbit leaves with the excess speed the transfer
-around the common parent needs, and one at the far end captures from the
+influence. A burn from a low orbit leaves with the excess speed the transfer
+around the common parent needs. One at the far end captures from the
 excess speed it arrives with. Launches and landings are estimates. Free of
 Unity, tested.
 
@@ -322,9 +322,9 @@ Unity, tested.
 
 [line 161](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/RoutePlanner.cs#L161)
 
-Launch and landing: 7 % over the low orbit's speed for the turn and the
-gravity lost on the way up, less what the ground's rotation gives, and
-in an atmosphere what its drag and the steeper climb take:
+Launch and landing cost 7 % over the low orbit's speed for the turn and the
+gravity lost on the way up, less what the ground's rotation gives. In
+an atmosphere they also cost what its drag and the steeper climb take,
 sqrt(g \* depth) grown with the air's density. Fitted to the stock
 system's known figures: Kerbin 3,400 m/s, Duna 1,450, Eve 8,000,
 Laythe 2,900, the Mun 580, Tylo 2,270. Each is within 4 % (PlannerTests).

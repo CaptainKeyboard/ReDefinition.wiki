@@ -2,21 +2,21 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtReflectors.cs)
 
-### class `ReDefinition.Raytracing.RtReflectors`
+## class `ReDefinition.Raytracing.RtReflectors`
 
 [line 22](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtReflectors.cs#L22)
 
-The bodies the sun lights, as the raytracing's lights (docs/development/
-raytracing.md, "Light sources"): the planet the camera is at -- the main body, or
-the planet it orbits -- and that planet's moons; farther planets are left out.
-Each one's light at the camera by its albedo, its phase, its size and its distance
-(RtReflectorLight), in the colour of its surface and of the star; the two brightest
-go to the proxy, each a disc of its angular size, which the rays sample with its
-shadow -- the Mun lights only where it stands in the sky and nothing lies between.
+The bodies the sun lights, as the raytracing's lights (docs/development/flow-raytracing.md,
+"Light sources"). They are the planet the camera is at, the main body or
+the planet it orbits, and that planet's moons. Farther planets are left out.
+Each one's light at the camera follows from its albedo, its phase, its size and its distance
+(RtReflectorLight), in the colour of its surface and of the star. The two brightest
+go to the proxy, each a disc of its angular size. The rays sample the disc with its
+shadow, so the Mun lights only where it stands in the sky and nothing lies between.
 The main body is none of them: rays that miss the scene and meet its sphere take
 its light there (RtCommon.hlsli, PlanetRadiance), from its albedo (PlanetAlbedo).
 
-The lights are tinted cool: at night the eye sees moonlight bluish, though it is
+The lights are tinted cool. At night the eye sees moonlight bluish, though it is
 nearly the sun's colour (the Purkinje effect), and a night lit in the sun's colour
 looks warm (the player, 2026-10-03: "not cool enough").
 
@@ -60,12 +60,6 @@ A texture's size and update count, which change when it is filled or replaced.
 [line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtReflectors.cs#L40)
 
 Whether the texture was read as a white placeholder and has not changed since.
-
-### struct `ReDefinition.Raytracing.RtReflectors.Candidate`
-
-[line 47](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtReflectors.cs#L47)
-
-A body's light as Fill weighs it, before the two brightest are handed over.
 
 ### field `ReDefinition.Raytracing.RtReflectors.Candidate.Towards`
 
@@ -146,8 +140,8 @@ into `bodies`; false where there is none, as at the star itself.
 [line 90](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtReflectors.cs#L90)
 
 Fills lights as RtCamera.Lights asks, for a camera at `eye` (world) over `main`,
-the player's percentage; the number of lights.
-surfaces: per light its body's albedo times the star's colour, linear, which a
+at the player's percentage `percent`. Returns the number of lights.
+`surfaces` gets, per light, its body's albedo times the star's colour, linear, which a
 reflected ray sees on its disc, at the player's percentage `mirrored`.
 
 ### field `ReDefinition.Raytracing.RtReflectors.lastCount`
@@ -204,11 +198,11 @@ light EVE's clouds take at night (EveCloudMoonlight).
 [line 200](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtReflectors.cs#L200)
 
 The bodies' light over `main` as the raytracing takes it this frame or the last
-few, as one: the brightest body, the camera (world), the direction from it the
+few, as one. It gives the brightest body, the camera (world), the direction from it the
 bodies' light comes from, each weighted by its brightness, and their colours
 together, in units of the sunlight, linear, at the player's percentage. So a
 moon as small as Minmus counts for as little as it lights, and the light does not
-jump from one body to another as their order changes. False where the raytracing
+jump from one body to another as their order changes. It is false where the raytracing
 has handed over none since, as while it is off.
 
 ### method `ReDefinition.Raytracing.RtReflectors.Describe`
@@ -251,4 +245,10 @@ placeholder until then. Grey meanwhile, tried again every ten seconds.
 
 Rendered down to 16 by 16 and read back: the bytes are gamma-space values in
 gamma space, sRGB codes in linear space, linear either way once decoded.
+
+## struct `ReDefinition.Raytracing.RtReflectors.Candidate`
+
+[line 47](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtReflectors.cs#L47)
+
+A body's light as Fill weighs it, before the two brightest are handed over.
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs)
 
-### class `ReDefinition.Window.Conflicts`
+## class `ReDefinition.Window.Conflicts`
 
 [line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L24)
 
@@ -22,12 +22,6 @@ of KSP's, only the key counts.
 
 Nothing is refused: a shared combination is shown in yellow, and the player
 decides.
-
-### class `ReDefinition.Window.Conflicts.Entry`
-
-[line 27](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L27)
-
-One binding registered by its row.
 
 ### field `ReDefinition.Window.Conflicts.Entry.Key`
 
@@ -143,16 +137,17 @@ switchState within flight, or -1, and what KSP ships for one of its own.
 
 ### method `ReDefinition.Window.Conflicts.RegisterCrossed(string,string,Func<string>,int)`
 
-[line 79](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L79)
+[line 80](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L80)
 
-A mod that opens one thing on either modifier with either key -- Scatterer's
-window: its row and the combination crossed with the other row's modifier
-both count, the crossed one marking the row, and the mod's own rows are no
-conflict with each other (they open the same window).
+A mod that opens one thing on either modifier with either key, such as Scatterer's
+window.
+Its row and the combination crossed with the other row's modifier
+both count, the crossed one marking the row.
+The mod's own rows are no conflict with each other (they open the same window).
 
 ### method `ReDefinition.Window.Conflicts.Crossed(string,string)`
 
-[line 92](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L92)
+[line 93](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L93)
 
 The other row's modifier with this row's key. Where the other row holds no
 modifier its key is written as its modifier (ScattererBehaviour.ReachBinding),
@@ -160,47 +155,54 @@ so that key held is the modifier crossed with this one.
 
 ### method `ReDefinition.Window.Conflicts.Shares(string,int)`
 
-[line 104](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L104)
+[line 105](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L105)
 
 Counted again only when the rows' version has moved: every row asks in
 every frame, and the count reads every binding.
 
 ### method `ReDefinition.Window.Conflicts.Count(int)`
 
-[line 111](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L111)
+[line 112](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L112)
 
 Reads every binding's text and works out which rows share a combination, once per version.
 
 ### field `ReDefinition.Window.Conflicts.apartNow`
 
-[line 141](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L141)
+[line 142](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L142)
 
 Each binding's `apart` group at the last count.
 
 ### method `ReDefinition.Window.Conflicts.Sharing(IList<string>,IList<string>,IList<int>,IList<int>,IList<string>)`
 
-[line 144](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L144)
+[line 145](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L145)
 
 The same without crossed bindings kept apart.
 
 ### method `ReDefinition.Window.Conflicts.Sharing(IList<string>,IList<string>,IList<int>,IList<int>,IList<string>,IList<string>)`
 
-[line 154](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L154)
+[line 156](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L156)
 
 Which of the bindings given share a combination with another that counts
-in the same situation. shipped holds KSP's default of each of its own
-bindings, null for the others; two with the same `apart` are never
-compared (null: none are kept apart). Without the game, for the tests.
+in the same situation.
+shipped holds KSP's default of each of its own bindings, null for the others.
+Two with the same `apart` are never compared (null: none are kept apart).
+Without the game, for the tests.
 
 ### method `ReDefinition.Window.Conflicts.ShippedTogether(string,string)`
 
-[line 185](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L185)
+[line 187](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L187)
 
 A KSP binding that stands at what KSP ships.
 
 ### method `ReDefinition.Window.Conflicts.Safe(Func<string>)`
 
-[line 191](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L191)
+[line 193](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L193)
 
 The text the call reads; None where it throws.
+
+## class `ReDefinition.Window.Conflicts.Entry`
+
+[line 27](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/Conflicts.cs#L27)
+
+One binding registered by its row.
 

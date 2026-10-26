@@ -2,13 +2,13 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/CompatibilityLog.cs)
 
-### class `ReDefinition.Core.CompatibilityLog`
+## class `ReDefinition.Core.CompatibilityLog`
 
 [line 11](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/CompatibilityLog.cs#L11)
 
-Warnings from the classes that adjust other mods at run time: a few of
-each kind at most, so a failure repeated at every mode change cannot flood
-the log -- and counted per kind, so one kind failing cannot silence
+Warnings from the classes that adjust other mods at run time. A few of
+each kind at most are logged, so a failure repeated at every mode change cannot flood
+the log. They are counted per kind, so one kind failing cannot silence
 another.
 
 ### constant `ReDefinition.Core.CompatibilityLog.PerKind`

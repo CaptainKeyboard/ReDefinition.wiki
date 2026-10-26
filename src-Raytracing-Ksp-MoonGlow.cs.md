@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/MoonGlow.cs)
 
-### class `ReDefinition.Raytracing.MoonGlow`
+## class `ReDefinition.Raytracing.MoonGlow`
 
 [line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/MoonGlow.cs#L19)
 
@@ -129,14 +129,15 @@ The command buffer off the camera it is on, and the depth texture taken back whe
 
 ### method `ReDefinition.Raytracing.MoonGlow.LateUpdate`
 
-[line 90](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/MoonGlow.cs#L90)
+[line 91](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/MoonGlow.cs#L91)
 
-Every frame: the command buffer moved to the flight camera if it changed, then filled anew with a quad per moon
-of the system in or near the frame; empty in the map view, while held off or with the glow switched off.
+Every frame the command buffer moves to the flight camera if it changed, then is filled anew with a quad per
+moon of the system in or near the frame. It is empty in the map view, while held off or with the glow
+switched off.
 
 ### method `ReDefinition.Raytracing.MoonGlow.Blocker(CelestialBody,Vector3d)`
 
-[line 160](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/MoonGlow.cs#L160)
+[line 161](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/MoonGlow.cs#L161)
 
 A body's centre relative to the eye and its radius in w, for the shader's blockers.
 

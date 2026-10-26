@@ -2,23 +2,41 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader)
 
-### shader `Hidden/ReDefinition/MotionAudit`
+## shader `Hidden/ReDefinition/MotionAudit`
 
 [line 3](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L3)
 
 The active vessel's motion vectors checked and written pixel by pixel
 (VesselMotionVectors in the plugin). Built into redefinition.shaders by BundleBuilder.
 
+## struct `v2f`
+
+[line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L46)
+
+What the vertex function hands the fragment function.
+
+## struct `v2f(#2)`
+
+[line 116](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L116)
+
+What the vertex function hands the fragment function, as in pass 0.
+
+## struct `v2f(#3)`
+
+[line 172](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L172)
+
+What the vertex function hands the fragment function.
+
 ### pass `Pass 0`
 
 [line 15](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L15)
 
 Drawn per renderer of the vessel at the scene camera's BeforeImageEffects,
-after the capture: where the renderer is the surface the scene camera saw
+after the capture. Where the renderer is the surface the scene camera saw
 (its depth against the captured depth), the motion vector Unity writes for it
--- this frame's position through this frame's view-projection against the
-previous frame's through the previous one, as Hidden/Internal-MotionVectors
-does -- is compared with the captured one. Per part, into a buffer: pixels,
+is compared with the captured one. That vector is this frame's position through
+this frame's view-projection against the previous frame's through the previous
+one, as Hidden/Internal-MotionVectors does. Per part, into a buffer: pixels,
 pixels off by more than \_AuditBadPixels, the sum and the largest error in
 sixteenths of a pixel.
 
@@ -101,12 +119,6 @@ The renderer's local-to-world matrix in the previous frame.
 
 (with the comment of the run above)
 
-### struct `v2f`
-
-[line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L46)
-
-What the vertex function hands the fragment function.
-
 ### field `v2f::pos`
 
 [line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L48)
@@ -174,12 +186,6 @@ The same matrices, texel size and captured depth as pass 0.
 
 (with the comment of the run above)
 
-### struct `v2f(#2)`
-
-[line 116](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L116)
-
-What the vertex function hands the fragment function, as in pass 0.
-
 ### field `v2f::pos(#2)`
 
 [line 118](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L118)
@@ -215,12 +221,6 @@ The motion vector Unity would write, where the renderer is the visible surface.
 [line 169](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L169)
 
 As in pass 0: the scene camera's jittered view-projection for a render texture.
-
-### struct `v2f(#3)`
-
-[line 172](https://github.com/CaptainKeyboard/ReDefinition/blob/main/unity/Assets/ReDefinition/Shaders/ReDefinitionMotionAudit.shader#L172)
-
-What the vertex function hands the fragment function.
 
 ### field `v2f::pos(#3)`
 

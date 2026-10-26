@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspUiState.cs)
 
-### class `ReDefinition.Window.KspUiState`
+## class `ReDefinition.Window.KspUiState`
 
 [line 20](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspUiState.cs#L20)
 

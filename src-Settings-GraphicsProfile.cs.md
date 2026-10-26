@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/GraphicsProfile.cs)
 
-### class `ReDefinition.Settings.GraphicsProfile`
+## class `ReDefinition.Settings.GraphicsProfile`
 
 [line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/GraphicsProfile.cs#L21)
 

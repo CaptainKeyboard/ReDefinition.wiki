@@ -2,13 +2,13 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/ParallaxScatterFields.cs)
 
-### class `ReDefinition.Scenery.ParallaxScatterFields`
+## class `ReDefinition.Scenery.ParallaxScatterFields`
 
 [line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/ParallaxScatterFields.cs#L21)
 
 Parallax Continued's scatters as ReDefinition reads them, for the space centre's
-grass (KscGrass) and the rays (Raytracing.RtKspMods.ParallaxScatter):
-ScatterManager.Instance.activeScatterRenderers, and each ScatterRenderer's
+grass (KscGrass) and the rays (Raytracing.RtKspMods.ParallaxScatter).
+It reads ScatterManager.Instance.activeScatterRenderers, and each ScatterRenderer's
 planetName, scatter (its scatterName, distributionParams.range and
 useCraftPosition), meshLOD0-2, instancedMaterialLOD0-2 and outputLOD0-2 (Parallax
 Continued 1.0.0, Scatter
@@ -36,9 +36,9 @@ The binding of the instance fields read.
 
 [line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/ParallaxScatterFields.cs#L34)
 
-Whether Look ran, and the compiled getters it built: ScatterManager.Instance, the active renderers, each
-renderer's fields, its scatter's, and per level of detail the mesh, material and output buffer. strideWarned:
-whether the warning of an output buffer with another clump size was logged.
+Whether Look ran, and the compiled getters it built. They read ScatterManager.Instance, the active renderers,
+each renderer's fields, its scatter's, and per level of detail the mesh, material and output buffer.
+The flag strideWarned says whether the warning of an output buffer with another clump size was logged.
 
 ### field `ReDefinition.Scenery.ParallaxScatterFields.manager`
 

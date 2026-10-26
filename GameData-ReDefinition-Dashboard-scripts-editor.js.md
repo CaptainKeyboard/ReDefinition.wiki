@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js)
 
-### script `GameData/ReDefinition/Dashboard/scripts/editor.js`
+## script `GameData/ReDefinition/Dashboard/scripts/editor.js`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L1)
 
@@ -114,79 +114,80 @@ The fuel plan: each step with what it needs and leaves, its stages with Use and 
 
 ### function `thrustHtml`
 
-[line 182](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L182)
+[line 183](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L183)
 
-The thrust part: each step that burns, with what it needs and has; its stages, burns, notes.
+The thrust part: each step that burns, with what it needs and has and how fast it turns; its stages,
+RCS, burns, notes and body.
 
 ### function `row`
 
-[line 186](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L186)
+[line 187](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L187)
 
 A table row of rich-text cells.
 
 ### function `openPicker`
 
-[line 199](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L199)
+[line 200](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L200)
 
 The list a planner button folds out, asked of the mod and shown over the page; a tap picks.
 
 ### function `closePicker`
 
-[line 207](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L207)
+[line 208](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L208)
 
 Hides the folded-out list and forgets what it was for.
 
 ### function `renderPicker`
 
-[line 209](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L209)
+[line 210](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L210)
 
 Fills the folded-out list once the mod's answer to this very request arrives; older answers are ignored.
 
 ### function `showTab`
 
-[line 221](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L221)
+[line 222](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L222)
 
 Shows the Engineer or the planner tab, remembers it, and has widget.js subscribe that tab's keys.
 
 ### function `render`
 
-[line 231](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L231)
+[line 232](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L232)
 
 Draws the page from the frame's data: each tab only when its data is new. connected is false in the demo.
 
 ### function `build`
 
-[line 243](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L243)
+[line 244](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L244)
 
 Wires the tabs, the planner's buttons, folds and altitude fields, and the list, once when the page is set up.
 
 ### function `c`
 
-[line 286](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L286)
+[line 287](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L287)
 
 Text in a rich-text colour, as the mod's rows write it.
 
 ### function `demo`
 
-[line 288](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L288)
+[line 289](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L289)
 
 The made-up frame for the demo, built once: the Kerbal X with a Mun plan.
 
 ### function `step`
 
-[line 291](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L291)
+[line 292](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L292)
 
 A demo route step, the fields not given left empty.
 
 ### function `fuelStage`
 
-[line 293](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L293)
+[line 294](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L294)
 
 A demo stage of the fuel plan, in its colour, usable and droppable.
 
 ### function `demoRun`
 
-[line 353](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L353)
+[line 354](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/scripts/editor.js#L354)
 
 Without the game, a picked list shows the bodies.
 

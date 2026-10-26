@@ -2,12 +2,12 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtLighting.cs)
 
-### class `ReDefinition.Raytracing.RtLighting`
+## class `ReDefinition.Raytracing.RtLighting`
 
 [line 12](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/RtLighting.cs#L12)
 
 ReDefinition's two lighting shaders in Unity's place while raytracing is on
-(docs/development/raytracing.md, "Where the raytraced light enters Unity's
+(docs/development/flow-raytracing.md, "Where the raytraced light enters Unity's
 lighting"): the screen-space shadows, and, where Deferred has set its own,
 the deferred reflections. What was set before is kept and set again when
 raytracing goes, or when another shader takes the place meanwhile.

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/ToolbarButton.cs)
 
-### class `ReDefinition.Window.ToolbarButton`
+## class `ReDefinition.Window.ToolbarButton`
 
 [line 22](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/ToolbarButton.cs#L22)
 
@@ -101,9 +101,9 @@ is taken out of the list and put in at the front, and its object is made
 the first child of the row. No other button is read, moved or removed,
 and a failure leaves the toolbar as it was.
 
-KSP adds a mod's button in the order the mods ask for it, which is their
-load order. Mods that add theirs later end up behind this one; one that
-moves its own the same way wins the front until the next pass here.
+KSP adds the buttons in the order the mods ask for them, their load order.
+Mods that add theirs later end up behind this one.
+One that moves its own the same way wins the front until the next pass here.
 
 ### method `ReDefinition.Window.ToolbarButton.SetTooltip(ApplicationLauncherButton,string)`
 

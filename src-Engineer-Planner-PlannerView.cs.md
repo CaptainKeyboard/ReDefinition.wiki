@@ -2,110 +2,110 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs)
 
-### class `ReDefinition.Engineer.PlannerView`
+## class `ReDefinition.Engineer.PlannerView`
 
-[line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L13)
+[line 14](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L14)
 
-The planner (docs/player/planner.md): a route from destination to
-destination, A -&gt; B -&gt; C, the steps between them with who flies each
-(RouteSteps), what each step costs, and which of the vessel's stages pays for
+The planner (docs/player/planner.md) holds a route from destination to
+destination, A -&gt; B -&gt; C. It holds the steps between them with who flies each
+(RouteSteps), and what each step costs. It holds which of the vessel's stages pays for
 it, as KSP fires them or as the player saves or drops them on a step. This
-part holds the plan and works it out; the vessel's sections are in
+part holds the plan and works it out. The vessel's sections are in
 PlannerView.Sections.cs, the rows in PlannerView.Rows.cs.
 
 ### constant `ReDefinition.Engineer.PlannerView.SaveDelay`
 
-[line 17](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L17)
+[line 18](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L18)
 
 Seconds after the last change the plan is saved, so that a run of clicks writes the file once; and the step the
 altitude buttons take, in metres.
 
 ### constant `ReDefinition.Engineer.PlannerView.AltitudeStep`
 
-[line 18](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L18)
+[line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L19)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.owner`
 
-[line 21](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L21)
+[line 22](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L22)
 
 The planner add-on, whose readout of the vessel the plan is worked out from.
 
 ### field `ReDefinition.Engineer.PlannerView.width`
 
-[line 23](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L23)
+[line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L24)
 
 The rows' width, and the parts' boxes around them, a margin wider on each side.
 
 ### field `ReDefinition.Engineer.PlannerView.outer`
 
-[line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L24)
+[line 25](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L25)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.after`
 
-[line 25](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L25)
+[line 26](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L26)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.bodies`
 
-[line 28](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L28)
+[line 29](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L29)
 
 The system's bodies, read once; the vessel's plan; and the vessel's name the plan is kept under.
 
 ### field `ReDefinition.Engineer.PlannerView.state`
 
-[line 29](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L29)
+[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L30)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.vessel`
 
-[line 30](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L30)
+[line 31](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L31)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.reload`
 
-[line 33](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L33)
+[line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L34)
 
 KSP loaded a vessel or started a new one: its own plan comes, not the
 one on screen; a new one without the sections taken away from the last.
 
 ### field `ReDefinition.Engineer.PlannerView.fresh`
 
-[line 34](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L34)
+[line 35](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L35)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.dirty`
 
-[line 40](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L40)
+[line 41](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L41)
 
-The plan worked out again only where something it rests on changed: the
-route or a setting in the planner (Changed), the vessel's plan loaded,
-or the vessel as read anew (EditorEngineer.Readout, read only where KSP
-changed it), told by the readout no longer being the one last worked
+Whether the plan is worked out again. That happens only where something it rests on changed:
+the route or a setting in the planner (Changed), the vessel's plan loaded,
+or the vessel as read anew. A new readout (EditorEngineer.Readout, read only where KSP
+changed it) tells that, by no longer being the one last worked
 out from.
 
 ### field `ReDefinition.Engineer.PlannerView.evaluated`
-
-[line 41](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L41)
-
-(with the comment of the run above)
-
-### field `ReDefinition.Engineer.PlannerView.saveAt`
 
 [line 42](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L42)
 
 (with the comment of the run above)
 
+### field `ReDefinition.Engineer.PlannerView.saveAt`
+
+[line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L43)
+
+(with the comment of the run above)
+
 ### field `ReDefinition.Engineer.PlannerView.steps`
 
-[line 47](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L47)
+[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L48)
 
 What the plan comes to, worked out where it changed (dirty): the steps, and
 for each leg (the way from one destination to the next) and role the step
@@ -113,141 +113,141 @@ there, -1 where there is none.
 
 ### field `ReDefinition.Engineer.PlannerView.slots`
 
-[line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L48)
+[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L49)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.warnings`
 
-[line 49](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L49)
+[line 50](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L50)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.budget`
 
-[line 50](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L50)
+[line 51](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L51)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.stages`
 
-[line 52](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L52)
+[line 53](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L53)
 
 The stages with delta-v, in firing order, and all of them.
 
 ### field `ReDefinition.Engineer.PlannerView.allStages`
 
-[line 53](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L53)
+[line 54](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L54)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.highlight`
 
-[line 54](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L54)
+[line 55](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L55)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.planned`
 
-[line 56](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L56)
+[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L57)
 
 The stages AirLaunch.Plan gave for this readout and launch.
 
 ### field `ReDefinition.Engineer.PlannerView.plannedLaunch`
 
-[line 57](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L57)
+[line 58](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L58)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.plannedLaunchId`
 
-[line 58](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L58)
+[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L59)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.plannedStages`
 
-[line 59](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L59)
+[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L60)
 
 (with the comment of the run above)
 
 ### field `ReDefinition.Engineer.PlannerView.plannedAir`
 
-[line 60](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L60)
+[line 61](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L61)
 
 (with the comment of the run above)
 
 ### constructor `ReDefinition.Engineer.PlannerView.PlannerView(EditorEngineer,float)`
 
-[line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L63)
+[line 64](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L64)
 
 `width`: the room the panel gives the rows' boxes.
 
 ### method `ReDefinition.Engineer.PlannerView.Finish`
 
-[line 73](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L73)
+[line 74](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L74)
 
 Once the rows are created: symbols on the buttons, the bars' images.
 
 ### method `ReDefinition.Engineer.PlannerView.Dispose`
 
-[line 79](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L79)
+[line 80](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L80)
 
 The planner goes with the editor: the plan saved where it waits for it, KSP's events let go.
 
 ### method `ReDefinition.Engineer.PlannerView.OnEditorLoad(ShipConstruct,KSP.UI.Screens.CraftBrowserDialog.LoadType)`
 
-[line 87](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L87)
+[line 88](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L88)
 
 A craft merged into the vessel keeps the plan.
 
 ### method `ReDefinition.Engineer.PlannerView.OnEditorRestart`
 
-[line 93](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L93)
+[line 94](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L94)
 
 KSP started a new vessel: its plan is loaded, and the planner adds the sections it finds by itself again.
 
 ### method `ReDefinition.Engineer.PlannerView.Tick`
 
-[line 103](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L103)
+[line 104](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L104)
 
 Every frame the planner is open, or the dashboard asks for it: loads the vessel's plan where the vessel is another,
 saves it once SaveDelay has passed, and works it out again where something it rests on changed.
 
 ### constant `ReDefinition.Engineer.PlannerView.TypingLock`
 
-[line 152](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L152)
+[line 153](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L153)
 
 The editor's keys held while an altitude is typed, by this name; and whether they are held now.
 
 ### field `ReDefinition.Engineer.PlannerView.typingLocked`
 
-[line 153](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L153)
+[line 154](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L154)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Engineer.PlannerView.Keep(GameObject)`
 
-[line 157](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L157)
+[line 158](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L158)
 
 Every frame while the planner is open. While an altitude is typed, the
 editor's keys are held, so that the digits do not reach its shortcuts.
 
 ### field `ReDefinition.Engineer.PlannerView.inputs`
 
-[line 177](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L177)
+[line 178](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L178)
 
 The altitude fields' inputs, looked up once they exist.
 
 ### method `ReDefinition.Engineer.PlannerView.Typing`
 
-[line 180](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L180)
+[line 181](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L181)
 
 Whether one of the altitude fields has the keyboard.
 
 ### method `ReDefinition.Engineer.PlannerView.Flush`
 
-[line 200](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L200)
+[line 201](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L201)
 
 The planner closes: the lists go, then the marks, since a list closing
 takes its entry's marks away through the highlight.
@@ -256,23 +256,16 @@ takes its entry's marks away through the highlight.
 
 [line 215](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L215)
 
-The rows' texts, which KSP's labels ask for in every frame they show
-(DialogGUILabel.Update): worked out again only where something they show may
-have changed -- the plan worked out anew, a change of the route or a setting,
-or the player's click or key in the editor, which opens and folds rows --,
-and the string kept until then.
+A counter that rises when something the rows show may have changed. The rows' texts, which
+KSP's labels ask for in every frame they show (DialogGUILabel.Update), are worked out again
+only then, and the string is kept until then. A change is the plan worked out anew, a change
+of the route or a setting, or the player's click or key in the editor, which opens and folds rows.
 
 ### field `ReDefinition.Engineer.PlannerView.inputLastTick`
 
 [line 216](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L216)
 
 (with the comment of the run above)
-
-### class `ReDefinition.Engineer.PlannerView.CachedText`
-
-[line 219](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L219)
-
-One row's text and the text version it was made for.
 
 ### field `ReDefinition.Engineer.PlannerView.CachedText.Version`
 
@@ -659,4 +652,10 @@ What the route's steps need, with the margin, in m/s.
 [line 836](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L836)
 
 What all stages with delta-v have in vacuum, in m/s.
+
+## class `ReDefinition.Engineer.PlannerView.CachedText`
+
+[line 219](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/PlannerView.cs#L219)
+
+One row's text and the text version it was made for.
 

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py)
 
-### module `tools/tests/test_benchmark_matrix.py`
+## module `tools/tests/test_benchmark_matrix.py`
 
 [line 1](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L1)
 
@@ -11,26 +11,7 @@ probe start writes (tools/tests/fixtures).
 
     python -m unittest
 
-### function `fixture`
-
-[line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L19)
-
-The text of a log excerpt in tools/tests/fixtures.
-
-### function `scenario`
-
-[line 25](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L25)
-
-A scenario of the AMD DLL at raytracing Off as \_start makes one, with the frame generation and latency model given.
-
-### function `fixture_start`
-
-[line 33](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L33)
-
-The start the fixture logs were written by: frame generation off without a latency model, then FSR's with Reflex
-and the brake.
-
-### class `ConfigLineTest`
+## class `ConfigLineTest`
 
 [line 43](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L43)
 
@@ -48,7 +29,7 @@ A value with a space in it (the pacing's spin) stays whole, and the keys after i
 
 The note in brackets after a reloaded configuration's keys is left out of the values.
 
-### class `ProxyLogTest`
+## class `ProxyLogTest`
 
 [line 58](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L58)
 
@@ -84,7 +65,7 @@ The latency lines' lowering, NVIDIA's latency reports and the brake's waits are 
 
 The fixture's lines say that FSR's frame generation was set up.
 
-### class `RtBuildTest`
+## class `RtBuildTest`
 
 [line 91](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L91)
 
@@ -103,7 +84,7 @@ times; no build gives None.
 
 The default matrix sets every BLAS, TLAS and Mega Geometry key at load, so that no run takes the install's.
 
-### class `KspLogTest`
+## class `KspLogTest`
 
 [line 120](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L120)
 
@@ -115,7 +96,7 @@ The fixture's KSP.log as parse\_ksp\_log reads it.
 
 The GPU, the upscaler that ran with its mode and render size, the probe's key sets and its shots by index.
 
-### class `PhaseTest`
+## class `PhaseTest`
 
 [line 133](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L133)
 
@@ -165,7 +146,7 @@ A phase the probe never set is left out, and the start's problems say how many s
 
 Consecutive phases of one key merge into one window, their repeats counted and their warnings joined.
 
-### class `ClockTest`
+## class `ClockTest`
 
 [line 225](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L225)
 
@@ -183,7 +164,7 @@ A line after midnight lies one second after the one before it, not a day before.
 
 ModuleManager's line of an earlier start in KSP.log leaves the clock of the mod's lines alone.
 
-### class `MatrixTest`
+## class `MatrixTest`
 
 [line 243](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L243)
 
@@ -282,7 +263,7 @@ DLSS-G's rows have keys of their own: no scenario key appears in two places of t
 
 The default run on NVIDIA with every resource is estimated at 25 to 35 minutes.
 
-### class `FileEditTest`
+## class `FileEditTest`
 
 [line 458](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L458)
 
@@ -307,7 +288,7 @@ A key of settings.cfg is replaced where it is, a missing one added before the cl
 
 Windows' driver version 32.0.15.9716 is NVIDIA's 597.16; no version gives None.
 
-### class `InstallTest`
+## class `InstallTest`
 
 [line 480](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L480)
 
@@ -387,7 +368,7 @@ set\_package\_ini\_value replaces a key, adds one to its section or a missing se
 
 The package is copied without the folders it does not use (sr), with the ceiling set, and removed again.
 
-### class `FakeWindows`
+## class `FakeWindows`
 
 [line 630](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L630)
 
@@ -447,7 +428,7 @@ The request with the input queue shared, noted as "attached".
 
 The Alt press, noted as "alt".
 
-### class `StagesLineTest`
+## class `StagesLineTest`
 
 [line 679](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L679)
 
@@ -459,7 +440,7 @@ The latency stages line, as the proxy's source writes it, read by parse\_proxy\_
 
 The five labels are the proxy's (LowLatency.cpp, names[]): both change together.
 
-### class `ForegroundTest`
+## class `ForegroundTest`
 
 [line 698](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L698)
 
@@ -514,7 +495,7 @@ The command line's help says not to use the machine while a run is going.
 
 \_unfocused\_at follows the proxy's last DLSS-G line on the window's focus before the time given.
 
-### class `DocTest`
+## class `DocTest`
 
 [line 781](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L781)
 
@@ -551,13 +532,7 @@ The line's settling seconds are the phases' own, those of starts that differ joi
 
 A matrix file outside the repository is named by its file name, one inside by its path relative to it.
 
-### function `read_source`
-
-[line 850](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L850)
-
-The text of a file of the repository, by its path's parts.
-
-### class `GroupTest`
+## class `GroupTest`
 
 [line 856](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L856)
 
@@ -592,7 +567,7 @@ Every group expands to starts of its own with unique ids and rows, and one key s
 [line 896](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L896)
 
 A group without the radiance cache, the micromaps or the cut-out tests still sets their keys to 0 in every
-        phase: left out, the install's ini would decide, and a player with rtOpacityMicromaps=1 in it would
+        phase. Left out, the install's ini would decide, and a player with rtOpacityMicromaps=1 in it would
         measure every group with micromaps.
 
 ### function `GroupTest.test_a_key_no_group_has_is_refused`
@@ -713,7 +688,7 @@ The run command's help and the module's text both name --group.
 
 The default run on NVIDIA with every resource stays under an hour.
 
-### class `StepCheckTest`
+## class `StepCheckTest`
 
 [line 1196](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L1196)
 
@@ -741,8 +716,8 @@ More frames than the step asked for is not delivered either; the tolerance's edg
 
 [line 1237](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L1237)
 
-The first pass of a rendering's first phase has the frame generation coming up (1.7 shown per rendered frame);
-        the phase is both passes, 1.85, and its step check, its notes and the frame generation that ran are of that.
+The first pass of a rendering's first phase has the frame generation coming up (1.7 shown per rendered frame).
+        The phase is both passes, 1.85, and its step check, its notes and the frame generation that ran are of that.
 
 ### function `StepCheckTest.test_the_multiplier_lines_of_the_phase_are_kept`
 
@@ -750,7 +725,7 @@ The first pass of a rendering's first phase has the frame generation coming up (
 
 The proxy's and the mod's multiplier lines are read, and a phase keeps its frame generation lines.
 
-### class `OptionsRecordTest`
+## class `OptionsRecordTest`
 
 [line 1288](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L1288)
 
@@ -787,7 +762,7 @@ parse\_ini\_sections reads the values by section, comments left out and the spac
 
 build\_record of a raw folder gives each start and phase its group, scene, package ini, proxy ini and settings.
 
-### class `GroupDocTest`
+## class `GroupDocTest`
 
 [line 1370](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L1370)
 
@@ -818,7 +793,7 @@ A group that shows rt\_builds gets the build columns, the times to two digits.
 
 A row of another scene compares with the baseline in that scene.
 
-### class `PageClaimsTest`
+## class `PageClaimsTest`
 
 [line 1424](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L1424)
 
@@ -841,4 +816,29 @@ The page's table of groups has the starts, phases and minutes the plan computes,
 [line 1444](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L1444)
 
 The page's numbers for the default run, with every file and with none, are the plan's.
+
+### function `fixture`
+
+[line 19](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L19)
+
+The text of a log excerpt in tools/tests/fixtures.
+
+### function `scenario`
+
+[line 25](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L25)
+
+A scenario of the AMD DLL at raytracing Off as \_start makes one, with the frame generation and latency model given.
+
+### function `fixture_start`
+
+[line 33](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L33)
+
+The start the fixture logs were written by: frame generation off without a latency model, then FSR's with Reflex
+and the brake.
+
+### function `read_source`
+
+[line 850](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/tests/test_benchmark_matrix.py#L850)
+
+The text of a file of the repository, by its path's parts.
 

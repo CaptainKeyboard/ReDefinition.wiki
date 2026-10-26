@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ReadoutMathTests.cs)
 
-### class `ReDefinition.Tests.ReadoutMathTests`
+## class `ReDefinition.Tests.ReadoutMathTests`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ReadoutMathTests.cs#L9)
 
@@ -40,9 +40,9 @@ thrust weaker than gravity there is no burn height.
 [line 64](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ReadoutMathTests.cs#L64)
 
 On the Mun, 5000 m up at 50 m/s down, 5 m/s^2 of thrust against 1.63 of
-gravity. Coasting, the vessel gains speed; the burn lights where
-5000 - 50 t - 0.815 t^2 = (50 + 1.63 t)^2 / 6.74, after 38.4 s at
-(2500 + 2 \* 1.63 \* 5000) / 10 = 1880 m and 112.6 m/s -- not after the
+gravity. Coasting, the vessel gains speed. The burn lights where
+5000 - 50 t - 0.815 t^2 = (50 + 1.63 t)^2 / 6.74. That is after 38.4 s at
+(2500 + 2 \* 1.63 \* 5000) / 10 = 1880 m and 112.6 m/s, not after the
 (5000 - 371) / 50 = 92.6 s the speed now would take.
 
 ### method `ReDefinition.Tests.ReadoutMathTests.Writing`
@@ -52,7 +52,7 @@ gravity. Coasting, the vessel gains speed; the burn lights where
 How the readouts write distances, speeds, angles, countdowns and durations: units chosen by size, a
 speed that rounds to nothing without a minus sign, T - before an event and T + after it.
 
-### class `ReDefinition.Tests.ReadoutCatalogTests`
+## class `ReDefinition.Tests.ReadoutCatalogTests`
 
 [line 107](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ReadoutMathTests.cs#L107)
 

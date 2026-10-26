@@ -2,12 +2,12 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs)
 
-### class `ReDefinition.Raytracing.RtKspMods`
+## class `ReDefinition.Raytracing.RtKspMods`
 
 [line 12](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L12)
 
 The installed mods raytracing reaches into, each only where it is there
-(docs/development/raytracing.md, "Installed mods").
+(docs/development/flow-raytracing.md, "Installed mods").
 
 ### field `ReDefinition.Raytracing.RtKspMods.looked`
 
@@ -274,10 +274,10 @@ active vessel's position, without one the camera's.
 
 [line 296](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L296)
 
-How far Parallax draws its grass, in metres: the longest range of the active scatters named
-grass that it culls about the camera, and in `aboutVessel` of those it culls about the active
-vessel (Scenery.ParallaxScatterFields.AboutVessel: Kerbin's main grass, 320 m of the vessel in
-Parallax\_StockScatterTextures, its tall grass 400 m of the camera); 0 where none is (or another
+How far Parallax draws its grass, in metres. The result is the longest range of the active scatters named
+grass that it culls about the camera. `aboutVessel` is the longest range of those it culls about the active
+vessel (Scenery.ParallaxScatterFields.AboutVessel). Kerbin's main grass is 320 m of the vessel in
+Parallax\_StockScatterTextures, its tall grass 400 m of the camera. Each is 0 where none is (or another
 version of Parallax). Asked once a second.
 
 ### method `ReDefinition.Raytracing.RtKspMods.ParallaxScatterMaterials(List<Material>)`
@@ -291,11 +291,11 @@ three levels of detail.
 
 [line 359](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L359)
 
-PlanetShine's light off while the raytraced diffuse light brings the planet's
-and the moons': the planet's from the reflection probe, which sees it
+PlanetShine's light is off while the raytraced diffuse light brings the planet's
+and the moons'. The planet's comes from the reflection probe, which sees it
 (FlightReflectionProbe's culling mask has Scaled Scenery), or as a light where
-there is none, the moons' as lights (RtReflectors); back as it was afterwards. Where the player switches it
-on meanwhile, in PlanetShine's own window, that is the player's choice: it stays.
+there is none. The moons' come as lights (RtReflectors). It goes back as it was afterwards. Where the player
+switches it on meanwhile, in PlanetShine's own window, that is the player's choice, and it stays.
 
 ### field `ReDefinition.Raytracing.RtKspMods.planetShineBefore`
 
@@ -318,28 +318,26 @@ raytracing runs and with false on Detach.
 
 ### field `ReDefinition.Raytracing.RtKspMods.reflectionsHeld`
 
-[line 415](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L415)
+[line 413](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L413)
 
 Deferred's screen-space reflections off on the scene camera while the raytraced
 reflections take the specular light, and back as they were afterwards. With
 them on, Deferred's reflection pass leaves the probe's specular out
-(useSSROnCurrentCamera, Internal-DeferredReflections.shader) and their own pass
+(useSSROnCurrentCamera, Internal-DeferredReflections.shader). Their own pass
 adds the traced or the probe's in its place (ScreenSpaceReflections.shader,
-pass 0, Blend One One); ReDefinition's reflection pass writes the raytraced
-specular regardless, which then counted twice. Switched in Update, outside any
-camera's render: the component adds its command buffers in OnPreRender and
-takes those same ones off in OnPostRender, which sets useSSROnCurrentCamera
-back to 0. Where the player or another mod switches it on meanwhile, it stays.
+pass 0, Blend One One). ReDefinition's reflection pass writes the raytraced
+specular regardless, which then counted twice. Where the player or another mod
+switches it on meanwhile, it stays.
 
 ### field `ReDefinition.Raytracing.RtKspMods.reflectionsLeft`
 
-[line 416](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L416)
+[line 414](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L414)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Raytracing.RtKspMods.OceanNeedsDeferredReflections`
 
-[line 422](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L422)
+[line 420](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L420)
 
 Whether Scatterer's ocean is there and its code is not the one the raytraced
 reflections were checked against (ForeignAssumptions.ScattererOceanReflections):
@@ -348,13 +346,13 @@ result whether they run or not.
 
 ### method `ReDefinition.Raytracing.RtKspMods.StockOcean`
 
-[line 428](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L428)
+[line 426](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L426)
 
 Whether the scene's body has a sea and it is KSP's own: no Scatterer ocean draws it.
 
 ### field `ReDefinition.Raytracing.RtKspMods.oceanNodes`
 
-[line 438](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L438)
+[line 436](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L436)
 
 Whether Scatterer draws an ocean on the body: one of its ocean nodes belongs to it,
 looked for at most once a second. A planet pack's sea without Scatterer's ocean
@@ -363,19 +361,19 @@ fields are not found, Scatterer's presence decides.
 
 ### field `ReDefinition.Raytracing.RtKspMods.oceanSearchedAt`
 
-[line 439](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L439)
+[line 437](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L437)
 
 (with the comment of the run above)
 
 ### method `ReDefinition.Raytracing.RtKspMods.ScattererOcean(CelestialBody)`
 
-[line 442](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L442)
+[line 440](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L440)
 
 Whether Scatterer draws an ocean on `body`, as described above; true where its fields are not found.
 
 ### method `ReDefinition.Raytracing.RtKspMods.OceanReadsHeldReflections`
 
-[line 489](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L489)
+[line 487](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L487)
 
 Whether Scatterer's ocean is drawn and reads Deferred's screen-space reflections
 while they are held for the raytraced ones: then it takes the raytraced
@@ -388,5 +386,7 @@ they run or not (measured: useOceanSSR 1 with them off, KSP.log).
 [line 506](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspMods.cs#L506)
 
 Holds (true) or gives back (false) the reflections as described above; called every frame from RtKsp.Update
-and with false on Detach.
+and with false on Detach. It switches them in Update, outside any camera's render: the component adds its
+command buffers in OnPreRender and takes those same ones off in OnPostRender, which sets
+useSSROnCurrentCamera back to 0.
 

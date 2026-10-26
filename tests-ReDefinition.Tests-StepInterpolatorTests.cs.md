@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StepInterpolatorTests.cs)
 
-### class `ReDefinition.Tests.StepInterpolatorTests`
+## class `ReDefinition.Tests.StepInterpolatorTests`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StepInterpolatorTests.cs#L10)
 
@@ -46,9 +46,9 @@ it: a floating origin shift must not make the vessel jump.
 
 [line 78](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StepInterpolatorTests.cs#L78)
 
-A stage dropped between two frames: on the vessel's steps it is drawn where the
-vessel is, a fresh history would draw it ahead by the part of a step not yet
-drawn, half the step's 2 m here.
+A stage dropped between two frames goes on from the vessel's steps. There it is drawn
+where the vessel is, while a fresh history would draw it ahead by the part of a step
+not yet drawn, half the step's 2 m here.
 
 ### method `ReDefinition.Tests.StepInterpolatorTests.TwoStepsInOneFrameAreSpreadOverTheFrame`
 

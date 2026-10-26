@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs)
 
-### class `ReDefinition.Engineer.StageRow`
+## class `ReDefinition.Engineer.StageRow`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L9)
 
@@ -92,7 +92,7 @@ The electric charge its engines burn at full thrust, in units per second
 
 A copy to change, its thrust at the surfaces its own.
 
-### class `ReDefinition.Engineer.StageTable`
+## class `ReDefinition.Engineer.StageTable`
 
 [line 48](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L48)
 
@@ -108,17 +108,18 @@ propellant it burns: Tsiolkovsky, with standard gravity as KSP uses it.
 
 ### method `ReDefinition.Engineer.StageTable.UsablePropellant(IDictionary<string,double>,IDictionary<string,double>)`
 
-[line 63](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L63)
+[line 64](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L64)
 
-The propellant thrusters can burn from what is held, in tonnes: they draw
+The propellant thrusters can burn from what is held, in tonnes. They draw
 their propellants in the mix they burn them in (`mix`, per resource its
-share of the flow by mass, in any unit), so the resource that runs out
-first ends it and the rest of the others stays. `held`: per resource, in
-tonnes.
+share of the flow by mass, in any unit). The resource that runs out
+first ends it, and the rest of the others stays. A Vernor's liquid fuel and
+oxidizer come from the tanks it reaches, as far as they go together.
+`held`: per resource, in tonnes.
 
 ### method `ReDefinition.Engineer.StageTable.UsablePropellant(IDictionary<string,Dictionary<string,double>>,IDictionary<string,double>)`
 
-[line 82](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L82)
+[line 83](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L83)
 
 Thrusters of several mixes (monopropellant blocks and Vernors) each burn their
 own: the sum of what each mix can burn of what is held, each resource
@@ -126,7 +127,7 @@ counted once, for the mix that burns the most of it.
 
 ### constant `ReDefinition.Engineer.StageTable.StandardGravity`
 
-[line 103](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L103)
+[line 104](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/StageTable.cs#L104)
 
 PhysicsGlobals.GravitationalAcceleration, KSP's g0.
 

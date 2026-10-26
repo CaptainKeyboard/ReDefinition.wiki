@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/BurnCheck.cs)
 
-### class `ReDefinition.Engineer.BurnStage`
+## class `ReDefinition.Engineer.BurnStage`
 
 [line 8](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/BurnCheck.cs#L8)
 
@@ -45,7 +45,7 @@ The stage's number; its delta-v for this part, in m/s; its masses as it starts a
 
 The time the stage burns for its part.
 
-### class `ReDefinition.Engineer.Burn`
+## class `ReDefinition.Engineer.Burn`
 
 [line 26](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/BurnCheck.cs#L26)
 
@@ -87,19 +87,19 @@ The share of the orbit the vessel goes round while it burns.
 
 [line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/BurnCheck.cs#L46)
 
-Of the burn's delta-v, what goes astray: burnt in one direction across the
-arc of the orbit it spans, centred on the point it is meant for, only the
-average of the cosine over that arc pushes where the burn should,
-sin(a/2) / (a/2) for the arc a.
+The share of the burn's delta-v that goes astray, 1 - sin(a/2) / (a/2) for the arc a.
+A burn in one direction across the arc of the orbit it spans, centred on the point it
+is meant for, pushes where it should only by the average of the cosine over that arc.
+That average is sin(a/2) / (a/2).
 
-### class `ReDefinition.Engineer.BurnCheck`
+## class `ReDefinition.Engineer.BurnCheck`
 
 [line 62](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/Planner/BurnCheck.cs#L62)
 
 How long a step's burns in orbit take with the stages that fly them
-(docs/development/planner.md). The stages burn in their order, each at its
-thrust in vacuum and its exhaust speed, the delta-v it gives over the log of
-its start and end mass; the burns take the step's delta-v in their order, the
+(src/Engineer/README.md). The stages burn in their order, each at its
+thrust in vacuum and its exhaust speed. A stage gives the delta-v over the log of
+its start and end mass. The burns take the step's delta-v in their order, the
 margin left over. Free of Unity, tested.
 
 ### constant `ReDefinition.Engineer.BurnCheck.WarnLoss`

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/ToolbarHides.cs)
 
-### class `ReDefinition.Window.ToolbarHides`
+## class `ReDefinition.Window.ToolbarHides`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/ToolbarHides.cs#L13)
 

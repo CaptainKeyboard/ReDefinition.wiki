@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs)
 
-### class `ReDefinition.Tests.StockCraft`
+## class `ReDefinition.Tests.StockCraft`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs#L13)
 
@@ -33,7 +33,7 @@ The craft's name, its stage rows as KSP counts them, and its parts' facts for th
 
 As the planner's own simulation takes them (StageSim).
 
-### class `ReDefinition.Tests.StockCrafts`
+## class `ReDefinition.Tests.StockCrafts`
 
 [line 24](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs#L24)
 
@@ -87,14 +87,14 @@ The parts with their children, as the game's part tree has them.
 
 The stock craft of that name.
 
-### class `ReDefinition.Tests.StockCraftTests`
+## class `ReDefinition.Tests.StockCraftTests`
 
 [line 111](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs#L111)
 
 The stock crafts flown through the planner's model as the planner does in the
-editor (PlannerView.Evaluate): the stages lit on the pad together, the sections
-it finds by itself, the route, the stage budget with a 10 % margin, and the
-lift-off TWR; against what each craft's description promises.
+editor (PlannerView.Evaluate). The tests check the stages lit on the pad together, the
+sections it finds by itself, the route, the stage budget with a 10 % margin, and the
+lift-off TWR against what each craft's description promises.
 
 ### property `ReDefinition.Tests.StockCraftTests.TestContext`
 
@@ -107,12 +107,6 @@ MSTest's context, through which the flights' reports go to the test's output.
 [line 118](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs#L118)
 
 The bodies' indices in PlannerTests.Stock().
-
-### class `ReDefinition.Tests.StockCraftTests.Flight`
-
-[line 121](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs#L121)
-
-One craft flown along a route: what the tests check and the report they log.
 
 ### field `ReDefinition.Tests.StockCraftTests.Flight.Craft`
 
@@ -252,4 +246,10 @@ give a planned flight.
 [line 378](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs#L378)
 
 A flight the planner worked out: steps to fly and a finite shortfall.
+
+## class `ReDefinition.Tests.StockCraftTests.Flight`
+
+[line 121](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/StockCraftTests.cs#L121)
+
+One craft flown along a route: what the tests check and the report they log.
 

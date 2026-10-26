@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs)
 
-### class `ReDefinition.Engineer.EditorReadout`
+## class `ReDefinition.Engineer.EditorReadout`
 
 [line 14](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L14)
 
@@ -110,30 +110,31 @@ part's menu (ModuleRCS.rcsEnabled).
 [line 217](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L217)
 
 The parts a thruster on `part` draws a propellant of flow mode `mode` from,
-as Part.GetConnectedResourceTotals takes them: its crossfeed set, which
-the editor builds for its simulation (ShipConstruct: PartSet.BuildPartSets
+as Part.GetConnectedResourceTotals takes them. They are its crossfeed set,
+which the editor builds for its simulation (ShipConstruct: PartSet.BuildPartSets
 with Simulate, into Part.simulationCrossfeedPartSet; decompiled), the
 whole vessel, or the part itself.
 
 ### method `ReDefinition.Engineer.EditorReadout.Shape(Part,Transform,PartFacts)`
 
-[line 252](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L252)
+[line 253](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L253)
 
-Where a part sits, how large it is, and what it turns the vessel with
-(Turning), in the frame of the vessel's root part: its centre of mass
-(Part.CoMOffset), the box round its colliders' bounds, its reaction
-wheels (ModuleReactionWheel: PitchTorque, RollTorque, YawTorque at
-authorityLimiter percent), each of its RCS nozzles (ModuleRCS: the
-thruster transforms by thrusterTransformName, pushing along -up, or
--forward with useZaxis, with thrusterPower at thrustPercentage percent,
-for the axes enabled), and its gimballing engines (ModuleGimbal:
-gimbalRange, or the smallest of its per-direction ranges where set, at
-gimbalLimiter percent, unless locked; ModuleEngines: maxThrust at
-thrustPercentage percent); decompiled.
+Fills `fact` with where a part sits, how large it is, and what it turns the vessel with
+(Turning), in the frame of the vessel's root part.
+It reads the centre of mass (Part.CoMOffset) and the box round the colliders' bounds.
+It reads the reaction wheels (ModuleReactionWheel: PitchTorque, RollTorque, YawTorque at
+authorityLimiter percent).
+It reads each RCS nozzle (ModuleRCS: the thruster transforms by
+thrusterTransformName, pushing along -up, or -forward with useZaxis, with
+thrusterPower at thrustPercentage percent, for the axes enabled).
+It reads the gimballing engines (ModuleGimbal: gimbalRange, or the smallest of its
+per-direction ranges where set, at gimbalLimiter percent, unless locked;
+ModuleEngines: maxThrust at thrustPercentage percent).
+Decompiled.
 
 ### method `ReDefinition.Engineer.EditorReadout.AirResources(List<Part>)`
 
-[line 319](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L319)
+[line 320](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L320)
 
 The resources engines take in from the air: IntakeAir, as KSP's simulation
 knows it (DeltaVGlobals.PropellantsToIgnore), and whatever the vessel's
@@ -141,19 +142,19 @@ intakes gather (ModuleResourceIntake.resourceName), a mod's own air.
 
 ### method `ReDefinition.Engineer.EditorReadout.BreathesAir(List<Part>,HashSet<string>)`
 
-[line 330](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L330)
+[line 331](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L331)
 
 Whether an engine on the vessel burns one of the air resources: only then does the planner simulate the stages itself.
 
 ### method `ReDefinition.Engineer.EditorReadout.TopStart(List<StageRow>)`
 
-[line 341](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L341)
+[line 342](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L342)
 
 The mass KSP's simulation starts from: its first stage's.
 
 ### method `ReDefinition.Engineer.EditorReadout.SimOf(List<Part>,List<PartFacts>,HashSet<string>,Dictionary<string,double>,double)`
 
-[line 360](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L360)
+[line 361](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L361)
 
 Every part as StageSim takes it, in the order of `facts`: its place, how
 fuel crosses it, its resources that can flow, and its engine's rocket and
@@ -164,7 +165,7 @@ part.
 
 ### method `ReDefinition.Engineer.EditorReadout.EnginesOf(Part,HashSet<string>,SimPart)`
 
-[line 425](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L425)
+[line 426](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L426)
 
 The part's rocket mode and air-breathing mode: a multi-mode engine's two
 (the air-breathing one that goes furthest), else the first engine, as KSP
@@ -172,22 +173,23 @@ counts it; not a motor KSP leaves out.
 
 ### method `ReDefinition.Engineer.EditorReadout.ModeOf(ModuleEngines,bool,HashSet<string>)`
 
-[line 450](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L450)
+[line 452](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L452)
 
-One of an engine's modes as the planner's simulation takes it: its thrust at the thrust limiter, its Isp (in the
-air near the ground for a jet, in vacuum for a rocket), its propellants of mass, its thrust at each body's surface
-with air (with oxygen for a jet) and a jet's top Mach; null where it gives no thrust or burns nothing of mass.
+One of an engine's modes as the planner's simulation takes it. It holds the thrust at the thrust limiter and
+the Isp (in the air near the ground for a jet, in vacuum for a rocket). It holds the propellants of mass, the
+thrust at each body's surface with air (with oxygen for a jet) and a jet's top Mach.
+It is null where the mode gives no thrust or burns nothing of mass.
 
 ### method `ReDefinition.Engineer.EditorReadout.FlowOf(ResourceFlowMode)`
 
-[line 481](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L481)
+[line 483](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L483)
 
 KSP's flow mode as the planner's simulation takes it: no flow stays in its part, the stack modes follow crossfeed,
 the rest reach the whole vessel.
 
 ### method `ReDefinition.Engineer.EditorReadout.HasThrust(Part)`
 
-[line 500](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L500)
+[line 502](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L502)
 
 An engine KSP's delta-v simulation counts: not a motor that gives no thrust
 of its own (a tank's separation motor, an escape tower), unless the player
@@ -196,7 +198,7 @@ decompiled).
 
 ### method `ReDefinition.Engineer.EditorReadout.AddMix(Dictionary<string,Dictionary<string,double>>,List<Propellant>,double)`
 
-[line 510](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L510)
+[line 512](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L512)
 
 Per propellant, its share by mass of the flow of thrusters whose thrust over
 Isp is `weight` (so proportional to their mass flow): its ratio times its
@@ -204,35 +206,34 @@ density over the mix's. Resources of no mass (electric charge) take none.
 
 ### method `ReDefinition.Engineer.EditorReadout.RowOf(DeltaVStageInfo)`
 
-[line 534](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L534)
+[line 536](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L536)
 
 One stage of KSP's simulation as a row of the planner, for the situation the delta-v app holds.
 
 ### method `ReDefinition.Engineer.EditorReadout.ElectricRate(DeltaVStageInfo)`
 
-[line 561](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L561)
+[line 562](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L562)
 
-The electric charge the stage's engines burn at full thrust, in units per
-second: each engine's mass flow (thrust over Isp) shared out over its
-propellants by ratio and density, which gives the charge, of no mass, its
-units by ratio.
+The electric charge the stage's engines burn at full thrust, in units per second.
+Each engine's mass flow (thrust over Isp) is shared out over its propellants by
+ratio and density, which gives the charge, of no mass, its units by ratio.
 
 ### method `ReDefinition.Engineer.EditorReadout.Solid(DeltaVStageInfo)`
 
-[line 586](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L586)
+[line 587](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L587)
 
 Every engine of the stage burns out once lit: none can be shut down or
 throttled.
 
 ### method `ReDefinition.Engineer.EditorReadout.Situation`
 
-[line 598](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L598)
+[line 599](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L599)
 
 The situation KSP's delta-v app holds; vacuum where its body has no air.
 
 ### method `ReDefinition.Engineer.EditorReadout.SurfaceThrust(StageRow,DeltaVStageInfo)`
 
-[line 610](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L610)
+[line 611](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Engineer/EditorReadout.cs#L611)
 
 The stage's thrust at the surface of each body with air, as KSP gives it at
 the sea level of its delta-v app's body (DeltaVEngineInfo.CalculateThrustVector:

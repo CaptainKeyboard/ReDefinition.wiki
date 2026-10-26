@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/KeyCombinationTests.cs)
 
-### class `ReDefinition.Tests.KeyCombinationTests`
+## class `ReDefinition.Tests.KeyCombinationTests`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/KeyCombinationTests.cs#L9)
 

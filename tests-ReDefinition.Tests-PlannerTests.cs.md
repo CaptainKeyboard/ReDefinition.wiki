@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs)
 
-### class `ReDefinition.Tests.PlannerTests`
+## class `ReDefinition.Tests.PlannerTests`
 
 [line 10](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L10)
 
@@ -103,13 +103,6 @@ one, and costs more.
 
 A route of four stops is three legs, one between each two.
 
-### enum `ReDefinition.Tests.PlannerTests.LegMode`
-
-[line 206](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L206)
-
-Who flies a step on the stage-number model: the whole vessel, the lander (group
-1) alone, the rest without it, or the capsule (group 2) alone.
-
 ### enum member `ReDefinition.Tests.PlannerTests.LegMode.Whole`
 
 [line 209](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L209)
@@ -139,9 +132,9 @@ In order: the whole vessel, the lander alone, the rest leaving the lander for go
 [line 220](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L220)
 
 The budget with the lander the stages numbered up to `lander` and the capsule
-those up to `capsule` (VesselSplit.ByStages), each step flown as `modes` says:
-the lander flying alone while the rest waits and docking again with the next
-step of the whole vessel; the rest leaving it for good; the capsule leaving
+those up to `capsule` (VesselSplit.ByStages). Each step is flown as `modes` says.
+The lander flies alone while the rest waits, and docks again with the next
+step of the whole vessel. The rest leaves the lander for good. The capsule leaves
 everything else, dropped where it was with the capsule, left where it waited.
 
 ### method `ReDefinition.Tests.PlannerTests.Stage(int,double,double)`
@@ -291,10 +284,10 @@ the upper stage, another decoupler, the booster.
 
 [line 532](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L532)
 
-Apollo's shape: the command module with its parachute (0, 1), a decoupler,
-the service module with its engine and docking port (2-5); the lander under
-it by its own docking port (6), its ascent stage (7, 8), a decoupler, its
-descent stage with legs (9-12); an adapter and the transfer stage (13-15).
+Apollo's shape. From the top come the command module with its parachute (0, 1), a decoupler,
+and the service module with its engine and docking port (2-5). Under it is the lander
+by its own docking port (6), its ascent stage (7, 8), a decoupler, and its
+descent stage with legs (9-12). Then come an adapter and the transfer stage (13-15).
 
 ### method `ReDefinition.Tests.PlannerTests.SatelliteRocket`
 
@@ -745,8 +738,8 @@ in orbit, and a burn the propellant does not last for is short.
 
 [line 1670](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L1670)
 
-A long burn loses what points away from the burn's direction over its arc: nothing for none, 1 - 2/pi
-over half an orbit, all past a whole one; up to a tenth of an orbit stays under the warning.
+A long burn loses what points away from the burn's direction over its arc. That is nothing for none, 1 - 2/pi
+over half an orbit, and all past a whole one. Up to a tenth of an orbit stays under the warning.
 
 ### method `ReDefinition.Tests.PlannerTests.ALanderWithoutADockingPortCannotDock`
 
@@ -759,9 +752,9 @@ A lander set to dock with the rest but without a docking port is reported.
 [line 1699](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L1699)
 
 The stock Learstar A1 as KSP's delta-v simulation gives it (Ships/VAB/Learstar
-A1.craft): S4 lights the Rhino core and two Thuds on the pad (2,240 kN, Isp
-336 s, 180 t of fuel), S3 fires four Kickbacks (2,680 kN, Isp 220 s, 75 t of
-solid fuel) and releases the clamps, S2 drops the boosters (18.3 t).
+A1.craft). S4 lights the Rhino core and two Thuds on the pad (2,240 kN, Isp
+336 s, 180 t of fuel). S3 fires four Kickbacks (2,680 kN, Isp 220 s, 75 t of
+solid fuel) and releases the clamps. S2 drops the boosters (18.3 t).
 
 ### method `ReDefinition.Tests.PlannerTests.PadParts`
 
@@ -817,4 +810,11 @@ stage 1 that burnt dry in stage 2 drops with stage 2, at its dry mass.
 KSP's 6.27 t hold three kerbals' 0.27 t over the parts' 6 t: in the pod they
 sit in, which comes to 1.27 t; the booster keeps its 5 t. Scaled over both,
 the pod came to 1.045 t and the booster to 5.225 t.
+
+## enum `ReDefinition.Tests.PlannerTests.LegMode`
+
+[line 206](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/PlannerTests.cs#L206)
+
+Who flies a step on the stage-number model: the whole vessel, the lander (group
+1) alone, the rest without it, or the capsule (group 2) alone.
 

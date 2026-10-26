@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs)
 
-### class `DocLock.Lock`
+## class `DocLock.Lock`
 
 [line 13](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs#L13)
 
@@ -67,7 +67,7 @@ documentation was looked at and still holds.
 
 The lock written back, sorted by id, with a header line.
 
-### class `DocLock.Report`
+## class `DocLock.Report`
 
 [line 102](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs#L102)
 
@@ -86,34 +86,16 @@ The coverage tables to the console and to .doclock/coverage.md.
 
 One table: per group its elements, how many are documented, the share, and how many of those are dirty.
 
-### class `DocLock.Wiki`
+## class `DocLock.Wiki`
 
 [line 141](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs#L141)
 
-The documentation as Markdown pages for a wiki: Home with the areas, a page per area with its files,
-a page per file with each element, its kind, line and documentation.
+The documentation as a wiki (WikiSite.cs): the start page, the hand-written developer pages, a page per area
+and per file made from the comments, and the indexes the code answers by itself.
 
 ### method `DocLock.Wiki.Write(string,Scan,Lock,string)`
 
 [line 144](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs#L144)
 
-The pages into the folder: Home, one page per area, one per file.
-
-### method `DocLock.Wiki.Escape(string)`
-
-[line 182](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs#L182)
-
-A comment's text for Markdown: its underscores, stars and angle brackets as written, not as markup.
-
-### method `DocLock.Wiki.Page(string)`
-
-[line 188](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs#L188)
-
-A page name for a path: slashes and spaces as dashes, which wiki links take.
-
-### method `DocLock.Wiki.FirstSentence(string)`
-
-[line 191](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tools/DocLock/Lock.cs#L191)
-
-The first sentence of a documentation, for the area pages' file list.
+The pages into the folder; `source` is the address of the repository's files on GitHub, or null.
 

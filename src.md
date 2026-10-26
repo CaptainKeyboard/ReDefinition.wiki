@@ -1,19 +1,9 @@
 # src
 
-- [src/ForeignAssumptionReport.cs](src-ForeignAssumptionReport.cs) -- What came of the assumptions about other mods' code (ForeignAssumptions): once in KSP.log as the main menu first opens -- every assembly is loaded by then --, and as lines in the diagnostics window (Other mods).
-- [src/GraphicsModule.cs](src-GraphicsModule.cs) -- One of ReDefinition's own features -- the upscaler, frame generation, raytracing and the others in OurModules -- as the profiles and the settings windows see it (docs/development/architecture.md): the name a profile's MODULE node gives, a title, and its settings over ReDefinition's settings file (OwnSettings), which the settings window and KSP's settings dialog edit as a copy and commit through the add-on.
-- [src/HookProbe.cs](src-HookProbe.cs) -- Registers a handler on each of the three hooks and writes down, once per scene and hook, that it was called and with what.
-- [src/ModuleProfiles.cs](src-ModuleProfiles.cs) -- A graphics profile's MODULE nodes (docs/player/graphics-profiles.md) onto ReDefinition's own modules (OurModules); the registered mods' part is ProfileApplier's.
-- [src/OurModules.cs](src-OurModules.cs) -- ReDefinition's own features as modules (docs/development/architecture.md): the upscaler, frame generation, raytracing, the hotkeys, the flight interface and the scaling of mods' windows, their settings over ReDefinition's settings file (OwnSettings).
-- [src/OwnSettings.cs](src-OwnSettings.cs) -- What the player chose, kept across sessions.
-- [src/OwnSettingsReset.cs](src-OwnSettingsReset.cs) -- ReDefinition's own settings as the settings window's Reset leaves them: each back to its default, but for what is the player's menu and no graphics setting -- "Replace original settings", the window's pause, the navball's place, the diagnostics window's pins, and the dashboard's key, which the phones that opened it hold.
-- [src/ReDefinitionAddon.Diagnostics.cs](src-ReDefinitionAddon.Diagnostics.cs) -- The add-on's part for its diagnostics window (IMGUI), the shell: a live strip at the top (ReDefinitionAddon.DiagnosticsLiveStrip), the pages' list on the left, the selected page on the right (DiagnosticsPages, DiagnosticsMods), the pinned options at the foot.
-- [src/ReDefinitionAddon.DiagnosticsLiveStrip.cs](src-ReDefinitionAddon.DiagnosticsLiveStrip.cs) -- The diagnostics window's live strip: what runs, the frame rates, the frame time graph, latency and load, and the search, the "Changed" filter and the reset.
-- [src/ReDefinitionAddon.DiagnosticsMods.cs](src-ReDefinitionAddon.DiagnosticsMods.cs) -- The diagnostics window's page of other mods, three lists -- their state that decides the image, the registrations, and the assumptions about their code -- as tables the search filters by line.
-- [src/ReDefinitionAddon.DiagnosticsOptions.cs](src-ReDefinitionAddon.DiagnosticsOptions.cs) -- The diagnostics window's options as data (DebugOption): what each is, where it is shown, how it is read and set, where it does not apply and whether it is saved.
-- [src/ReDefinitionAddon.DiagnosticsPages.cs](src-ReDefinitionAddon.DiagnosticsPages.cs) -- The diagnostics window's pages.
-- [src/ReDefinitionAddon.DiagnosticsRows.cs](src-ReDefinitionAddon.DiagnosticsRows.cs) -- How the diagnostics window draws an option by its kind (DebugOption): a switch or a choice as segments, an action as a button, each with its persistence marker and its star; a row that does not apply greyed out with its reason beneath.
-- [src/ReDefinitionAddon.FrameRates.cs](src-ReDefinitionAddon.FrameRates.cs) -- The add-on's part for the frame rates the window compares: with and without the upscaler, rendered and presented, and the load behind them.
-- [src/ReDefinitionAddon.Setters.cs](src-ReDefinitionAddon.Setters.cs) -- The add-on's setters: how each change to its own settings takes effect, on the rig or by building it anew.
-- [src/ReDefinitionAddon.Settings.cs](src-ReDefinitionAddon.Settings.cs) -- The add-on's part for its settings: what they are, how a change takes effect, and how they are loaded, saved and applied from a settings view.
-- [src/ReDefinitionAddon.cs](src-ReDefinitionAddon.cs) -- User interface and lifecycle of the upscaler.
+68 elements in 1 files, 100.0 % documented.
+
+**Uses:** [Api](src-Api), [Core](src-Core), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Settings](src-Settings), [Ui](src-Ui), [Upscaler](src-Upscaler), [Window](src-Window)
+
+| File | What it is |
+|---|---|
+| [ReDefinitionAddon.cs](src-ReDefinitionAddon.cs) | User interface and lifecycle of the upscaler. |

@@ -2,7 +2,7 @@
 
 [Source](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ForeignAssumptionTests.cs)
 
-### class `ReDefinition.Tests.ForeignMod.Renderer`
+## class `ReDefinition.Tests.ForeignMod.Renderer`
 
 [line 9](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ForeignAssumptionTests.cs#L9)
 
@@ -50,7 +50,7 @@ A call whose signature an assumption names.
 
 A method body that uses the second literal, which the assembly holds but the static initializer does not.
 
-### class `ReDefinition.Tests.ForeignAssumptionTests`
+## class `ReDefinition.Tests.ForeignAssumptionTests`
 
 [line 46](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/ReDefinition.Tests/ForeignAssumptionTests.cs#L46)
 
