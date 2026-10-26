@@ -1,0 +1,12 @@
+# src/Core
+
+- [src/Core/CaptureFolder.cs](src-Core-CaptureFolder.cs) -- Where the probes, tests and dumps write their files: ReDefinitionCaptures beside KSP\_x64.exe, and in it a folder of their own, never the folder itself.
+- [src/Core/CompatibilityLog.cs](src-Core-CompatibilityLog.cs) -- Warnings from the classes that adjust other mods at run time: a few of each kind at most, so a failure repeated at every mode change cannot flood the log -- and counted per kind, so one kind failing cannot silence another.
+- [src/Core/CompiledGetter.cs](src-Core-CompiledGetter.cs) -- Another mod's field or property, read through a compiled getter where it is read every frame: FieldInfo.GetValue and PropertyInfo.GetValue box a value type each call, and cost a reflection call besides.
+- [src/Core/ForeignAssumption.cs](src-Core-ForeignAssumption.cs) -- What became of an assumption about another mod's code, checked against the build installed.
+- [src/Core/ForeignAssumptions.cs](src-Core-ForeignAssumptions.cs) -- Everything ReDefinition takes for granted about other mods' code, in one place: each with what it names, the code it was checked against, and what happens where that changed (ForeignAssumption).
+- [src/Core/ForeignCode.cs](src-Core-ForeignCode.cs) -- Another mod's compiled code read as instructions: a fingerprint of a method, which changes where its instructions or what they refer to change -- tokens are resolved to names, written without assemblies, so that it is the same in the game's Mono and in .NET outside it, and a rebuild of unchanged code keeps it, unless the compiler names its own helpers anew (closures, lambdas), which then reads as changed -- and the string literals a method loads.
+- [src/Core/HarmonyHooks.cs](src-Core-HarmonyHooks.cs) -- One Harmony patch of a bundled mod: the method patched, and the names of the static hooks on the class that installs it -- null where it has none of that kind; and where their order among other patches of the same method matters, the priority of its prefix and of its postfix (Harmony's Priority: First 800, Normal 400, Last 0; -1 for Harmony's own).
+- [src/Core/Log.cs](src-Core-Log.cs) -- The tag every line ReDefinition writes into KSP.log begins with.
+- [src/Core/PluginData.cs](src-Core-PluginData.cs) -- ReDefinition's settings folder, GameData/ReDefinition/PluginData: its own settings.cfg (OwnSettings) and bundled.cfg (BundledSettings).
+- [src/Core/TypeLookup.cs](src-Core-TypeLookup.cs) -- Another mod's type by its full name, from whatever assemblies are loaded.

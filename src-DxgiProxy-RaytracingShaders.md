@@ -1,0 +1,12 @@
+# src/DxgiProxy/RaytracingShaders
+
+- [src/DxgiProxy/RaytracingShaders/Denoise.hlsl](src-DxgiProxy-RaytracingShaders-Denoise.hlsl) -- A dispatch's root constants (RaytracingDenoise.cpp); iteration is the à-trous step's number from 0.
+- [src/DxgiProxy/RaytracingShaders/GpuInstances.hlsl](src-DxgiProxy-RaytracingShaders-GpuInstances.hlsl) -- A run of the GPU's instances as AddGpuInstancesLocked writes it (GpuGroup, RaytracingScene.cpp): one mesh and material for all of them.
+- [src/DxgiProxy/RaytracingShaders/RadianceCache.hlsl](src-DxgiProxy-RaytracingShaders-RadianceCache.hlsl) -- Every entry empty, and the counts zeroed: a cache made anew, or a camera whose history broke off (RT\_FLAG\_RESET).
+- [src/DxgiProxy/RaytracingShaders/RadianceCache.hlsli](src-DxgiProxy-RaytracingShaders-RadianceCache.hlsli) -- The cache's buffers, as root UAVs (RaytracingDevice.cpp, BuildPipelinesLocked): per entry its fingerprint (0 for none), the frame's sums (rgb quantized, and the count), its value (rgb, and the samples it holds) and the frame it was last met in; past the entries, in cacheMeta, the counts (RT\_CACHE\_STAT\_\*); the entries the frame's samples went into, as many as RT\_CACHE\_STAT\_TOUCHED counts, for the resolve.
+- [src/DxgiProxy/RaytracingShaders/Raytracing.hlsl](src-DxgiProxy-RaytracingShaders-Raytracing.hlsl) -- u0: how much of the sun a pixel sees, 0 to 1, in x; the pixel's view depth (clip w) in w, by which the next frame's lighting finds the pixel again.
+- [src/DxgiProxy/RaytracingShaders/Reconstruct.hlsl](src-DxgiProxy-RaytracingShaders-Reconstruct.hlsl) -- ReconstructGuides' reflections, the hit distance in w; the four guides written.
+- [src/DxgiProxy/RaytracingShaders/Regenerate.hlsl](src-DxgiProxy-RaytracingShaders-Regenerate.hlsl) -- The four guides written: linear depth, motion, normals, specular albedo.
+- [src/DxgiProxy/RaytracingShaders/RegenerateAlbedo.hlsl](src-DxgiProxy-RaytracingShaders-RegenerateAlbedo.hlsl) -- The guide written, 0 under the sky.
+- [src/DxgiProxy/RaytracingShaders/RtCommon.hlsli](src-DxgiProxy-RaytracingShaders-RtCommon.hlsli) -- A field of cbuffer Frame in the register the contract gives it (RtContract.h, RT\_CB\_\*), in a component of it.
+- [src/DxgiProxy/RaytracingShaders/RtContract.h](src-DxgiProxy-RaytracingShaders-RtContract.h) -- The render events' ids the managed side issues on Unity's render thread (ManagedBridge.cpp, DispatchRenderEvent): a frame, a Ray Reconstruction frame, its release, the release of all.

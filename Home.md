@@ -1,1 +1,27 @@
-Welcome to the ReDefinition wiki!
+# ReDefinition developer documentation
+
+Written from the code's comments by tools/DocLock: 16516 elements in 568 files, 100.0 % documented.
+
+- [GameData/ReDefinition](GameData-ReDefinition)
+- [src](src)
+- [src/Api](src-Api)
+- [src/Bridges](src-Bridges)
+- [src/Core](src-Core)
+- [src/Dashboard](src-Dashboard)
+- [src/DxgiProxy](src-DxgiProxy)
+- [src/DxgiProxy/RaytracingShaders](src-DxgiProxy-RaytracingShaders)
+- [src/Engineer](src-Engineer)
+- [src/Flight](src-Flight)
+- [src/Menu](src-Menu)
+- [src/Probe](src-Probe)
+- [src/Raytracing](src-Raytracing)
+- [src/Scaling](src-Scaling)
+- [src/Scenery](src-Scenery)
+- [src/Settings](src-Settings)
+- [src/Shared](src-Shared)
+- [src/Upscaler](src-Upscaler)
+- [src/Window](src-Window)
+- [tests/RaytracingPlayer](tests-RaytracingPlayer)
+- [tests/ReDefinition.Tests](tests-ReDefinition.Tests)
+- [tools](tools)
+- [unity/Assets](unity-Assets)
