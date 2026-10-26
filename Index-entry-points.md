@@ -48,9 +48,9 @@ The game starts these classes: each has a `KSPAddon` attribute. `once` means the
 | Instantly | once | `KspSettingsSection` | [`src/Window/KspSettingsSection.cs:40`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/KspSettingsSection.cs#L40) |
 | Instantly | once | `LoadingScreenWindows` | [`src/Window/LoadingScreenWindows.cs:16`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/LoadingScreenWindows.cs#L16) |
 | Instantly | once | `ModWindowsAddon` | [`src/Window/ModWindowsAddon.cs:14`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/ModWindowsAddon.cs#L14) |
-| Instantly | once | `PauseMenuEntry` | [`src/Window/PauseMenuEntry.cs:27`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/PauseMenuEntry.cs#L27) |
+| Instantly | once | `PauseMenuEntry` | [`src/Window/PauseMenuEntry.cs:28`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/PauseMenuEntry.cs#L28) |
 | Instantly | once | `PerfMonitor` | [`src/Probe/PerfMonitor.cs:23`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/PerfMonitor.cs#L23) |
-| Instantly | once | `ReDefinitionAddon` | [`src/ReDefinitionAddon.cs:28`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/ReDefinitionAddon.cs#L28) |
+| Instantly | once | `ReDefinitionAddon` | [`src/ReDefinitionAddon.cs:29`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/ReDefinitionAddon.cs#L29) |
 | Instantly | once | `ReflectionProbeFix` | [`src/Scenery/ReflectionProbeFix.cs:24`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scenery/ReflectionProbeFix.cs#L24) |
 | Instantly | once | `ScalingAddon` | [`src/Scaling/ScalingAddon.cs:14`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ScalingAddon.cs#L14) |
 | Instantly | once | `ScreenCoordinates` | [`src/Upscaler/Rig/ScreenCoordinates.cs:27`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Upscaler/Rig/ScreenCoordinates.cs#L27) |
@@ -60,7 +60,7 @@ The game starts these classes: each has a `KSPAddon` attribute. `once` means the
 | MainMenu | per scene | `BundleNotice` | [`src/Window/BundleNotice.cs:22`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/BundleNotice.cs#L22) |
 | MainMenu | once | `ForeignAssumptionReport` | [`src/Diagnostics/ForeignAssumptionReport.cs:12`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Diagnostics/ForeignAssumptionReport.cs#L12) |
 | MainMenu | per scene | `KscArrivalMenu` | [`src/Menu/KscArrival.cs:291`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Menu/KscArrival.cs#L291) |
-| MainMenu | per scene | `MainMenuEntry` | [`src/Window/MainMenuEntry.cs:31`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L31) |
+| MainMenu | per scene | `MainMenuEntry` | [`src/Window/MainMenuEntry.cs:32`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/MainMenuEntry.cs#L32) |
 | MainMenu | per scene | `MenuFireworks` | [`src/Menu/MenuFireworks.cs:32`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Menu/MenuFireworks.cs#L32) |
 | MainMenu | once | `ProfileReport` | [`src/Settings/ProfileReport.cs:15`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Settings/ProfileReport.cs#L15) |
 | MainMenu | once | `ProxyNotice` | [`src/Window/ProxyNotice.cs:13`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/ProxyNotice.cs#L13) |

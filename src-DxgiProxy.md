@@ -88,8 +88,4 @@ The harnesses in [`tests/DxgiProxy`](https://github.com/CaptainKeyboard/ReDefini
   `xefg_swapchain*.h` are not vendored, and [`src/DxgiProxy/FrameGeneration/XessFg.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/FrameGeneration/XessFg.h) declares
   their types.
 
-83 elements in 1 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [ReDefinitionProxy.ini](src-DxgiProxy-ReDefinitionProxy.ini) | ReDefinition proxy Next to KSP\_x64.exe, alongside dxgi.dll. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy)

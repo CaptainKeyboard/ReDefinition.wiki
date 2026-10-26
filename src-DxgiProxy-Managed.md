@@ -57,11 +57,4 @@ It uses nearly every folder, because it routes to them: `Common`, `Diagnostics`,
   packets to the sizes and offsets of `D3d12CreatePacket`, `D3d12DispatchPacket` and
   `D3d12HandlePacket`.
 
-227 elements in 4 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [D3d12Compute.cpp](src-DxgiProxy-Managed-D3d12Compute.cpp) | The two functions of d3dcompiler\_47.dll the proxy calls. |
-| [D3d12Compute.h](src-DxgiProxy-Managed-D3d12Compute.h) | The proxy's Direct3D 12 device and queue, offered to other mods (docs/development/flow-mod-interface.md, "Stage 2"). |
-| [ManagedBridge.cpp](src-DxgiProxy-Managed-ManagedBridge.cpp) | Unity spells its render event callback with this macro. |
-| [ProxyContract.h](src-DxgiProxy-Managed-ProxyContract.h) | Frame generation's packet of this frame; DLSS's frame, its release, and its question for render sizes. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Managed)

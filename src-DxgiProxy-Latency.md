@@ -55,15 +55,4 @@ the present hooks and includes `WaitStats.h` and `LoadMonitor.h`. `Managed` expo
 - `CpuSampler` calls nothing that takes a lock while the main thread is stopped. That thread may
   hold the loader's or the heap's lock ([`src/DxgiProxy/Latency/CpuSampler.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Latency/CpuSampler.h)).
 
-312 elements in 8 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [BrakeController.h](src-DxgiProxy-Latency-BrakeController.h) | The latency brake's controller (LowLatency::Brake), free of the GPU and of the clock so that the harness can run it (ProxyHarness.cpp, "brake controller"). |
-| [CpuSampler.cpp](src-DxgiProxy-Latency-CpuSampler.cpp) | A loaded module's address range, for telling return addresses from other values. |
-| [CpuSampler.h](src-DxgiProxy-Latency-CpuSampler.h) | The main thread's sampler described above, one run at a time. |
-| [LoadMonitor.cpp](src-DxgiProxy-Latency-LoadMonitor.cpp) | One thread's share of a core since its last sample; -1 on the first sample of a handle, or when it could not be read. |
-| [LoadMonitor.h](src-DxgiProxy-Latency-LoadMonitor.h) | The sampler of the main and render threads' CPU time and the GPU's load, described above. |
-| [LowLatency.cpp](src-DxgiProxy-Latency-LowLatency.cpp) | Reflex's mode, for NvAPI\_D3D\_SetSleepMode. |
-| [LowLatency.h](src-DxgiProxy-Latency-LowLatency.h) | Lower latency for the game's frames where Streamline's Reflex does not run (frame generation off, FSR's, DLSS Ray Reconstruction alone), and a measure of it on every GPU. |
-| [WaitStats.h](src-DxgiProxy-Latency-WaitStats.h) | The waits told apart, each with its own sum; Count is their number. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Latency)

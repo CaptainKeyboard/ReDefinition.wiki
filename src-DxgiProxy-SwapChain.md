@@ -55,16 +55,4 @@ It uses `Common`, `FrameGeneration`, `Upscalers`, `Latency`, `Raytracing`, `Diag
   [`src/DxgiProxy/FrameGeneration/Streamline.h`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/FrameGeneration/Streamline.h)).
 - Teardown follows the order the runtimes ask for ([`src/DxgiProxy/SwapChain/SwapChainProxy.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/SwapChain/SwapChainProxy.cpp)).
 
-295 elements in 9 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [DxgiExports.cpp](src-DxgiProxy-SwapChain-DxgiExports.cpp) | The system dxgi.dll once loaded, and the once flags of loading it and patching the factory vtable. |
-| [SwapChainProxy.cpp](src-DxgiProxy-SwapChain-SwapChainProxy.cpp) |  |
-| [SwapChainProxy.h](src-DxgiProxy-SwapChain-SwapChainProxy.h) | Stands in for the swapchain Unity asked for. |
-| [SwapChainProxyBuffers.cpp](src-DxgiProxy-SwapChain-SwapChainProxyBuffers.cpp) |  |
-| [SwapChainProxyForwarding.cpp](src-DxgiProxy-SwapChain-SwapChainProxyForwarding.cpp) |  |
-| [SwapChainProxyPacing.cpp](src-DxgiProxy-SwapChain-SwapChainProxyPacing.cpp) | How evenly generated frames are spaced. |
-| [SwapChainProxyPresent.cpp](src-DxgiProxy-SwapChain-SwapChainProxyPresent.cpp) |  |
-| [SwapChainProxyStreamline.cpp](src-DxgiProxy-SwapChain-SwapChainProxyStreamline.cpp) |  |
-| [SwapChainProxyXess.cpp](src-DxgiProxy-SwapChain-SwapChainProxyXess.cpp) |  |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/SwapChain)

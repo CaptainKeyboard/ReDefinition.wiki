@@ -55,26 +55,4 @@ See [Packaging](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/d
   ([The dashboard](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-dashboard.md)). The build packs the same folder as
   `ksp-dashboard.icuewidget`, which the player installs in iCUE.
 
-545 elements in 19 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [editor.js](GameData-ReDefinition-Dashboard-scripts-editor.js) | The dashboard's VAB and SPH page, published as window.EditorPage for widget.js. |
-| [ksc.js](GameData-ReDefinition-Dashboard-scripts-ksc.js) | The dashboard's Space Center page, published as window.KscPage for widget.js. |
-| [menu.js](GameData-ReDefinition-Dashboard-scripts-menu.js) | The dashboard's menu page (KSP loading, main menu), published as window.MenuPage for widget.js. |
-| [navball.js](GameData-ReDefinition-Dashboard-scripts-navball.js) | Navball: a sphere seen from the front, turned by the vessel's attitude. |
-| [pages.js](GameData-ReDefinition-Dashboard-scripts-pages.js) | The scene pages' shared helpers, published as window.Pages for menu.js, ksc.js and editor.js. |
-| [widget.js](GameData-ReDefinition-Dashboard-scripts-widget.js) | The dashboard's flight panels, its link to the mod and its demo; it shows the scene pages (menu.js, ksc.js, editor.js) in their scenes and gives them window.Dashboard. |
-| [Deferred.cfg](GameData-ReDefinition-Mods-Deferred.cfg) | Deferred (GPL-3.0, Ghassen Lahmar): its settings as ReDefinition bundles them. |
-| [DistantObject.cfg](GameData-ReDefinition-Mods-DistantObject.cfg) | Distant Object Enhancement /L (SKL 1.0 or GPL-2.0): its settings as ReDefinition bundles them. |
-| [EVE.cfg](GameData-ReDefinition-Mods-EVE.cfg) | EVE Redux (MIT) in the build with raymarched volumetric clouds: its cloud quality settings as ReDefinition bundles them. |
-| [Firefly.cfg](GameData-ReDefinition-Mods-Firefly.cfg) | Firefly (GPL-3.0, MirageDev): its settings as ReDefinition bundles them. |
-| [KSP.cfg](GameData-ReDefinition-Mods-KSP.cfg) | KSP's own settings (KSP 1.12.5, decompiled): every control of its settings screen, as its SettingsScreenSetup in sharedassets3.assets lists them, with KSP's defaults from GameSettings.SetDefaultValues, except four ReDefinition recommends, each noted where it stands. |
-| [Parallax.cfg](GameData-ReDefinition-Mods-Parallax.cfg) | Parallax Continued (All Rights Reserved, Gameslinx): its settings as ReDefinition bundles them. |
-| [PersistentRotation.cfg](GameData-ReDefinition-Mods-PersistentRotation.cfg) | Persistent Rotation Upgraded (GPL-3.0, Markus Appel, linuxgurugamer): its settings as ReDefinition bundles them. |
-| [Scatterer.cfg](GameData-ReDefinition-Mods-Scatterer.cfg) | Scatterer (GPL-3.0, Ghassen Lahmar): its main settings as ReDefinition bundles them. |
-| [TUFX.cfg](GameData-ReDefinition-Mods-TUFX.cfg) | TUFX (GPL-3.0 except where noted): its scene profiles as ReDefinition bundles them. |
-| [Waterfall.cfg](GameData-ReDefinition-Mods-Waterfall.cfg) | Waterfall (CC BY-NC-SA 4.0): its settings as ReDefinition bundles them. |
-| [LegGrip.cfg](GameData-ReDefinition-Patches-LegGrip.cfg) | A grip choice for every landing leg whose tyre friction KSP holds at its own (ModuleWheelBase with wheelType LEG and autoFrictionAvailable False), as the grip pads have one (src/Hud/ReDefinitionLegGrip.cs). |
-| [ParallaxGrassCapacity.cfg](GameData-ReDefinition-Patches-ParallaxGrassCapacity.cfg) | Room for all of Kerbin's grass clumps Parallax places in view. |
-| [ReDefinition-Profiles.cfg](GameData-ReDefinition-Profiles-ReDefinition-Profiles.cfg) | ReDefinition's graphics profiles: Low, Medium, High, Ultra, Max. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/GameData/ReDefinition)

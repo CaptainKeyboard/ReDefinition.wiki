@@ -52,23 +52,8 @@ it.
 
 For the words see [the glossary](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/glossary.md).
 
-318 elements in 12 files, 100.0 % documented.
-
 **Uses:** [Api](src-Api), [Core](src-Core), [Modules](src-Modules), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Settings](src-Settings), [Ui](src-Ui), [Upscaler](src-Upscaler), [Window](src-Window)
 
 **Used by:** [Modules](src-Modules)
 
-| File | What it is |
-|---|---|
-| [DebugOptions.cs](src-Diagnostics-DebugOptions.cs) | The diagnostics window's pages. |
-| [DiagnosticsContent.cs](src-Diagnostics-DiagnosticsContent.cs) | The GUIContent, widths and layout options the diagnostics window draws with in every event, made once. |
-| [DiagnosticsStyles.cs](src-Diagnostics-DiagnosticsStyles.cs) | The diagnostics window's text and button styles, all copies of KSP's own skin (HighLogic.Skin) so that a UI theme reaching that skin's textures -- ZTheme through HUDReplacer -- reaches the window too. |
-| [ForeignAssumptionReport.cs](src-Diagnostics-ForeignAssumptionReport.cs) | What came of the assumptions about other mods' code (ForeignAssumptions): once in KSP.log as the main menu first opens -- every assembly is loaded by then --, and as lines in the diagnostics window (Other mods). |
-| [HookProbe.cs](src-Diagnostics-HookProbe.cs) | Registers a handler on each of the three hooks and writes down, once per scene and hook, that it was called and with what. |
-| [ReDefinitionAddon.Diagnostics.cs](src-Diagnostics-ReDefinitionAddon.Diagnostics.cs) | The add-on's part for its diagnostics window (IMGUI), the shell: a live strip at the top (ReDefinitionAddon.DiagnosticsLiveStrip), the pages' list on the left, the selected page on the right (DiagnosticsPages, DiagnosticsMods), the pinned options at the foot. |
-| [ReDefinitionAddon.DiagnosticsLiveStrip.cs](src-Diagnostics-ReDefinitionAddon.DiagnosticsLiveStrip.cs) | The diagnostics window's live strip: what runs, the frame rates, the frame time graph, latency and load, and the search, the "Changed" filter and the reset. |
-| [ReDefinitionAddon.DiagnosticsMods.cs](src-Diagnostics-ReDefinitionAddon.DiagnosticsMods.cs) | The diagnostics window's page of other mods, three lists -- their state that decides the image, the registrations, and the assumptions about their code -- as tables the search filters by line. |
-| [ReDefinitionAddon.DiagnosticsOptions.cs](src-Diagnostics-ReDefinitionAddon.DiagnosticsOptions.cs) | The diagnostics window's options as data (DebugOption): what each is, where it is shown, how it is read and set, where it does not apply and whether it is saved. |
-| [ReDefinitionAddon.DiagnosticsPages.cs](src-Diagnostics-ReDefinitionAddon.DiagnosticsPages.cs) | The diagnostics window's pages. |
-| [ReDefinitionAddon.DiagnosticsRows.cs](src-Diagnostics-ReDefinitionAddon.DiagnosticsRows.cs) | How the diagnostics window draws an option by its kind (DebugOption). |
-| [ReDefinitionAddon.FrameRates.cs](src-Diagnostics-ReDefinitionAddon.FrameRates.cs) | The add-on's part for the frame rates the window compares: with and without the upscaler, rendered and presented, and the load behind them. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Diagnostics)

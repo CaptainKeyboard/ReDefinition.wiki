@@ -50,23 +50,8 @@ It uses Core, Engineer and Modules. Modules uses it.
 - In `index.html`, `pages.js` loads before `menu.js`, `ksc.js` and `editor.js`, and `widget.js`
   loads last ([`GameData/ReDefinition/Dashboard/index.html`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/GameData/ReDefinition/Dashboard/index.html)).
 
-325 elements in 12 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Engineer](src-Engineer), [Modules](src-Modules)
 
 **Used by:** [Modules](src-Modules)
 
-| File | What it is |
-|---|---|
-| [ConnectDialog.cs](src-Dashboard-ConnectDialog.cs) | What the settings window's Connect button shows (OurModules.Dialogs): the QR code of the dashboard's address, so that a phone on the same network opens it by scanning. |
-| [DashboardServer.cs](src-Dashboard-DashboardServer.cs) | The dashboard's server: telemetry out and commands in over a WebSocket, and the dashboard's own files (GameData/ReDefinition/Dashboard) for a phone's browser. |
-| [EditorTelemetry.cs](src-Dashboard-EditorTelemetry.cs) | What the dashboard's VAB and SPH page shows and does. |
-| [FlyByWire.cs](src-Dashboard-FlyByWire.cs) | &lt;summary&gt; Steers the active vessel from a dashboard, in two ways. |
-| [FuelTelemetry.cs](src-Dashboard-FuelTelemetry.cs) | What the dashboard's resource tapes mark: where on each tape engines run dry, and whether an engine lit now is empty. |
-| [GameTelemetry.cs](src-Dashboard-GameTelemetry.cs) | What every page of a game in progress may show, in no vessel: the game's mode, its funds, science and reputation, the time and the calendar, and time warp; saving and leaving to the main menu. |
-| [Json.cs](src-Dashboard-Json.cs) | &lt;summary&gt; The little JSON this mod needs: values out, objects and arrays among them, and flat objects of strings, numbers and arrays of strings in. |
-| [KscTelemetry.cs](src-Dashboard-KscTelemetry.cs) | What the dashboard's Space Center page shows and does: the buildings, the vessels to fly, the alarms, the active contracts and the crew. |
-| [MenuTelemetry.cs](src-Dashboard-MenuTelemetry.cs) | What the dashboard's menu page shows and does, in no vessel: the game's scene, KSP's progress while it loads, the saves to go on with, and loading one or quitting from the main menu. |
-| [QrCode.cs](src-Dashboard-QrCode.cs) | &lt;summary&gt; A QR code for a short text: byte mode, error correction level M, the smallest version (1 to 10) that holds it, mask 0. |
-| [Telemetry.cs](src-Dashboard-Telemetry.cs) | &lt;summary&gt; The keys a dashboard can read and the commands it can run. |
-| [WebSocketServer.cs](src-Dashboard-WebSocketServer.cs) | &lt;summary&gt; A WebSocket server (RFC 6455) for text frames, which also serves the dashboard's own files over plain HTTP so a phone's browser can open it. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Dashboard)

@@ -59,35 +59,4 @@ It uses `Common`, `FrameGeneration`, `Upscalers`, `Diagnostics` and `Latency` (`
   ([`src/DxgiProxy/Raytracing/RaytracingMegaGeometry.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Raytracing/RaytracingMegaGeometry.cpp)).
 - `Raytracing` is never destroyed, because at process exit its devices may be gone.
 
-1798 elements in 28 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [Raytracing.cpp](src-DxgiProxy-Raytracing-Raytracing.cpp) | Never destroyed, like D3d12Compute: at process exit the devices it holds may be gone. |
-| [Raytracing.h](src-DxgiProxy-Raytracing-Raytracing.h) | The service, one for the process (Get): what the managed side hands over, the device's objects, the meshes' structures, and each frame's trace, denoising and copies back. |
-| [RaytracingBuild.cpp](src-DxgiProxy-Raytracing-RaytracingBuild.cpp) | The value rounded up to a multiple of the granularity. |
-| [RaytracingBuild.h](src-DxgiProxy-Raytracing-RaytracingBuild.h) | A range of an RtBufferPool's chunk. |
-| [RaytracingBuildFrame.h](src-DxgiProxy-Raytracing-RaytracingBuildFrame.h) | One frame's work on the meshes' structures. |
-| [RaytracingCache.cpp](src-DxgiProxy-Raytracing-RaytracingCache.cpp) | The slots of a bucket, searched by linear probing (Capsaicin's tiles per bucket; Binder et al.'s restricted probing). |
-| [RaytracingDenoise.cpp](src-DxgiProxy-Raytracing-RaytracingDenoise.cpp) | The à-trous filter's steps a frame, each at twice the spacing of the one before. |
-| [RaytracingDevice.cpp](src-DxgiProxy-Raytracing-RaytracingDevice.cpp) | The proxy's own DLL, whose resources hold the shaders. |
-| [RaytracingInternal.h](src-DxgiProxy-Raytracing-RaytracingInternal.h) | The passes, by the signal bit that asks for them, and the entry point each is compiled from (CMakeLists.txt embeds them as RT\_&lt;entry&gt;). |
-| [RaytracingMegaGeometry.cpp](src-DxgiProxy-Raytracing-RaytracingMegaGeometry.cpp) | The triangles of a cluster, as RtCommon.hlsli's RT\_TRIANGLE counts them. |
-| [RaytracingMegaGeometry.h](src-DxgiProxy-Raytracing-RaytracingMegaGeometry.h) | A build of BLAS from CLAS: the most CLAS in all and in one BLAS. |
-| [RaytracingOmm.cpp](src-DxgiProxy-Raytracing-RaytracingOmm.cpp) | The 64-bit FNV-1a offset basis and prime. |
-| [RaytracingOmm.h](src-DxgiProxy-Raytracing-RaytracingOmm.h) | How many micromaps of one subdivision level and format an array holds, or a geometry's triangles use. |
-| [RaytracingOmmBake.cpp](src-DxgiProxy-Raytracing-RaytracingOmmBake.cpp) | One level's micro-triangles along the curve, and the cells of the grid by the micro-triangle that fills them. |
-| [RaytracingOmmBake.h](src-DxgiProxy-Raytracing-RaytracingOmmBake.h) | A micro-triangle's state, as the OMM stores it in two bits (4-state) or one (2-state): D3D12\_RAYTRACING\_OPACITY\_MICROMAP\_STATE. |
-| [RaytracingReconstruct.cpp](src-DxgiProxy-Raytracing-RaytracingReconstruct.cpp) | How a frame reaches DLSS Ray Reconstruction (ChooseRoute). |
-| [RaytracingRegenerate.cpp](src-DxgiProxy-Raytracing-RaytracingRegenerate.cpp) | The file name of AMD's denoiser DLL. |
-| [RaytracingScene.cpp](src-DxgiProxy-Raytracing-RaytracingScene.cpp) | A group as the GPU pass reads it (Raytracing/Shaders/GpuInstances.hlsl). |
-| [Denoise.hlsl](src-DxgiProxy-Raytracing-Shaders-Denoise.hlsl) | A dispatch's root constants (RaytracingDenoise.cpp); iteration is the à-trous step's number from 0. |
-| [GpuInstances.hlsl](src-DxgiProxy-Raytracing-Shaders-GpuInstances.hlsl) | A run of the GPU's instances as AddGpuInstancesLocked writes it (GpuGroup, RaytracingScene.cpp): one mesh and material for all of them. |
-| [RadianceCache.hlsl](src-DxgiProxy-Raytracing-Shaders-RadianceCache.hlsl) | Every entry empty, and the counts zeroed: a cache made anew, or a camera whose history broke off (RT\_FLAG\_RESET). |
-| [RadianceCache.hlsli](src-DxgiProxy-Raytracing-Shaders-RadianceCache.hlsli) | Where a cell lies in the table: its bucket, and the fingerprint its slot holds (CacheKeyAt). |
-| [Raytracing.hlsl](src-DxgiProxy-Raytracing-Shaders-Raytracing.hlsl) | u0: how much of the sun a pixel sees, 0 to 1, in x; the pixel's view depth (clip w) in w, by which the next frame's lighting finds the pixel again. |
-| [Reconstruct.hlsl](src-DxgiProxy-Raytracing-Shaders-Reconstruct.hlsl) | ReconstructGuides' reflections, the hit distance in w; the four guides written. |
-| [Regenerate.hlsl](src-DxgiProxy-Raytracing-Shaders-Regenerate.hlsl) | The four guides written: linear depth, motion, normals, specular albedo. |
-| [RegenerateAlbedo.hlsl](src-DxgiProxy-Raytracing-Shaders-RegenerateAlbedo.hlsl) | The guide written, 0 under the sky. |
-| [RtCommon.hlsli](src-DxgiProxy-Raytracing-Shaders-RtCommon.hlsli) | Per instance of the scene, by its InstanceID (Raytracing.h, InstanceData; GpuInstances.hlsl writes the GPU's). |
-| [RtContract.h](src-DxgiProxy-Raytracing-Shaders-RtContract.h) | The render events' ids the managed side issues on Unity's render thread (ManagedBridge.cpp, DispatchRenderEvent): a frame, a Ray Reconstruction frame, its release, the release of all. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Raytracing)

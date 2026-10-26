@@ -41,21 +41,6 @@ It uses no other area. Every area but Fsr3 uses it. Diagnostics reports on the a
 - A `WhenChanged.Fallback` assumption has a class that asks `ForeignAssumption.Holds` before it
   relies on it ([`src/Core/ForeignAssumptions.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Core/ForeignAssumptions.cs)).
 
-179 elements in 12 files, 100.0 % documented.
+**Used by:** [Api](src-Api), [Dashboard](src-Dashboard), [Diagnostics](src-Diagnostics), [Engineer](src-Engineer), [Hud](src-Hud), [Menu](src-Menu), [Modules](src-Modules), [Probe](src-Probe), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Scaling](src-Scaling), [Scenery](src-Scenery), [Settings](src-Settings), [Ui](src-Ui), [Upscaler](src-Upscaler), [Vendor](src-Vendor), [Window](src-Window)
 
-**Used by:** [add-on](src), [Api](src-Api), [Dashboard](src-Dashboard), [Diagnostics](src-Diagnostics), [Engineer](src-Engineer), [Hud](src-Hud), [Menu](src-Menu), [Modules](src-Modules), [Probe](src-Probe), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Scaling](src-Scaling), [Scenery](src-Scenery), [Settings](src-Settings), [Ui](src-Ui), [Upscaler](src-Upscaler), [Vendor](src-Vendor), [Window](src-Window)
-
-| File | What it is |
-|---|---|
-| [CaptureFolder.cs](src-Core-CaptureFolder.cs) | Where the probes, tests and dumps write their files: ReDefinitionCaptures beside KSP\_x64.exe, and in it a folder of their own, never the folder itself. |
-| [CommandLine.cs](src-Core-CommandLine.cs) | The game's command line as ReDefinition reads it: the -redefinition switches that start a probe, a profiler or a test scene, none of which a player gives. |
-| [CompatibilityLog.cs](src-Core-CompatibilityLog.cs) | Warnings from the classes that adjust other mods at run time. |
-| [CompiledGetter.cs](src-Core-CompiledGetter.cs) | Another mod's field or property, read through a compiled getter where it is read every frame: FieldInfo.GetValue and PropertyInfo.GetValue box a value type each call, and cost a reflection call besides. |
-| [ForeignAssumption.cs](src-Core-ForeignAssumption.cs) | One thing ReDefinition takes for granted about another mod's code, what it names and what it reads out of it, and how far that is checked. |
-| [ForeignAssumptions.cs](src-Core-ForeignAssumptions.cs) | Everything ReDefinition takes for granted about other mods' code, in one place: each with what it names, the code it was checked against, and what happens where that changed (ForeignAssumption). |
-| [ForeignCode.cs](src-Core-ForeignCode.cs) | Another mod's compiled code read as instructions: a fingerprint of a method, and the string literals a method loads. |
-| [HarmonyHooks.cs](src-Core-HarmonyHooks.cs) | The Harmony plumbing every hook into KSP or another mod goes through. |
-| [Log.cs](src-Core-Log.cs) | The tag every line ReDefinition writes into KSP.log begins with. |
-| [PluginData.cs](src-Core-PluginData.cs) | ReDefinition's settings folder, GameData/ReDefinition/PluginData: its own settings.cfg (OwnSettings) and bundled.cfg (BundledSettings). |
-| [TexturePixels.cs](src-Core-TexturePixels.cs) | Pixels of textures that need not be readable, read back through a render texture. |
-| [TypeLookup.cs](src-Core-TypeLookup.cs) | Another mod's type by its full name, from whatever assemblies are loaded. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Core)

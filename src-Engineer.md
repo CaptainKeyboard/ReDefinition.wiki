@@ -59,39 +59,8 @@ Dashboard and Hud name it.
   (`PlannerState`).
 - The dashboard changes the plan through the handlers the buttons use (`PlannerView.Dashboard.cs`).
 
-1145 elements in 28 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Hud](src-Hud), [Ui](src-Ui), [Window](src-Window)
 
 **Used by:** [Dashboard](src-Dashboard), [Hud](src-Hud)
 
-| File | What it is |
-|---|---|
-| [EditorEngineer.cs](src-Engineer-EditorEngineer.cs) | The planner in the VAB and the SPH: a mode of the editor beside KSP's own -- parts, actions, crew, cargo -- with a button of its own in their bar (docs/player/planner.md). |
-| [EditorLaunchButton.cs](src-Engineer-EditorLaunchButton.cs) | A launch button over the launch pad seen through the VAB's door, and over the runway seen from the SPH (docs/player/planner.md). |
-| [EditorReadout.cs](src-Engineer-EditorReadout.cs) | What the planner takes of the vessel in the editor, read from KSP's own delta-v simulation (ShipConstruct.vesselDeltaV, VesselDeltaV, DeltaVStageInfo; decompiled) for the situation its delta-v app holds (DeltaVGlobals.DeltaVAppValues: body, sea level, altitude or vacuum). |
-| [EngineerFormat.cs](src-Engineer-EngineerFormat.cs) | How the planner writes its numbers: in the invariant culture, with thousands separators, and in the units KSP's own delta-v app uses -- m/s, kN, tonnes, seconds. |
-| [ModeButtonTiles.cs](src-Engineer-ModeButtonTiles.cs) | The planner button's tiles, made in the game from the cargo button's tiles as they are: KSP's own, or a UI theme's such as ZTheme's, which replaces them with flat ones. |
-| [BurnCheck.cs](src-Engineer-Planner-BurnCheck.cs) | How long a step's burns in orbit take with the stages that fly them (src/Engineer/README.md). |
-| [ClampedLaunch.cs](src-Engineer-Planner-ClampedLaunch.cs) | Stages fired while the vessel still stands on the pad, and the stage that lifts it off, as they burn in flight: together (src/Engineer/README.md). |
-| [PartHighlight.cs](src-Engineer-Planner-PartHighlight.cs) | Marks parts on the vessel in the editor, each in its own colour, with KSP's own part highlighter: always on in that colour while marked, back to KSP's default (on mouse-over) after. |
-| [PlannerBodies.cs](src-Engineer-Planner-PlannerBodies.cs) | The bodies of the loaded system as the planner needs them (PlannerBody), from FlightGlobals.Bodies: the stock system or whatever Kopernicus loads. |
-| [PlannerState.cs](src-Engineer-Planner-PlannerState.cs) | One vessel's plan: its route, with who flies to each destination and the choices for the steps before it, the stages saved or dropped on each step, the margin, whether plane changes count, and the vessel's sections. |
-| [PlannerView.Bars.cs](src-Engineer-Planner-PlannerView.Bars.cs) | The bars of the route's steps and of the summary, and the stages' colours. |
-| [PlannerView.Dashboard.cs](src-Engineer-Planner-PlannerView.Dashboard.cs) | The planner as the dashboard's VAB page shows and works it (src/Dashboard/EditorTelemetry.cs). |
-| [PlannerView.Fuel.cs](src-Engineer-Planner-PlannerView.Fuel.cs) | The planner's fuel plan: its rows, and the heading's summary. |
-| [PlannerView.Rows.cs](src-Engineer-Planner-PlannerView.Rows.cs) | The planner's rows, built from KSP's dialog elements, so a UI theme reaches them as it reaches KSP's dialogs. |
-| [PlannerView.Sections.cs](src-Engineer-Planner-PlannerView.Sections.cs) | The planner's sections (docs/player/planner.md) are parts of the vessel. |
-| [PlannerView.Thrust.cs](src-Engineer-Planner-PlannerView.Thrust.cs) | The planner's thrust section: its rows, and the heading's summary. |
-| [PlannerView.ThrustCheck.cs](src-Engineer-Planner-PlannerView.ThrustCheck.cs) | The thrust section's figures and notes, worked out with the budget: per step its stages and burns, how fast what flies it turns, its RCS and electric charge. |
-| [PlannerView.cs](src-Engineer-Planner-PlannerView.cs) | The planner (docs/player/planner.md) holds a route from destination to destination, A -&gt; B -&gt; C. |
-| [PlannerWidgets.cs](src-Engineer-Planner-PlannerWidgets.cs) | The planner's own dialog elements: buttons with symbols, rows that answer a click, scroll lists as KSP's panels show them, symbols and blocks in a row. |
-| [RoutePlanner.cs](src-Engineer-Planner-RoutePlanner.cs) | The delta-v of a route, from the bodies' own gravity, size, rotation, atmosphere and orbits (src/Engineer/README.md). |
-| [RouteSteps.cs](src-Engineer-Planner-RouteSteps.cs) | The steps of a route (src/Engineer/README.md). |
-| [SectionRcs.cs](src-Engineer-Planner-SectionRcs.cs) | The RCS of a group of parts as a stage starts or after it burnt (-1 for none). |
-| [StageBudget.cs](src-Engineer-Planner-StageBudget.cs) | Which of the vessel's stages pays for which step of the route (src/Engineer/README.md). |
-| [StageSim.cs](src-Engineer-Planner-StageSim.cs) | The vessel's stages worked out as KSP's delta-v simulation does (src/Engineer/README.md), with one difference: engines that breathe air do not burn in the stages. |
-| [Turning.cs](src-Engineer-Planner-Turning.cs) | How fast what flies a step can turn (docs/player/planner.md) is the time to turn it by 90 degrees about its pitch or yaw axis, whichever is slower. |
-| [VesselShape.cs](src-Engineer-Planner-VesselShape.cs) | The sections of the vessel as parts of it (src/Engineer/README.md). |
-| [PlannerPanel.cs](src-Engineer-PlannerPanel.cs) | The planner (docs/player/planner.md) as a fifth panel of the editor, made as KSP's crew panel is. |
-| [StageTable.cs](src-Engineer-StageTable.cs) | The rocket equation and the propellant thrusters can burn, as the planner works with them. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Engineer)

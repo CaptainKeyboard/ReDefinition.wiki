@@ -58,44 +58,8 @@ and Vendor use it, and so do the files directly under `src/`.
 - `ModWindowsAddon` calls `SettingsWindow.SceneChanged` once a scene's GUI is ready, so waiting
   changes of the last scene drop ([`src/Window/ModWindowsAddon.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Window/ModWindowsAddon.cs)).
 
-700 elements in 33 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Modules](src-Modules), [Proxy](src-Proxy), [Settings](src-Settings), [Ui](src-Ui), [Vendor](src-Vendor)
 
-**Used by:** [add-on](src), [Api](src-Api), [Diagnostics](src-Diagnostics), [Engineer](src-Engineer), [Hud](src-Hud), [Modules](src-Modules), [Probe](src-Probe), [Ui](src-Ui), [Vendor](src-Vendor)
+**Used by:** [Api](src-Api), [Diagnostics](src-Diagnostics), [Engineer](src-Engineer), [Hud](src-Hud), [Modules](src-Modules), [Probe](src-Probe), [Ui](src-Ui), [Vendor](src-Vendor)
 
-| File | What it is |
-|---|---|
-| [BundleNotice.cs](src-Window-BundleNotice.cs) | The main menu's word about ReDefinition. |
-| [Conflicts.cs](src-Window-Conflicts.cs) | Which bindings in the Keys tab share a combination in the same situation. |
-| [AxisCapture.cs](src-Window-Controls-AxisCapture.cs) | Taking an axis from the player, as KSP's own input screen does it (SettingsInputBinding.SetupAxis and Update, decompiled). |
-| [KeyCapture.cs](src-Window-Controls-KeyCapture.cs) | Taking a key from the player: the row says it is listening, the next key pressed is taken, Escape cancels (and does nothing else: EscapeGuard). |
-| [KspAxes.cs](src-Window-Controls-KspAxes.cs) | KSP's joystick and gamepad axes, as its input screen lists them (InputSettings.xml in sharedassets3.assets): the flight controls, the four custom axes, the wheels, EVA and the camera. |
-| [KspKeyBindings.cs](src-Window-Controls-KspKeyBindings.cs) | KSP's own key bindings, read from GameSettings rather than listed by hand: every static KeyBinding field there (about 119 in KSP 1.12.5), each with a primary and a secondary key. |
-| [GameRestart.cs](src-Window-GameRestart.cs) | KSP started anew, for settings that take effect only at a start. |
-| [KspSettingsSection.cs](src-Window-KspSettingsSection.cs) | A ReDefinition section in KSP's own settings dialog -- the one the pause menus of flight and the space centre open -- at the end of its graphics part. |
-| [KspShipped.cs](src-Window-KspShipped.cs) | What KSP ships for its settings, read without touching the player's. |
-| [KspUiState.cs](src-Window-KspUiState.cs) | Whether KSP's interface shows, as the mods read it. |
-| [LoadingScreenWindows.cs](src-Window-LoadingScreenWindows.cs) | Keeps the Toolbar's buttons and MechJeb's menu off KSP's black screen between scenes. |
-| [MainMenuEntry.cs](src-Window-MainMenuEntry.cs) | A ReDefinition entry in KSP's main menu, directly under Settings. |
-| [ModWindowClose.cs](src-Window-ModWindowClose.cs) | A close button on the own settings window of a mod bundled here. |
-| [ModWindowsAddon.cs](src-Window-ModWindowsAddon.cs) | The windows around the bundled settings: close buttons on the mods' own windows (ModWindowClose), the toolbar buttons taken over (ToolbarTakeover), and the open settings window following a change made in another window. |
-| [PauseMenuEntry.cs](src-Window-PauseMenuEntry.cs) | A ReDefinition button in the menu Escape opens, next to KSP's own. |
-| [ProxyNotice.cs](src-Window-ProxyNotice.cs) | The main menu's word, once a game, where Windows refused the dxgi.dll proxy next to KSP\_x64.exe (ProxyLoad): without it, DLSS, AMD's upscaler, frame generation and raytracing are missing, and nothing else would say why. |
-| [SettingsWindow.Ampere.cs](src-Window-SettingsWindow-SettingsWindow.Ampere.cs) |  |
-| [SettingsWindow.Apply.cs](src-Window-SettingsWindow-SettingsWindow.Apply.cs) | Apply and Accept as one ordered pipeline (Apply), Cancel, and what waits for either: the window's rows against what the game and the mods hold. |
-| [SettingsWindow.Axes.cs](src-Window-SettingsWindow-SettingsWindow.Axes.cs) | The Axes tab: KSP's joystick and gamepad axes (KspAxes), each with its primary and its secondary binding. |
-| [SettingsWindow.BundledRows.cs](src-Window-SettingsWindow-SettingsWindow.BundledRows.cs) | A bundled mod's row: its control over the edit model, by the kind of setting, and a choice row's list, which a value from outside it joins. |
-| [SettingsWindow.Folds.cs](src-Window-SettingsWindow-SettingsWindow.Folds.cs) | Groups that open and fold, for the long tabs -- Gameplay, Axes, Devices -- as the Keys tab's sections do: a header button with the group's name, and the rows shown only while it is open. |
-| [SettingsWindow.Interface.cs](src-Window-SettingsWindow-SettingsWindow.Interface.cs) | The Mods / Toolbar tab: Replace original settings, the bundling switch, the toolbar buttons, Restore, and what the window cannot show. |
-| [SettingsWindow.Keys.cs](src-Window-SettingsWindow-SettingsWindow.Keys.cs) | The Keys tab: every binding a player has -- ReDefinition's own, the bundled mods' and KSP's -- with a search field above them, since KSP alone brings about 119. |
-| [SettingsWindow.Layout.cs](src-Window-SettingsWindow-SettingsWindow.Layout.cs) | KSP's keyboard layout, above the Keys tab's bindings as in KSP's input screen, and as that screen offers it (SettingsLayoutConfig, SettingsKeyboardLayoutOs, SettingsKeyboardLayoutInput, decompiled). |
-| [SettingsWindow.Navigation.cs](src-Window-SettingsWindow-SettingsWindow.Navigation.cs) | How the settings window is found through. |
-| [SettingsWindow.Probe.cs](src-Window-SettingsWindow-SettingsWindow.Probe.cs) | For the scene probe's window steps (Probe.WindowProbe): a row set as the player's click sets it, and Accept as its button runs it. |
-| [SettingsWindow.Profiles.cs](src-Window-SettingsWindow-SettingsWindow.Profiles.cs) | The Graphics tab: the profiles Low to Max, their status line, and Reset, which fills every row with its default and chooses High over it. |
-| [SettingsWindow.Waiting.cs](src-Window-SettingsWindow-SettingsWindow.Waiting.cs) | Changes that do not take effect at once, said between Reset and Apply in yellow: rows changed and not applied yet, and rows applied that wait for the next scene or a restart -- the bundled mods' and ReDefinition's own. |
-| [SettingsWindow.cs](src-Window-SettingsWindow-SettingsWindow.cs) | One window for the settings -- KSP's own, ReDefinition's and those of the mods bundled here -- sorted by feature, as KSP's own settings screen sorts, with the mod a setting comes from named beside it. |
-| [ToolbarButton.cs](src-Window-ToolbarButton.cs) | Button in KSP's own toolbar. |
-| [ToolbarHides.cs](src-Window-ToolbarHides.cs) | Toolbar buttons ReDefinition hides for good, whatever the bundling, where its settings window holds what the button did (ToolbarTakeover.KeepOwn). |
-| [ToolbarTakeover.cs](src-Window-ToolbarTakeover.cs) | Hides the toolbar buttons of the mods whose settings are bundled here, for the run, and brings them back when the bundling is switched off. |
-| [WindowPause.cs](src-Window-WindowPause.cs) | The pause button at the top of the settings window: while it is on and the window is open, game time stands still. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Window)

@@ -58,56 +58,8 @@ Api, Diagnostics, Fsr3, Menu, Modules, Probe, Raytracing, Scenery and Ui name it
 - [`src/Upscaler/Rig/ShaderBundle.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Upscaler/Rig/ShaderBundle.cs) loads compute shaders built in `unity/` for Unity 2019.4.18f1.
   The game cannot compile shaders at run time.
 
-1434 elements in 45 files, 100.0 % documented.
-
 **Uses:** [Api](src-Api), [Core](src-Core), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Settings](src-Settings)
 
-**Used by:** [add-on](src), [Api](src-Api), [Diagnostics](src-Diagnostics), [Modules](src-Modules), [Raytracing](src-Raytracing), [Scenery](src-Scenery), [Ui](src-Ui)
+**Used by:** [Api](src-Api), [Diagnostics](src-Diagnostics), [Modules](src-Modules), [Raytracing](src-Raytracing), [Scenery](src-Scenery), [Ui](src-Ui)
 
-| File | What it is |
-|---|---|
-| [DeferredCompatibility.cs](src-Upscaler-Compatibility-DeferredCompatibility.cs) | Deferred's screen-space reflections size their textures and command buffers once, by their camera, and again only when HDR or VR change (ScreenSpaceReflections.OnPreRender, "also need to detect width/height changes here"). |
-| [EveCompatibility.cs](src-Upscaler-Compatibility-EveCompatibility.cs) | Two parts of EVE Redux size themselves once by their camera and never again, and the rig changes that size whenever it attaches, detaches or changes the mode. |
-| [HostStack.Duplicates.cs](src-Upscaler-Compatibility-HostStack.Duplicates.cs) | The other mods' antialiasing without a second one on the same camera, while ReDefinition neither upscales nor generates frames (OwnSettings.OneAntialiasing). |
-| [HostStack.Kfg.cs](src-Upscaler-Compatibility-HostStack.Kfg.cs) | Kerbal Frame Generator (HostStack). |
-| [HostStack.ScattererTaa.cs](src-Upscaler-Compatibility-HostStack.ScattererTaa.cs) | Scatterer's TAA and what it leaves behind (HostStack). |
-| [HostStack.Smaa.cs](src-Upscaler-Compatibility-HostStack.Smaa.cs) | Scatterer's and Deferred's SMAA (HostStack). |
-| [HostStack.Tufx.cs](src-Upscaler-Compatibility-HostStack.Tufx.cs) | TUFX's antialiasing (HostStack). |
-| [HostStack.cs](src-Upscaler-Compatibility-HostStack.cs) | Reads and configures the temporal and spatial filters of other mods. |
-| [ScattererCompatibility.cs](src-Upscaler-Compatibility-ScattererCompatibility.cs) | Scatterer's raymarched godrays, the light shafts through EVE's clouds (useRaymarchedCloudGodrays in its config), size themselves by the screen, not by their camera. |
-| [TufxPostProcessing.cs](src-Upscaler-Compatibility-TufxPostProcessing.cs) | TUFX's post-processing, split around the upscaler. |
-| [RenderInterpolation.cs](src-Upscaler-FrameGeneration-RenderInterpolation.cs) | The active vessel drawn where it is between the last two physics steps rather than where the last step left it. |
-| [StepInterpolator.cs](src-Upscaler-FrameGeneration-StepInterpolator.cs) | The arithmetic of RenderInterpolation, apart from KSP so the tests can run it. |
-| [VesselShadowLayer.cs](src-Upscaler-FrameGeneration-VesselShadowLayer.cs) | The active vessel's shadow kept out of frame generation's motion. |
-| [CloudMotionVectors.cs](src-Upscaler-MotionVectors-CloudMotionVectors.cs) | EVE's raymarched clouds in the motion vectors every upscaler and frame generation read. |
-| [EveCloudMotion.cs](src-Upscaler-MotionVectors-EveCloudMotion.cs) | EVE's raymarched clouds and the upscaler's jitter. |
-| [MotionVectorAudit.cs](src-Upscaler-MotionVectors-MotionVectorAudit.cs) | An instrument: whether the motion vectors every upscaler reads are right on the active vessel and on the ground around it, logged about every ten seconds in flight while the rig runs with the diagnostic measurements on (ReDefinitionAddon.DebugMode). |
-| [ScaledSpaceMotion.cs](src-Upscaler-MotionVectors-ScaledSpaceMotion.cs) | The distant planets' own motion in the motion vectors. |
-| [SceneMotion.cs](src-Upscaler-MotionVectors-SceneMotion.cs) | The scene camera's move from the frame before to this one, against the main body, as a matrix from this frame's clip space into the frame before's. |
-| [SkinnedMotionVectors.cs](src-Upscaler-MotionVectors-SkinnedMotionVectors.cs) | Motion vectors for skinned geometry: kerbals, and planted flags, whose part plays its deploy animation (FlagSite) on a skinned mesh, as the editor's background flag has one (EditorBackgroundFlag; both decompiled). |
-| [UnityMotionRepair.cs](src-Upscaler-MotionVectors-UnityMotionRepair.cs) | Unity's motion vectors of the flight camera, repaired where Unity has not written them. |
-| [VesselMotionVectors.cs](src-Upscaler-MotionVectors-VesselMotionVectors.cs) | The active vessel's depth and motion vectors, and those of the vessels it dropped near it, written by the rig and checked on every pixel. |
-| [CameraRedirect.cs](src-Upscaler-Rig-CameraRedirect.cs) | Redirects a camera into a shared RenderTexture and puts everything back the way it was afterwards. |
-| [CameraSurvey.cs](src-Upscaler-Rig-CameraSurvey.cs) | Which cameras exist, in what order, drawing into what -- into KSP.log on its hotkey (the Keys tab), for a camera stack that behaves unexpectedly. |
-| [FrameRateMeter.cs](src-Upscaler-Rig-FrameRateMeter.cs) | Running mean of the frame time. |
-| [KspMipmapBias.cs](src-Upscaler-Rig-KspMipmapBias.cs) | Applies the mipmap bias only to textures that end up in the upscaled image. |
-| [QualityOverrides.cs](src-Upscaler-Rig-QualityOverrides.cs) | Game-wide quality settings for the time the upscaler runs. |
-| [RcasSharpener.cs](src-Upscaler-Rig-RcasSharpener.cs) | FSR 3's RCAS pass on its own, after DLSS and XeSS. |
-| [RenderTextures.cs](src-Upscaler-Rig-RenderTextures.cs) | The render textures of the upscaler and the passes around it: made, checked and released. |
-| [ScreenCoordinates.cs](src-Upscaler-Rig-ScreenCoordinates.cs) | The screen's pixels for every camera the rig draws into its texture in place of the screen. |
-| [ShaderBundle.cs](src-Upscaler-Rig-ShaderBundle.cs) | Loads the precompiled compute shaders from the AssetBundle. |
-| [StageDump.cs](src-Upscaler-Rig-StageDump.cs) | The diagnostics window's screen recording also writes the frame's stages, for following a fault through the pipeline away from the game. |
-| [UpscalerCameras.cs](src-Upscaler-Rig-UpscalerCameras.cs) | The rig's cameras: the 3D stack redirected into the render-size texture (CameraRedirect), and the presenter camera behind it that writes the result into the frame buffer before the UI cameras draw on top (UpscalerPresenter). |
-| [UpscalerInputs.cs](src-Upscaler-Rig-UpscalerInputs.cs) | What the upscalers and frame generation take beside the colour, prepared on the scene camera. |
-| [UpscalerMasks.cs](src-Upscaler-Rig-UpscalerMasks.cs) | The two masks FSR takes beside colour, depth and motion vectors (docs/development/flow-frame.md, "The masks for FSR 3"). |
-| [UpscalerOverlay.cs](src-Upscaler-Rig-UpscalerOverlay.cs) | On the rig's overlay camera: the handlers other mods registered for overlays fill its buffer as it culls (UpscalerRig.FillOverlay). |
-| [UpscalerPresenter.cs](src-Upscaler-Rig-UpscalerPresenter.cs) | Writes the finished image into the frame buffer, from a camera of its own. |
-| [UpscalerRig.CameraMotion.cs](src-Upscaler-Rig-UpscalerRig.CameraMotion.cs) | The rig's part for the camera: the instrument for camera motion and the floating origin, and the Debug switch for fast turns. |
-| [UpscalerRig.Diagnostics.cs](src-Upscaler-Rig-UpscalerRig.Diagnostics.cs) | The rig's part for "Write diagnostics to log": what the cameras, the inputs, the masks and the proxy's textures hold, read back where numbers are needed. |
-| [UpscalerRig.Hooks.cs](src-Upscaler-Rig-UpscalerRig.Hooks.cs) | The rig's part for the hooks other mods register (ReDefinition.Api.Hooks, SharedFrame): motion vectors into the capture, the upscaled image, and an overlay after the scene. |
-| [UpscalerRig.HudLess.cs](src-Upscaler-Rig-UpscalerRig.HudLess.cs) | The rig's part for frame generation's HUD-less copy: the backbuffer taken after the last camera that draws the scene, before the UI. |
-| [UpscalerRig.Native.cs](src-Upscaler-Rig-UpscalerRig.Native.cs) | The rig's part for the upscalers that run in the dxgi.dll proxy, DLSS, AMD's DLL and XeSS: the textures handed to it, the packets, and what its state means. |
-| [UpscalerRig.Preview.cs](src-Upscaler-Rig-UpscalerRig.Preview.cs) | The rig's part for the preview of what the upscaler receives, in the diagnostics window. |
-| [UpscalerRig.Reconstruction.cs](src-Upscaler-Rig-UpscalerRig.Reconstruction.cs) | DLSS Ray Reconstruction in DLSS Super Resolution's place while the scene camera is raytraced (docs/development/flow-raytracing.md). |
-| [UpscalerRig.cs](src-Upscaler-Rig-UpscalerRig.cs) | The upscaler on one scene. |
-| [UpscalerTextures.cs](src-Upscaler-Rig-UpscalerTextures.cs) | The rig's textures. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Upscaler)

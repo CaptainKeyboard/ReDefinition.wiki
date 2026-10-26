@@ -52,23 +52,8 @@ use it, and so do the files directly under `src/`.
 - `UnityMouseEvents.Install` logs a warning and installs nothing if `PreUpdate.SendMouseEvents` is
   not in the player loop ([`src/Ui/UnityMouseEvents.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Ui/UnityMouseEvents.cs)).
 
-124 elements in 12 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Upscaler](src-Upscaler), [Window](src-Window)
 
-**Used by:** [add-on](src), [Api](src-Api), [Diagnostics](src-Diagnostics), [Engineer](src-Engineer), [Hud](src-Hud), [Probe](src-Probe), [Vendor](src-Vendor), [Window](src-Window)
+**Used by:** [Api](src-Api), [Diagnostics](src-Diagnostics), [Engineer](src-Engineer), [Hud](src-Hud), [Probe](src-Probe), [Vendor](src-Vendor), [Window](src-Window)
 
-| File | What it is |
-|---|---|
-| [ConfirmDialog.cs](src-Ui-ConfirmDialog.cs) | A question in the middle of the screen with a button that does it and KSP's Cancel, shielded from clicks through it (UnityMouseEvents.Shield). |
-| [DialogOverWindow.cs](src-Ui-DialogOverWindow.cs) | A dialog that stands over the settings window, such as a question or NVIDIA's download, set apart from it. |
-| [DialogTooltips.cs](src-Ui-DialogTooltips.cs) | Tooltips for KSP's dialog elements. |
-| [EscapeGuard.cs](src-Ui-EscapeGuard.cs) | An Escape that cancelled something in one of ReDefinition's dialogs -- a row listening for a key or an axis, a text field being typed into -- does nothing else. |
-| [IconSprites.cs](src-Ui-IconSprites.cs) | Sprites of whole textures from GameData, by their GameDatabase path, made once and kept: the textures stay loaded for the whole game. |
-| [ScreenFit.cs](src-Ui-ScreenFit.cs) | A dialog of ReDefinition's kept within the screen at KSP's UI scale. |
-| [ScrollThrough.cs](src-Ui-ScrollThrough.cs) | The mouse wheel over a button still scrolls the list under it. |
-| [TabScrollList.cs](src-Ui-TabScrollList.cs) | The settings window's scroll list, which every tab's page shares. |
-| [TooltipText.cs](src-Ui-TooltipText.cs) | KSP's tooltip draws its text as one line across the screen: a text breaks its own lines. |
-| [UiHygiene.cs](src-Ui-UiHygiene.cs) | What every control ReDefinition makes itself has to get right, in one place. |
-| [UnityMouseEvents.cs](src-Ui-UnityMouseEvents.cs) | Unity's mouse events (OnMouseDown, OnMouseEnter and the rest, sent to the collider under the cursor) skip every camera that renders into a texture. |
-| [WindowBackdrop.cs](src-Ui-WindowBackdrop.cs) | How the settings window stands against what is behind it. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Ui)

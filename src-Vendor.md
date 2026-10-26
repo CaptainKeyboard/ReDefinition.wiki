@@ -47,20 +47,8 @@ It uses Core, Modules, Proxy, Ui and Window. Modules, Probe, Settings and Window
 - DLSS takes new files at once. Streamline and the Intel frame generation DLLs load when KSP
   starts, so frame generation runs after a restart.
 
-300 elements in 9 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Modules](src-Modules), [Proxy](src-Proxy), [Ui](src-Ui), [Window](src-Window)
 
 **Used by:** [Modules](src-Modules), [Probe](src-Probe), [Settings](src-Settings), [Window](src-Window)
 
-| File | What it is |
-|---|---|
-| [AmpereFrameGeneration.cs](src-Vendor-AmpereFrameGeneration.cs) | DLSS frame generation on GeForce RTX 30 and RTX 20 through sdli1995's dlssg\_for\_sm86 (AmperePackage), which ReDefinition neither ships nor downloads: offered in the settings window on those GPUs, as NvidiaDownloader offers NVIDIA's files. |
-| [AmpereOptions.cs](src-Vendor-AmpereOptions.cs) | The choices of dlssg\_for\_sm86's dlssg\_sm86.ini (AmperePackage) the settings window offers, and the editing of that file in place: its comments, which are the project's own instructions, stay as they are. |
-| [AmperePackage.cs](src-Vendor-AmperePackage.cs) | dlssg\_for\_sm86, sdli1995's community project (MIT; NVIDIA's DLSS frame generation runtime and kernels rebuilt from it inside), runs DLSS frame generation on GeForce RTX 30 and RTX 20. |
-| [GpuClass.cs](src-Vendor-GpuClass.cs) | The classes of graphics card the profiles' values differ by: what the card can run, not a model. |
-| [IntelDownloader.cs](src-Vendor-IntelDownloader.cs) | The player's download of Intel's DLLs (IntelFiles) from Intel's own release of the XeSS SDK on GitHub, as NvidiaDownloader does NVIDIA's. |
-| [IntelFiles.cs](src-Vendor-IntelFiles.cs) | Intel's DLLs XeSS needs, as they lie in Intel's own release of the XeSS SDK 3.0.2 on GitHub: libxess.dll for XeSS super resolution, libxess\_fg.dll and libxell.dll for XeSS frame generation and XeLL. |
-| [NvidiaDownloader.cs](src-Vendor-NvidiaDownloader.cs) | The player's download of NVIDIA's DLLs (NvidiaFiles) from NVIDIA's own release on GitHub. |
-| [NvidiaFiles.cs](src-Vendor-NvidiaFiles.cs) | NVIDIA's DLLs DLSS and DLSS frame generation need, as they lie in NVIDIA's own release of the Streamline SDK 2.14.16 on GitHub, and what the player's GPU gets of them. |
-| [TechniqueFiles.cs](src-Vendor-TechniqueFiles.cs) | What choosing a technique whose files are missing does. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Vendor)

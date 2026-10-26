@@ -57,7 +57,7 @@ Switches for probes, profilers and test scenes. A player never gives them. `Comm
 | `-redefinitionProbeNoParallaxScatterRays` | [`src/Raytracing/Ksp/RtKspSources.cs:461`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKspSources.cs#L461) |
 | `-redefinitionProbeNoProbeShadows` | [`src/Probe/GpuProfiler.cs:131`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/GpuProfiler.cs#L131) |
 | `-redefinitionProbeNoRayReconstruction` | [`src/Upscaler/Rig/UpscalerRig.Reconstruction.cs:77`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Upscaler/Rig/UpscalerRig.Reconstruction.cs#L77) |
-| `-redefinitionProbeNoRtClouds` | [`src/Raytracing/Ksp/RtKsp.cs:266`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKsp.cs#L266) |
+| `-redefinitionProbeNoRtClouds` | [`src/Raytracing/Ksp/RtKsp.cs:265`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Raytracing/Ksp/RtKsp.cs#L265) |
 | `-redefinitionProbeOcean` | [`src/Probe/LightProbe.cs:30`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/LightProbe.cs#L30) |
 | `-redefinitionProbePadFx` | [`src/Probe/LightProbe.cs:34`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/LightProbe.cs#L34) |
 | `-redefinitionProbePerf` | [`src/Probe/LightProbe.cs:37`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Probe/LightProbe.cs#L37) |

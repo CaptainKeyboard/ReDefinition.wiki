@@ -49,17 +49,8 @@ Modules, Probe and Raytracing name it.
   checked against (`ForeignAssumptions.ParallaxScatters`). Otherwise `Available` is false and
   both users leave the scatters out.
 
-219 elements in 6 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Upscaler](src-Upscaler)
 
 **Used by:** [Modules](src-Modules), [Probe](src-Probe)
 
-| File | What it is |
-|---|---|
-| [FireflyIdle.cs](src-Scenery-FireflyIdle.cs) | Firefly's re-entry effects not drawn while they show nothing. |
-| [KscGrass.cs](src-Scenery-KscGrass.cs) | Parallax's grass on the space centre's lawns. |
-| [KscGround.cs](src-Scenery-KscGround.cs) | The space centre's lawns drawn as Parallax's terrain beside them. |
-| [ParallaxScatterFields.cs](src-Scenery-ParallaxScatterFields.cs) | Parallax Continued's scatters as ReDefinition reads them, for the space centre's grass (KscGrass) and the rays (Raytracing.RtKspMods.ParallaxScatter). |
-| [ReflectionProbeFix.cs](src-Scenery-ReflectionProbeFix.cs) | KSP's flight reflection probe switched on again after it was switched off outside a flight (KSP 1.12.5, decompiled). |
-| [RunwayLights.cs](src-Scenery-RunwayLights.cs) | The runway's lights dimmed. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Scenery)

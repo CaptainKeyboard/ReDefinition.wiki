@@ -45,16 +45,6 @@ It uses Core. Ui uses it.
 - `ModWindowScale` puts the previous `GUI.matrix` back in a postfix and in a finalizer, so a
   throwing window call leaves it as it was ([`src/Scaling/ModWindowScale.cs`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/Scaling/ModWindowScale.cs)).
 
-125 elements in 7 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core)
 
-| File | What it is |
-|---|---|
-| [MapNodeScale.cs](src-Scaling-MapNodeScale.cs) | The scaling itself; KSPAddon starts a class in one scene, hence one subclass per scene. |
-| [ModWindowScale.cs](src-Scaling-ModWindowScale.cs) | Other mods' IMGUI windows at KSP's UI scale. |
-| [OtherScalers.cs](src-Scaling-OtherScalers.cs) | Other mods that scale what ReDefinition scales, their scaling turned off so that ReDefinition's applies alone and nothing is scaled twice. |
-| [ScalingAddon.cs](src-Scaling-ScalingAddon.cs) | Installs what scales at KSP's methods (ScalingHooks, RnDNodeHooks) and other mods' windows (ModWindowScale), and turns off other mods' scaling of the same things (OtherScalers), once, as the game starts. |
-| [ScalingHooks.cs](src-Scaling-ScalingHooks.cs) | What KSP sizes once, as it makes it, at a fixed number of pixels (src/Scaling/README.md; decompiled). |
-| [SpaceCentreScaling.cs](src-Scaling-SpaceCentreScaling.cs) | The R&D screen. |
-| [UiScaling.cs](src-Scaling-UiScaling.cs) | The scale for what KSP draws at a fixed number of pixels, whatever its UI scale (src/Scaling/README.md), and the mods that scale the same things, whose scaling OtherScalers turns off. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Scaling)

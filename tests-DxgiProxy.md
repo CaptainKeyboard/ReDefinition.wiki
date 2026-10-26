@@ -65,12 +65,4 @@ The full list of variables, with what each does, is in
   (`KspRtStructSizes` in [`tests/DxgiProxy/RaytracingHarness.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/DxgiProxy/RaytracingHarness.cpp)).
 - Run `ProxyHarness` after every change to the proxy.
 
-378 elements in 5 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [HarnessPass.hlsl](tests-DxgiProxy-HarnessPass.hlsl) | The harness's compute pass for Direct3D 12 for mods, compiled to DXIL by the build (CMakeLists.txt) where the Windows SDK's dxc is found; ProxyHarness.cpp compiles the same source to DXBC itself. |
-| [OmmProbe.hlsl](tests-DxgiProxy-OmmProbe.hlsl) | The harness's check of an opacity micromap against the driver (RaytracingHarness.cpp, RaytracingOmmHarness.cpp): a ray at the centre of each micro-triangle of each of a grid of triangles, every triangle with an OMM of its own. |
-| [ProxyHarness.cpp](tests-DxgiProxy-ProxyHarness.cpp) | The per-frame packet, laid out as FrameGeneration.h declares it; the sizes and offsets are the ones FrameGeneration.h asserts for its own. |
-| [RaytracingHarness.cpp](tests-DxgiProxy-RaytracingHarness.cpp) | A point or direction in double precision, as the CPU's references take it. |
-| [RaytracingOmmHarness.cpp](tests-DxgiProxy-RaytracingOmmHarness.cpp) | NVAPI's functions for opacity micromaps, from the driver's nvapi64.dll. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/tests/DxgiProxy)

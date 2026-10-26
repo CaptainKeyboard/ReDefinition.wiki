@@ -33,7 +33,6 @@
 - [Proxy exports](Index-proxy-exports)
 - [Proxy ini keys](Index-proxy-ini-keys)
 - [Registrations](Index-registrations)
-- [Types](Index-types)
 
 **Code by area**
 
@@ -68,5 +67,3 @@
 - [GameData-ReDefinition](GameData-ReDefinition)
 - [tests-DxgiProxy](tests-DxgiProxy)
 - [tests-RaytracingPlayer](tests-RaytracingPlayer)
-- [tools](tools)
-- [unity-Assets](unity-Assets)

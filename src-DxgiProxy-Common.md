@@ -48,15 +48,4 @@ It uses nothing of the proxy. Every other folder uses it.
 - The log is next to the executable, not in the working directory. The working directory of a
   Steam launch is not reliably the game folder ([`src/DxgiProxy/Common/Log.cpp`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/src/DxgiProxy/Common/Log.cpp)).
 
-188 elements in 8 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [Config.cpp](src-DxgiProxy-Common-Config.cpp) | The settings, the ini's write time they were read at, and when the file was last looked at (once a second at most). |
-| [Config.h](src-DxgiProxy-Common-Config.h) | Every setting of the ini's [Proxy] section, with its default. |
-| [D3d12Util.h](src-DxgiProxy-Common-D3d12Util.h) | FrameGenerationInputs.cpp: the typed format of a typeless one. |
-| [FileUtil.cpp](src-DxgiProxy-Common-FileUtil.cpp) |  |
-| [FileUtil.h](src-DxgiProxy-Common-FileUtil.h) | UTF-8, for log lines and status texts. |
-| [Log.cpp](src-DxgiProxy-Common-Log.cpp) | The open log file, null while closed, and the mutex every line and the opening and closing hold. |
-| [Log.h](src-DxgiProxy-Common-Log.h) | Opens the log file anew, emptying it; nothing where it is already open. |
-| [ProjectIdentity.h](src-DxgiProxy-Common-ProjectIdentity.h) | What ReDefinition tells NVIDIA's libraries it is, DLSS (Dlss.cpp) and DLSS frame generation (Streamline.cpp) alike. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Common)

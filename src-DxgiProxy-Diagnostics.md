@@ -46,11 +46,4 @@ It uses `Common` and `SwapChain` (`SwapChainProxy.h`). `Managed` exports both to
 - `GpuProfiler` and the recorder are never destroyed, because they hold Direct3D objects that may
   be gone at process exit.
 
-99 elements in 4 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [GpuProfiler.cpp](src-DxgiProxy-Diagnostics-GpuProfiler.cpp) |  |
-| [GpuProfiler.h](src-DxgiProxy-Diagnostics-GpuProfiler.h) | The timestamp queries of the last few frames on Unity's device, and the last complete frame's result. |
-| [ScreenRecorder.cpp](src-DxgiProxy-Diagnostics-ScreenRecorder.cpp) | The game's frames, where the desktop's copy is refused (RecordBackBuffer). |
-| [ScreenRecorder.h](src-DxgiProxy-Diagnostics-ScreenRecorder.h) | Declared only: the recorder takes them as pointers. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Diagnostics)

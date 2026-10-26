@@ -58,20 +58,8 @@ Window use it.
 For the design see [Architecture](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/architecture.md) and
 [Add a setting](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/howto-add-a-setting.md).
 
-339 elements in 9 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Dashboard](src-Dashboard), [Diagnostics](src-Diagnostics), [Hud](src-Hud), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Scenery](src-Scenery), [Settings](src-Settings), [Upscaler](src-Upscaler), [Vendor](src-Vendor), [Window](src-Window)
 
 **Used by:** [Dashboard](src-Dashboard), [Diagnostics](src-Diagnostics), [Hud](src-Hud), [Menu](src-Menu), [Probe](src-Probe), [Raytracing](src-Raytracing), [Vendor](src-Vendor), [Window](src-Window)
 
-| File | What it is |
-|---|---|
-| [AutoSettings.cs](src-Modules-AutoSettings.cs) | What "Auto" means for the settings that have it: the value for the player's graphics card and screen, not a default of the profile. |
-| [GraphicsModule.cs](src-Modules-GraphicsModule.cs) | A module made of its settings. |
-| [ModuleProfiles.cs](src-Modules-ModuleProfiles.cs) | A graphics profile's MODULE nodes (docs/player/graphics-profiles.md) onto ReDefinition's own modules (OurModules); the registered mods' part is ProfileApplier's. |
-| [OurModules.cs](src-Modules-OurModules.cs) | ReDefinition's own features as modules (docs/development/architecture.md): the upscaler, frame generation, raytracing, the hotkeys, the flight interface and the scaling of mods' windows, their settings over ReDefinition's settings file (OwnSettings). |
-| [OwnSettings.cs](src-Modules-OwnSettings.cs) | What the player chose, kept across sessions. |
-| [OwnSettingsReset.cs](src-Modules-OwnSettingsReset.cs) | ReDefinition's own settings as the settings window's Reset leaves them. |
-| [ReDefinitionAddon.Setters.cs](src-Modules-ReDefinitionAddon.Setters.cs) | The add-on's setters: how each change to its own settings takes effect, on the rig or by building it anew. |
-| [ReDefinitionAddon.Settings.cs](src-Modules-ReDefinitionAddon.Settings.cs) | The add-on's part for its settings: what they are, how a change takes effect, and how they are loaded, saved and applied from a settings view. |
-| [TechniqueAvailability.cs](src-Modules-TechniqueAvailability.cs) | Which techniques of the upscaler row and the frame generation row the card and the proxy can run, and which of those still wait for files. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Modules)

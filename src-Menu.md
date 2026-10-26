@@ -48,11 +48,6 @@ It uses Core, Modules, Probe and Upscaler. No other area names it; KSP starts it
 - If the descent is left early, `KscArrivalDescent.OnDestroy` puts KSP's interface back and closes
   the picture, which would otherwise outlive the scene.
 
-124 elements in 2 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Modules](src-Modules)
 
-| File | What it is |
-|---|---|
-| [KscArrival.cs](src-Menu-KscArrival.cs) | The way from the main menu to the space centre as one flight. |
-| [MenuFireworks.cs](src-Menu-MenuFireworks.cs) | Fireworks on Kerbin's night side in the main menu (OwnSettings.MenuFireworks). |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Menu)

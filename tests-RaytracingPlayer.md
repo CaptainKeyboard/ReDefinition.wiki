@@ -59,15 +59,4 @@ and `--upscale`.
 - The player's `ProjectSettings` stay at the game's Unity version, `2019.4.18f1`
   ([`tests/RaytracingPlayer/ProjectSettings/ProjectVersion.txt`](https://github.com/CaptainKeyboard/ReDefinition/blob/main/tests/RaytracingPlayer/ProjectSettings/ProjectVersion.txt)).
 
-169 elements in 8 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [BuildPlayer.cs](tests-RaytracingPlayer-Assets-Editor-BuildPlayer.cs) | Builds the raytracing test player (docs/development/flow-raytracing.md, "Testing without the game"). |
-| [DeferredStub.cs](tests-RaytracingPlayer-Assets-Runner-DeferredStub.cs) | Deferred's main type, as ForeignAssumptions.DeferredReflections looks for it: the player sets Deferred's shaders and globals itself (RtPlayerRunner.LoadDeferred), and this assembly names the globals as Deferred's does. |
-| [GameStubs.cs](tests-RaytracingPlayer-Assets-Runner-GameStubs.cs) | The GPU profiler's markers that RtCamera puts in its command buffers, as src/Probe/GpuProfiler.cs has them: the test player has no profiler, so none are put in. |
-| [ReDefinitionTestReadSsr.shader](tests-RaytracingPlayer-Assets-Runner-Resources-ReDefinitionTestReadSsr.shader) | What Scatterer's ocean reads where it is shaded, after the opaque image effects: Deferred's ssrOutput, copied for the player's check of the ocean's reflections. |
-| [RtPlayerRunner.cs](tests-RaytracingPlayer-Assets-Runner-RtPlayerRunner.cs) | The raytracing test player's run (docs/development/flow-raytracing.md, "Testing without the game"). |
-| [RtTurnRunner.cs](tests-RaytracingPlayer-Assets-Runner-RtTurnRunner.cs) | The camera turning around a rocket on its pad, as in the game's recordings, for tools/analyze\_rt\_turn.py. |
-| [RtTurnUpscale.cs](tests-RaytracingPlayer-Assets-Runner-RtTurnUpscale.cs) | The turn through one of the upscalers, as UpscalerRig sends each: FSR 3 through its Unity port, DLSS and AMD's upscaler through the proxy (DlssBridge, AmdUpscalerBridge). |
-| [UpscalerRigStub.cs](tests-RaytracingPlayer-Assets-Runner-UpscalerRigStub.cs) | The one value of the game's rig that the FSR 3 port reads (Fsr3UpscalerContext's check of the sharpness), as src/Upscaler/Rig/UpscalerRig.cs has it. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/tests/RaytracingPlayer)

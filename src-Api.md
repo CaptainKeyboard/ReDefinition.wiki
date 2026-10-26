@@ -55,21 +55,8 @@ For the contract in full see [Shared foundation](https://github.com/CaptainKeybo
 mod authors and [Shared foundation](https://github.com/CaptainKeyboard/ReDefinition/blob/main/docs/development/flow-mod-interface.md) for the
 internals.
 
-136 elements in 10 files, 100.0 % documented.
-
 **Uses:** [Core](src-Core), [Proxy](src-Proxy), [Settings](src-Settings), [Ui](src-Ui), [Upscaler](src-Upscaler), [Window](src-Window)
 
-**Used by:** [add-on](src), [Diagnostics](src-Diagnostics), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Settings](src-Settings), [Upscaler](src-Upscaler)
+**Used by:** [Diagnostics](src-Diagnostics), [Proxy](src-Proxy), [Raytracing](src-Raytracing), [Settings](src-Settings), [Upscaler](src-Upscaler)
 
-| File | What it is |
-|---|---|
-| [ApiInfo.cs](src-Api-ApiInfo.cs) | &lt;summary&gt; The interface ReDefinition offers other mods: the frame's state and history resets (&lt;see cref="Frame"/&gt;), places in the frame (&lt;see cref="Hooks"/&gt;), the chosen graphics profile (&lt;see cref="Profiles"/&gt;) and Direct3D 12 (&lt;see cref="D3D12"/&gt;). |
-| [D3D12.cs](src-Api-D3D12.cs) | &lt;summary&gt; The Direct3D 12 device and queue of ReDefinition's &lt;c&gt;dxgi.dll&lt;/c&gt;, for compute passes on Unity's textures. |
-| [Frame.cs](src-Api-Frame.cs) | &lt;summary&gt; The frame's state, decided once per frame before its first scene camera culls. |
-| [Hooks.cs](src-Api-Hooks.cs) | &lt;summary&gt; Places in the frame where a mod adds commands, while ReDefinition's upscaler or frame generation runs. |
-| [CameraCuts.cs](src-Api-Internal-CameraCuts.cs) | Jump cuts of KSP's flight camera, found by comparing the camera's state with the previous look. |
-| [HistoryResets.cs](src-Api-Internal-HistoryResets.cs) | Which frames reset the temporal history, and for whom (SharedFrame). |
-| [HookList.cs](src-Api-Internal-HookList.cs) | Handlers other mods register with ReDefinition.Api. |
-| [SharedFrame.cs](src-Api-Internal-SharedFrame.cs) | The frame's state every mod may read and add to (ReDefinition.Api), set once per frame before its first scene camera culls. |
-| [Keys.cs](src-Api-Keys.cs) | &lt;summary&gt; The key bindings ReDefinition holds, so that a mod does not have to keep one of its own. |
-| [Profiles.cs](src-Api-Profiles.cs) | &lt;summary&gt; The graphics profile the player chose in ReDefinition's window. |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/Api)

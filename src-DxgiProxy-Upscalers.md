@@ -53,19 +53,4 @@ the devices, `Managed` dispatches the render events, and `Raytracing`, `FrameGen
   (`AmdUpscaler::Attached`). Without that, nothing runs.
 - Singletons here are never destroyed, because at process exit the devices they hold may be gone.
 
-538 elements in 12 files, 100.0 % documented.
-
-| File | What it is |
-|---|---|
-| [AmdUpscaler.cpp](src-DxgiProxy-Upscalers-AmdUpscaler.cpp) | The DLL's file name, looked for in RuntimeFolder(). |
-| [AmdUpscaler.h](src-DxgiProxy-Upscalers-AmdUpscaler.h) | AMD's upscaler through its FidelityFX API, on the proxy's D3D12 device. |
-| [Dlss.cpp](src-DxgiProxy-Upscalers-Dlss.cpp) | The driver's D3D11 exports the proxy calls. |
-| [Dlss.h](src-DxgiProxy-Upscalers-Dlss.h) | DLSS Super Resolution through NVIDIA's NGX, on Unity's D3D11 device. |
-| [DlssRayReconstruction.cpp](src-DxgiProxy-Upscalers-DlssRayReconstruction.cpp) | The driver's D3D12 exports the proxy calls. |
-| [DlssRayReconstruction.h](src-DxgiProxy-Upscalers-DlssRayReconstruction.h) | DLSS Ray Reconstruction through NVIDIA's NGX on the proxy's Direct3D 12 device. |
-| [NgxCore.cpp](src-DxgiProxy-Upscalers-NgxCore.cpp) | The driver's NGX core once loaded, and the lock its loading takes. |
-| [NgxCore.h](src-DxgiProxy-Upscalers-NgxCore.h) | NGX's parameter map. |
-| [NvidiaGpu.cpp](src-DxgiProxy-Upscalers-NvidiaGpu.cpp) | A logical GPU's data (NvAPI\_GPU\_GetLogicalGpuInfo): its adapter and physical GPUs. |
-| [NvidiaGpu.h](src-DxgiProxy-Upscalers-NvidiaGpu.h) | An NVIDIA GPU as NVAPI names it. |
-| [XessUpscaler.cpp](src-DxgiProxy-Upscalers-XessUpscaler.cpp) | The DLL's file name, looked for in RuntimeFolder(). |
-| [XessUpscaler.h](src-DxgiProxy-Upscalers-XessUpscaler.h) | Intel's XeSS Super Resolution on the proxy's D3D12 device, from the player's libxess.dll (next to KSP\_x64.exe or in xessDirectory, Config.h). |
+[The folder on GitHub](https://github.com/CaptainKeyboard/ReDefinition/tree/main/src/DxgiProxy/Upscalers)
